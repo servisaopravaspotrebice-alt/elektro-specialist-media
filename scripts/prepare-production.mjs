@@ -225,13 +225,25 @@ function clarifyServiceClaims(h){
 ];
  for(const [a,b] of replacements)h=h.split(a).join(b);
  for(const [a,b] of [["V naléhavých případech může technik přijet již do 60 minut od potvrzení objednávky, podle místa a aktuální dostupnosti technika. Přesný čas příjezdu potvrdíme telefonicky.","U naléhavé závady ověříme dostupnost technika a termín příjezdu potvrdíme telefonicky."],["Tento čas se týká výjezdu, nikoli garantované doby dokončení opravy.","Potvrzený termín výjezdu není zárukou doby dokončení opravy."],["<h3>Nejdříve se domluvíme</h3>","<h3>Nejdříve se domluvíme</h3>"],["Pohotovost NONSTOP i v noci, o víkendech a svátcích.","Telefonické objednávky přijímáme denně 8:00–23:00."]])h=h.split(a).join(b);
+ h=h.replaceAll('Výjezd technika do 24 hodin','Termín výjezdu technika').replaceAll('Technik vyjíždí nejpozději do 24 hodin od potvrzení objednávky.','Termín výjezdu technika potvrdíme podle adresy a dostupnosti.');
  return h;
 }
 
 const locs=[];
+
+const reviewedGuides=[["poradna.html","Poradna pro majitele praček"],["cena-opravy-pracky.html","Cena opravy pračky v Praze"],["pracka-nevypousti-vodu.html","Pračka nevypouští vodu"],["pracka-neodstreduje.html","Pračka neodstřeďuje"],["pracka-tece.html","Pračka teče"],["pracka-neohriva-vodu.html","Pračka neohřívá vodu"],["pracka-hluci.html","Pračka hlučí nebo vibruje"],["pracka-nejde-zapnout.html","Pračka nejde zapnout nebo spustit"],["pracka-nenapousti-vodu.html","Pračka nenapouští vodu"],["pracka-hlasi-chybu.html","Pračka hlásí chybový kód"]];
+for(const [name] of reviewedGuides)approved.add(name);
+function linkReviewedGuides(h,name){
+ if(!['index.html','servis-pracek-praha.html','servis-pracek-stredocesky-kraj.html'].includes(name)&&!reviewedGuides.some(([file])=>file===name))return h;
+ if(!h.includes('</main>')||h.includes('id="prakticke-rady"'))return h;
+ const list=reviewedGuides.filter(([file])=>file!==name).map(([file,label])=>'<li><a href="'+file+'">'+escapeHtml(label)+'</a></li>').join('');
+ const section='<section class="soft" id="prakticke-rady"><div class="wrap"><h2>Praktické rady k poruchám praček</h2><p>Rozlište příznaky závady, zjistěte, co lze bezpečně zkontrolovat bez rozebírání spotřebiče, a připravte podklady pro technika.</p><ul>'+list+'</ul><p><a href="servis-pracek-praha.html">Servis praček v Praze</a> · <a href="podminky-servisu.html">Podmínky diagnostiky a opravy</a> · <a href="kontakt-firma.html">Kontakt na servis</a></p></div></section>';
+ return h.replace('</main>',section+'</main>');
+}
+
 // Keep the alternate catalogue URL as a canonical duplicate rather than an indexable page.
 const xml=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-for(const name of await readdir(dest)){if(!name.endsWith('.html'))continue;const path=resolve(dest,name);let h=await readFile(path,'utf8');if(production)h=clarifyServiceClaims(h);h=h.replace(/\bhref=(['"])index\.html(?=[#?'"])/gi,'href=$1servis-pracek-praha.html').replace(/\bhref=(['"])servis-spotrebicu\.html(?=[#?'"])/gi,'href=$1/');if(production&&name==='servis-spotrebicu.html'){h=h.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url.origin+'/"></head>');}if(!production||(!approved.has(name)&&!/^realizace-[a-f0-9]{24}\.html$/.test(name))){await writeFile(path,h);continue;}const canonical=url.origin+'/'+(name==='index.html'?'':name);h=h.replace(/<meta[^>]+name=["']robots["'][^>]*>/i,'<meta name="robots" content="index,follow">').replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+canonical+'"></head>');h=applyCommercialSeo(h,name);await writeFile(path,h);locs.push(canonical);}
+for(const name of await readdir(dest)){if(!name.endsWith('.html'))continue;const path=resolve(dest,name);let h=await readFile(path,'utf8');if(production)h=clarifyServiceClaims(h);h=h.replace(/\bhref=(['"])index\.html(?=[#?'"])/gi,'href=$1servis-pracek-praha.html').replace(/\bhref=(['"])servis-spotrebicu\.html(?=[#?'"])/gi,'href=$1/');if(production&&name==='servis-spotrebicu.html'){h=h.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url.origin+'/"></head>');}if(!production||(!approved.has(name)&&!/^realizace-[a-f0-9]{24}\.html$/.test(name))){await writeFile(path,h);continue;}const canonical=url.origin+'/'+(name==='index.html'?'':name);h=h.replace(/<meta[^>]+name=["']robots["'][^>]*>/i,'<meta name="robots" content="index,follow">').replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+canonical+'"></head>');h=applyCommercialSeo(h,name);h=linkReviewedGuides(h,name);await writeFile(path,h);locs.push(canonical);}
 
 if(production){
  const p=resolve(dest,'index.html');
