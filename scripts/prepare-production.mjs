@@ -70,10 +70,167 @@ function applyCommercialSeo(h,name){
  return h;
 }
 
+
+// Keep production service claims consistent, including nonindexed city pages.
+function clarifyServiceClaims(h){
+ const replacements=[
+  [
+    "VÝJEZD A DIAGNOSTIKA <span class=\"free-word\">ZDARMA</span>",
+    "VÝJEZD <span class=\"free-word\">ZDARMA</span>"
+  ],
+  [
+    "Výjezd zdarma. Diagnostika zdarma při odsouhlasené a provedené opravě.</span>",
+    "Výjezd zdarma. Diagnostika zdarma při odsouhlasené a provedené opravě. Při odmítnutí opravy může být diagnostika zpoplatněna; cenu sdělíme před objednáním.</span>"
+  ],
+  [
+    "V Praze technik přijede do 60 minut od objednání.",
+    "V Praze termín příjezdu potvrdíme podle adresy a dostupnosti technika."
+  ],
+  [
+    "Ve Středočeském kraji technik vyjíždí do 24 hodin od potvrzení objednávky.",
+    "Ve Středočeském kraji termín výjezdu potvrdíme individuálně podle dostupnosti."
+  ],
+  [
+    "Praha: příjezd do 60 minut od objednání. Středočeský kraj: běžný výjezd do 24 hodin od potvrzení objednávky.",
+    "Praha a Středočeský kraj: termín výjezdu potvrdíme podle adresy a dostupnosti technika."
+  ],
+  [
+    "Ve Středočeském kraji běžně vyjíždíme do 24 hodin od potvrzení objednávky. Při naléhavé závadě lze podle dostupnosti technika domluvit rychlejší příjezd, případně do 60 minut.",
+    "Ve Středočeském kraji termín výjezdu potvrdíme individuálně. Při naléhavé závadě ověříme možnost rychlejšího příjezdu."
+  ],
+  [
+    "Příjezd v Praze od objednání",
+    "Termín v Praze potvrdíme telefonicky"
+  ],
+  [
+    "Výjezd ve Středočeském kraji",
+    "Termín výjezdu potvrdíme telefonicky"
+  ],
+  [
+    "Příjezd od objednání. Středočeský kraj: výjezd do 24 hodin.",
+    "Praha a Středočeský kraj: termín podle dostupnosti."
+  ],
+  [
+    "Příjezd technika od objednání.",
+    "Termín příjezdu potvrdíme telefonicky."
+  ],
+  [
+    "Výjezd technika od potvrzení objednávky ve Středočeském kraji.",
+    "Termín výjezdu potvrdíme podle dostupnosti."
+  ],
+  [
+    "Výjezd technika od potvrzení objednávky.",
+    "Termín výjezdu potvrdíme telefonicky."
+  ],
+  [
+    "Středočeský kraj: výjezd do 24 hodin od potvrzení objednávky.",
+    "Středočeský kraj: termín podle dostupnosti."
+  ],
+  [
+    "Praha: do 60 minut",
+    "Praha: dle dostupnosti"
+  ],
+  [
+    "Středočeský kraj: do 24 hodin",
+    "Středočeský kraj: dle dostupnosti"
+  ],
+  [
+    "<strong>Do 60 minut</strong>",
+    "<strong>Termín dle dostupnosti</strong>"
+  ],
+  [
+    "<strong>Do 24 hodin</strong>",
+    "<strong>Termín dle dostupnosti</strong>"
+  ],
+  [
+    "Běžný výjezd do 24 hodin.",
+    "Termín výjezdu dle dostupnosti."
+  ],
+  [
+    "Havarijní servis domácích spotřebičů NONSTOP – možný příjezd do 60 minut",
+    "Havarijní servis domácích spotřebičů dle dostupnosti"
+  ],
+  [
+    "Ano. Elektro Specialist s.r.o. nabízí havarijní servis domácích spotřebičů NONSTOP 24/7 v Praze a Středočeském kraji. V naléhavých případech může technik přijet již do 60 minut od potvrzení objednávky, podle místa a aktuální dostupnosti technika. Přesný čas příjezdu potvrdíme telefonicky. Operátoři jsou k dispozici každý den od 8:00 do 23:00.",
+    "Elektro Specialist s.r.o. přijímá poptávky na naléhavé opravy v Praze a Středočeském kraji. Termín závisí na místě a dostupnosti technika a potvrzuje se telefonicky. Operátoři jsou k dispozici každý den od 8:00 do 23:00."
+  ],
+  [
+    "V naléhavých případech může technik přijet již do 60 minut od potvrzení objednávky, podle místa a aktuální dostupnosti technika. Přesný čas příjezdu potvrdíme telefonicky. Pohotovost NONSTOP i v noci, o víkendech a svátcích.",
+    "U naléhavé závady ověříme dostupnost technika a termín příjezdu. Telefonické objednávky přijímáme denně 8:00–23:00."
+  ],
+  [
+    "Havarijní servis NONSTOP <span>24/7</span>",
+    "Havarijní servis <span>dle dostupnosti</span>"
+  ],
+  [
+    "Havarijní servis spotřebičů NONSTOP Praha | Možný příjezd do 60 minut",
+    "Havarijní servis spotřebičů Praha | Elektro Specialist"
+  ],
+  [
+    "havarijní opravy spotřebičů v Praze a Středočeském kraji nonstop. Podle dostupnosti možný příjezd technika do 60 minut.",
+    "naléhavé opravy spotřebičů v Praze a Středočeském kraji dle dostupnosti technika."
+  ],
+  [
+    "Příjezd technika již do 60 minut",
+    "Termín příjezdu dle dostupnosti"
+  ],
+  [
+    "Příjezd již do 60 minut",
+    "Termín dle dostupnosti"
+  ],
+  [
+    "Více o havarijním servisu a příjezdu do 60 minut",
+    "Více o havarijním servisu"
+  ],
+  [
+    "Může technik přijet do jedné hodiny při havárii?",
+    "Jak domluvit naléhavý výjezd?"
+  ],
+  [
+    "Servis domácích spotřebičů v Praze – příjezd do 60 minut",
+    "Servis domácích spotřebičů v Praze"
+  ],
+  [
+    "Havarijní servis · NONSTOP 24/7",
+    "Havarijní servis dle dostupnosti"
+  ],
+  [
+    "Havarijní servis NONSTOP",
+    "Havarijní servis"
+  ],
+  [
+    "havarijní servis NONSTOP",
+    "havarijní servis"
+  ],
+  [
+    "Zavolat pohotovost NONSTOP",
+    "Zavolat do servisu"
+  ],
+  [
+    "Originální díly pro běžné závady vozíme s sebou; konkrétní díl ověříme podle modelu.",
+    "Vhodný náhradní díl a jeho dostupnost ověříme podle modelu a závady."
+  ],
+  [
+    "Originální náhradní díly pro běžné závady vozíme s sebou.",
+    "Vhodné náhradní díly ověříme podle modelu a závady."
+  ],
+  [
+    "<strong>Originální díly</strong><span>Pro běžné závady je vozíme s sebou</span>",
+    "<strong>Náhradní díly</strong><span>Dostupnost ověříme podle modelu</span>"
+  ],
+  [
+    "Oprava na místě a originální díly",
+    "Oprava na místě a náhradní díly"
+  ]
+];
+ for(const [a,b] of replacements)h=h.split(a).join(b);
+ return h;
+}
+
 const locs=[];
 // Keep the alternate catalogue URL as a canonical duplicate rather than an indexable page.
 const xml=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-for(const name of await readdir(dest)){if(!name.endsWith('.html'))continue;const path=resolve(dest,name);let h=await readFile(path,'utf8');h=h.replace(/\bhref=(['"])index\.html(?=[#?'"])/gi,'href=$1servis-pracek-praha.html').replace(/\bhref=(['"])servis-spotrebicu\.html(?=[#?'"])/gi,'href=$1/');if(production&&name==='servis-spotrebicu.html'){h=h.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url.origin+'/"></head>');}if(!production||(!approved.has(name)&&!/^realizace-[a-f0-9]{24}\.html$/.test(name))){await writeFile(path,h);continue;}const canonical=url.origin+'/'+(name==='index.html'?'':name);h=h.replace(/<meta[^>]+name=["']robots["'][^>]*>/i,'<meta name="robots" content="index,follow">').replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+canonical+'"></head>');h=applyCommercialSeo(h,name);await writeFile(path,h);locs.push(canonical);}
+for(const name of await readdir(dest)){if(!name.endsWith('.html'))continue;const path=resolve(dest,name);let h=await readFile(path,'utf8');if(production)h=clarifyServiceClaims(h);h=h.replace(/\bhref=(['"])index\.html(?=[#?'"])/gi,'href=$1servis-pracek-praha.html').replace(/\bhref=(['"])servis-spotrebicu\.html(?=[#?'"])/gi,'href=$1/');if(production&&name==='servis-spotrebicu.html'){h=h.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url.origin+'/"></head>');}if(!production||(!approved.has(name)&&!/^realizace-[a-f0-9]{24}\.html$/.test(name))){await writeFile(path,h);continue;}const canonical=url.origin+'/'+(name==='index.html'?'':name);h=h.replace(/<meta[^>]+name=["']robots["'][^>]*>/i,'<meta name="robots" content="index,follow">').replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+canonical+'"></head>');h=applyCommercialSeo(h,name);await writeFile(path,h);locs.push(canonical);}
 
 if(production){
  const p=resolve(dest,'index.html');
