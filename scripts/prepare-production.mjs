@@ -224,6 +224,7 @@ function clarifyServiceClaims(h){
   ]
 ];
  for(const [a,b] of replacements)h=h.split(a).join(b);
+ for(const [a,b] of [["V naléhavých případech může technik přijet již do 60 minut od potvrzení objednávky, podle místa a aktuální dostupnosti technika. Přesný čas příjezdu potvrdíme telefonicky.","U naléhavé závady ověříme dostupnost technika a termín příjezdu potvrdíme telefonicky."],["Tento čas se týká výjezdu, nikoli garantované doby dokončení opravy.","Potvrzený termín výjezdu není zárukou doby dokončení opravy."],["<h3>Nejdříve se domluvíme</h3>","<h3>Nejdříve se domluvíme</h3>"],["Pohotovost NONSTOP i v noci, o víkendech a svátcích.","Telefonické objednávky přijímáme denně 8:00–23:00."]])h=h.split(a).join(b);
  return h;
 }
 
