@@ -231,7 +231,7 @@ function clarifyServiceClaims(h){
 
 const locs=[];
 
-const reviewedGuides=[["poradna.html","Poradna pro majitele praček"],["cena-opravy-pracky.html","Cena opravy pračky v Praze"],["pracka-nevypousti-vodu.html","Pračka nevypouští vodu"],["pracka-neodstreduje.html","Pračka neodstřeďuje"],["pracka-tece.html","Pračka teče"],["pracka-neohriva-vodu.html","Pračka neohřívá vodu"],["pracka-hluci.html","Pračka hlučí nebo vibruje"],["pracka-nejde-zapnout.html","Pračka nejde zapnout nebo spustit"],["pracka-nenapousti-vodu.html","Pračka nenapouští vodu"],["pracka-hlasi-chybu.html","Pračka hlásí chybový kód"]];
+const reviewedGuides=[["mycka-bosch-e15.html","Myčka Bosch nebo Siemens hlásí E15"],["pracka-bosch-e18.html","Pračka Bosch hlásí E18"],["poradna.html","Poradna pro majitele praček"],["cena-opravy-pracky.html","Cena opravy pračky v Praze"],["pracka-nevypousti-vodu.html","Pračka nevypouští vodu"],["pracka-neodstreduje.html","Pračka neodstřeďuje"],["pracka-tece.html","Pračka teče"],["pracka-neohriva-vodu.html","Pračka neohřívá vodu"],["pracka-hluci.html","Pračka hlučí nebo vibruje"],["pracka-nejde-zapnout.html","Pračka nejde zapnout nebo spustit"],["pracka-nenapousti-vodu.html","Pračka nenapouští vodu"],["pracka-hlasi-chybu.html","Pračka hlásí chybový kód"]];
 for(const [name] of reviewedGuides)approved.add(name);
 function linkReviewedGuides(h,name){
  if(!['index.html','servis-pracek-praha.html','servis-pracek-stredocesky-kraj.html'].includes(name)&&!reviewedGuides.some(([file])=>file===name))return h;
@@ -250,11 +250,12 @@ if(production){
  let h=await readFile(p,'utf8');
  if(url.origin==='https://elektrospecialist.cz')h=h.replace('</head>','<meta name="google-site-verification" content="Z3aEH18WxVv1Sl_ITbE2qsdAzEfcdiktNcqQnIj9jGc"></head>');
  const business={"@context":"https://schema.org","@type":"LocalBusiness","@id":url.origin+"/#business","name":"Elektro Specialist s.r.o.","url":url.origin+"/","telephone":"+420770644383","identifier":"17707943","address":{"@type":"PostalAddress","streetAddress":"Vratislavova 21/26","addressLocality":"Praha 2","postalCode":"128 00","addressCountry":"CZ"},"areaServed":[{"@type":"City","name":"Praha"},{"@type":"AdministrativeArea","name":"Středočeský kraj"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}],"hasMap":"https://maps.app.goo.gl/5jGoca9Hrc9frP116"};
+ business.hasOfferCatalog={"@type":"OfferCatalog","name":"Servis domácích spotřebičů","itemListElement":["Pračky","Myčky nádobí","Sušičky","Elektrické trouby","Indukční desky"].map(name=>({"@type":"Offer","itemOffered":{"@type":"Service",name}}))};
  h=h.replace('</head>','<script type="application/ld+json">'+JSON.stringify(business)+'</script></head>');
  await writeFile(p,h);
 }
 
-if(production){await writeFile(resolve(dest,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+url.origin+'/sitemap.xml\n');
-await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc></url>').join('\n')+'\n</urlset>\n');
+if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Google-Extended','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
+await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html'))?'<lastmod>2026-12-02</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; city pages remain noindex pending content review.');
