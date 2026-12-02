@@ -250,7 +250,7 @@ if(production){
  let h=await readFile(p,'utf8');
  if(url.origin==='https://elektrospecialist.cz')h=h.replace('</head>','<meta name="google-site-verification" content="Z3aEH18WxVv1Sl_ITbE2qsdAzEfcdiktNcqQnIj9jGc"></head>');
  const business={"@context":"https://schema.org","@type":"LocalBusiness","@id":url.origin+"/#business","name":"Elektro Specialist s.r.o.","url":url.origin+"/","telephone":"+420770644383","identifier":{"@type":"PropertyValue","propertyID":"IČO","value":"17707943"},"address":{"@type":"PostalAddress","streetAddress":"Vratislavova 21/26","addressLocality":"Praha 2 - Vyšehrad","postalCode":"128 00","addressCountry":"CZ"},"areaServed":[{"@type":"City","name":"Praha"},{"@type":"AdministrativeArea","name":"Středočeský kraj"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}],"hasMap":"https://maps.app.goo.gl/5jGoca9Hrc9frP116"};
- business.hasOfferCatalog={"@type":"OfferCatalog","name":"Servis domácích spotřebičů a gastro techniky","itemListElement":["Pračky","Myčky nádobí","Sušičky","Elektrické trouby","Indukční desky","Servis profesionální gastro techniky v Praze"].map(name=>({"@type":"Offer","itemOffered":{"@type":"Service",name}}))};
+ business.hasOfferCatalog={"@type":"OfferCatalog","name":"Servis domácích spotřebičů","itemListElement":["Pračky","Myčky nádobí","Sušičky","Elektrické trouby","Indukční desky"].map(name=>({"@type":"Offer","itemOffered":{"@type":"Service",name}}))};
  h=h.replace('</head>','<script type="application/ld+json">'+JSON.stringify(business)+'</script></head>');
  await writeFile(p,h);
 }
