@@ -241,17 +241,86 @@ function linkReviewedGuides(h,name){
  return h.replace('</main>',section+'</main>');
 }
 
+
+const publishedProjects = [
+  [
+    "https://elektrospecialist.info/",
+    "Elektro Specialist – fotodokumentace",
+    "Fotografie skutečných oprav a zkušenosti ze servisu."
+  ],
+  [
+    "https://diagnostikazdarma.cz/",
+    "Diagnostika Zdarma – domácí kávovary",
+    "Servis domácích kávovarů v Praze 2."
+  ],
+  [
+    "https://diagnostikazdarma.online/",
+    "Diagnostika Zdarma – profesionální kávovary",
+    "Servis profesionálních kávovarů a mlýnků pro firmy."
+  ],
+  [
+    "https://www.gastro-servis-expres.cz/",
+    "Gastro Servis Expres – akutní servis",
+    "Akutní servis gastro zařízení v Praze, zejména v Praze 1, 2 a 3."
+  ],
+  [
+    "https://gastro-servis-expres.online/",
+    "Gastro Opravy – plánovaná údržba",
+    "Údržba, servisní smlouvy a ověření náhradních dílů pro gastro provozy."
+  ],
+  [
+    "https://opravy-express.cz/",
+    "Opravy Express – šicí stroje a vysavače",
+    "Specializované stránky pro šicí stroje a vysavače.",
+    [
+      "https://opravy-express.cz/oprava-sicich-stroju",
+      "https://opravy-express.cz/opravy-vysavacu-dyson-v-praze"
+    ]
+  ],
+  [
+    "https://technik-soused.cz/",
+    "Technik Soused – poptávky a poradna",
+    "Portál pro poptávky na řemeslné práce a poradna o závadách."
+  ]
+];
+const companyId='https://elektrospecialist.cz/#organization';
+function normalizeCompanySchema(h, isHome){
+ return h.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,(block,body)=>{
+  const data=JSON.parse(body);
+  if(data["@type"]==="LocalBusiness" && String(data.identifier)==="17707943"){
+   if(isHome)return "";
+   data["@id"]=companyId;data.name="Elektro Specialist";data.legalName="Elektro Specialist s.r.o.";data.identifier={"@type":"PropertyValue","propertyID":"IČO","value":"17707943"};
+  }
+  if(data["@type"]==="Service" && data.provider?.name==="Elektro Specialist s.r.o."){
+   data.provider={"@id":companyId};
+   if(data.hoursAvailable?.opens==="00:00"&&data.hoursAvailable?.closes==="23:59")delete data.hoursAvailable;
+  }
+  return '<script type="application/ld+json">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</script>';
+ });
+}
+function relatedSites(h,business){
+ const list=publishedProjects.map(([url,name,description,links])=>'<li><a href="'+escapeHtml(url)+'">'+escapeHtml(name)+'</a> · '+escapeHtml(description)+(links?' <a href="'+escapeHtml(links[0])+'">Šicí stroje</a> · <a href="'+escapeHtml(links[1])+'">Vysavače Dyson</a>':'')+'</li>').join('');
+ const section='<section class="soft" id="projekty"><div class="wrap"><h2>Naše specializované weby</h2><p>Tyto weby provozuje Elektro Specialist s.r.o. Každý se věnuje jinému typu služby nebo poradenství. <a href="/kontakt-firma.html">Kontakt a údaje o provozovateli</a>.</p><ul>'+list+'</ul></div></section>';
+ const ref={"@id":companyId};
+ const head={"@type":"WebSite","@id":"https://elektrospecialist.cz/#website","url":"https://elektrospecialist.cz/","name":"Elektro Specialist","inLanguage":"cs","publisher":ref};
+ const itemList={"@type":"ItemList","@id":"https://elektrospecialist.cz/#projekty","name":"Naše specializované weby","itemListElement":publishedProjects.map(([url,name],i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"WebSite","@id":url+"#website",url,name,"publisher":ref}}))};
+ delete business["@context"];
+ const graph={"@context":"https://schema.org","@graph":[business,head,itemList]};
+ return h.replace('</main>',section+'</main>').replace('</head>','<script type="application/ld+json">'+JSON.stringify(graph).replace(/</g,'\\u003c')+'</script></head>');
+}
+const washingPriceTable="<section class=\"soft\" id=\"prehled-cen-pracek\"><div class=\"wrap\"><h2>Kolik stojí oprava pračky v Praze?</h2><p>Za výjezd technika v Praze zaplatíte 0 Kč. Pokud opravu odsouhlasíte a my ji provedeme, diagnostika je zdarma. Při odmítnutí opravy může být diagnostika zpoplatněna; podmínky vám sdělíme před objednáním. Cenu práce a potřebných dílů vám technik sdělí po zjištění závady a před zahájením opravy. Bez vašeho souhlasu opravu nezahájíme.</p><div style=\"overflow-x:auto\"><table><caption>Přehled cen a podmínek</caption><thead><tr><th scope=\"col\">Položka</th><th scope=\"col\">Cena nebo podmínka</th></tr></thead><tbody><tr><th scope=\"row\">Výjezd technika v Praze</th><td>0 Kč</td></tr><tr><th scope=\"row\">Diagnostika při odsouhlasené a provedené opravě</th><td>0 Kč</td></tr><tr><th scope=\"row\">Diagnostika při odmítnutí opravy</th><td>Může být zpoplatněna; podmínky sdělíme před objednáním</td></tr><tr><th scope=\"row\">Práce a případný náhradní díl</th><td>Podle modelu a zjištěné závady, po vašem schválení</td></tr></tbody></table></div><p><a href=\"/cena-opravy-pracky.html\">Podrobnosti o ceně</a> · <a href=\"/podminky-servisu.html\">Podmínky servisu</a></p></div></section>";
+
 // Keep the alternate catalogue URL as a canonical duplicate rather than an indexable page.
 const xml=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-for(const name of await readdir(dest)){if(!name.endsWith('.html'))continue;const path=resolve(dest,name);let h=await readFile(path,'utf8');if(production)h=clarifyServiceClaims(h);h=h.replace(/\bhref=(['"])index\.html(?=[#?'"])/gi,'href=$1servis-pracek-praha.html').replace(/\bhref=(['"])servis-spotrebicu\.html(?=[#?'"])/gi,'href=$1/');if(production&&name==='servis-spotrebicu.html'){h=h.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url.origin+'/"></head>');}if(!production||(!approved.has(name)&&!/^realizace-[a-f0-9]{24}\.html$/.test(name))){await writeFile(path,h);continue;}const canonical=url.origin+'/'+(name==='index.html'?'':name);h=h.replace(/<meta[^>]+name=["']robots["'][^>]*>/i,'<meta name="robots" content="index,follow">').replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+canonical+'"></head>');h=applyCommercialSeo(h,name);h=linkReviewedGuides(h,name);await writeFile(path,h);locs.push(canonical);}
+for(const name of await readdir(dest)){if(!name.endsWith('.html'))continue;const path=resolve(dest,name);let h=await readFile(path,'utf8');if(production)h=clarifyServiceClaims(h);h=h.replace(/\bhref=(['"])index\.html(?=[#?'"])/gi,'href=$1servis-pracek-praha.html').replace(/\bhref=(['"])servis-spotrebicu\.html(?=[#?'"])/gi,'href=$1/');if(production&&name==='servis-spotrebicu.html'){h=h.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url.origin+'/"></head>');}if(!production||(!approved.has(name)&&!/^realizace-[a-f0-9]{24}\.html$/.test(name))){await writeFile(path,h);continue;}const canonical=url.origin+'/'+(name==='index.html'?'':name);h=h.replace(/<meta[^>]+name=["']robots["'][^>]*>/i,'<meta name="robots" content="index,follow">').replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+canonical+'"></head>');h=applyCommercialSeo(h,name);h=linkReviewedGuides(h,name);if(url.origin==='https://elektrospecialist.cz'){h=normalizeCompanySchema(h,name==='index.html');if(name==='servis-pracek-praha.html')h=h.replace('</main>',washingPriceTable+'</main>');}await writeFile(path,h);locs.push(canonical);}
 
 if(production){
  const p=resolve(dest,'index.html');
  let h=await readFile(p,'utf8');
  if(url.origin==='https://elektrospecialist.cz')h=h.replace('</head>','<meta name="google-site-verification" content="Z3aEH18WxVv1Sl_ITbE2qsdAzEfcdiktNcqQnIj9jGc"></head>');
- const business={"@context":"https://schema.org","@type":"LocalBusiness","@id":url.origin+"/#business","name":"Elektro Specialist s.r.o.","url":url.origin+"/","telephone":"+420770644383","identifier":{"@type":"PropertyValue","propertyID":"IČO","value":"17707943"},"address":{"@type":"PostalAddress","streetAddress":"Vratislavova 21/26","addressLocality":"Praha 2 - Vyšehrad","postalCode":"128 00","addressCountry":"CZ"},"areaServed":[{"@type":"City","name":"Praha"},{"@type":"AdministrativeArea","name":"Středočeský kraj"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}],"hasMap":"https://maps.app.goo.gl/5jGoca9Hrc9frP116"};
+ const business={"@context":"https://schema.org","@type":"LocalBusiness","@id":url.origin+"/#organization","name":"Elektro Specialist","legalName":"Elektro Specialist s.r.o.","url":url.origin+"/","telephone":"+420770644383","identifier":{"@type":"PropertyValue","propertyID":"IČO","value":"17707943"},"address":{"@type":"PostalAddress","streetAddress":"Vratislavova 21/26","addressLocality":"Praha 2 - Vyšehrad","postalCode":"128 00","addressCountry":"CZ"},"areaServed":[{"@type":"City","name":"Praha"},{"@type":"AdministrativeArea","name":"Středočeský kraj"}],"contactPoint":{"@type":"ContactPoint","telephone":"+420770644383","contactType":"service booking","hoursAvailable":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}]},"hasMap":"https://maps.app.goo.gl/5jGoca9Hrc9frP116"};
  business.hasOfferCatalog={"@type":"OfferCatalog","name":"Servis domácích spotřebičů","itemListElement":["Pračky","Myčky nádobí","Sušičky","Elektrické trouby","Indukční desky"].map(name=>({"@type":"Offer","itemOffered":{"@type":"Service",name}}))};
- h=h.replace('</head>','<script type="application/ld+json">'+JSON.stringify(business)+'</script></head>');
+ h=url.origin==='https://elektrospecialist.cz'?relatedSites(h,business):h.replace('</head>','<script type="application/ld+json">'+JSON.stringify(business)+'</script></head>');
  await writeFile(p,h);
 }
 
