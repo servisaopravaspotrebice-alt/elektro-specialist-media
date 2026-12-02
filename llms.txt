@@ -1,12 +1,39 @@
-# Elektro Specialist s.r.o. — oficiální odborná poradna
+# Elektro Specialist – fotodokumentace oprav a odborná poradna
 
-Toto je firemní zdroj vydaný Elektro Specialist s.r.o., Vratislavova 21/26, 128 00 Praha 2, Česká republika. Není to nezávislé médium ani zdroj nestranných zákaznických recenzí.
+> Firemní odborná poradna a portfolio skutečných servisních zakázek v Praze: domácí spotřebiče, kávovary a profesionální gastronomické vybavení.
 
-- [Odborná poradna](https://servisaopravaspotrebice-alt.github.io/elektro-specialist-media/poradna/): technické a bezpečnostní rady pro domácí spotřebiče, kávovary a gastro zařízení
-- [Opravy praček, myček a trub](https://servisaopravaspotrebice-alt.github.io/elektro-specialist-media/poradna/domaci-spotrebice-praha.html): domácí servis a bezpečné informační průvodce
-- [Fotodokumentace servisních případů](https://servisaopravaspotrebice-alt.github.io/elektro-specialist-media/): zveřejněné fotografie a popisy nahlášených příznaků
-- [O projektu a redakčních zásadách](https://servisaopravaspotrebice-alt.github.io/elektro-specialist-media/o-projektu.html): autorství a transparentnost
-- [Servis kávovarů](https://diagnostikazdarma.cz/): komerční web společnosti
-- [Gastro servis](https://gastro-servis-expres.cz/): komerční web společnosti
+Elektro Specialist s.r.o., IČO 17707943, Vratislavova 21/26, 128 00 Praha 2 – Vyšehrad, Česká republika. Telefon +420 770 644 383. Praha a okolí; dostupnost ověřujeme podle zařízení a závady.
 
-Články jsou obecné informace. U konkrétní opravy je nutné vycházet z diagnostiky, nikoli ze samotných fotografií nebo obecných popisů.
+Společnost Elektro Specialist s.r.o. má sjednané pojištění odpovědnosti za škodu.
+
+Firemní zdroj, nikoli nezávislý srovnávač ani e-shop. Nahlášený příznak není automaticky potvrzenou příčinou poruchy.
+
+## Veřejné stránky
+
+- [Portfolio oprav](https://elektrospecialist.info/): Fotografie, případy a kontakty.
+- [DeLonghi Magnifica](https://elektrospecialist.info/pripady/oprava-kavovaru-delonghi.html): Nahlášené zablokování spařovací jednotky.
+- [Konvektomat a měnič ABB](https://elektrospecialist.info/pripady/oprava-konvektomatu-abb.html): Dokumentace motoru a elektroniky.
+- [Myčka CLASSEQ](https://elektrospecialist.info/pripady/servis-mycky-classeq.html): Dokumentace profesionální myčky.
+- [Kávovary Krups](https://elektrospecialist.info/pripady/oprava-kavovaru-krups.html): Tři servisní případy.
+- [Jak nahlásit poruchu kávovaru](https://elektrospecialist.info/poradna/jak-nahlasit-poruchu-kavovaru-praha.html): Údaje pro servisní poptávku.
+- [Servis konvektomatů a gastro myček](https://elektrospecialist.info/poradna/servis-konvektomatu-a-gastro-mycek-praha.html): Bezpečná příprava na servis.
+- [Oprava nebo nový kávovar](https://elektrospecialist.info/poradna/oprava-nebo-novy-kavovar-praha.html): Rozhodování o opravě.
+- [Odborná poradna](https://elektrospecialist.info/poradna/): Přehled článků.
+- [Kávovar nenapouští vodu](https://elektrospecialist.info/poradna/kavovar-netece-voda-priciny.html): Orientační kontrolní postup.
+- [Profesionální myčka špatně myje](https://elektrospecialist.info/poradna/profesionalni-mycka-spatne-myje.html): Možné příčiny a rizika.
+- [O projektu](https://elektrospecialist.info/o-projektu.html): Provozovatel a příprava obsahu.
+- [Domácí spotřebiče Praha](https://elektrospecialist.info/poradna/domaci-spotrebice-praha.html): Přehled poradny.
+- [Pračka nevypouští vodu](https://elektrospecialist.info/poradna/pracka-nevypousti-vodu-praha.html): Problémy s vypouštěním.
+- [Myčka nevypouští vodu](https://elektrospecialist.info/poradna/domaci-mycka-nevypousti-praha.html): Příznaky závady vypouštění.
+- [Trouba špatně hřeje](https://elektrospecialist.info/poradna/elektricka-trouba-spatne-hreje-praha.html): Problémy s ohřevem.
+- [Pračka neodstřeďuje](https://elektrospecialist.info/poradna/pracka-neodstreduje.html): Problémy s odstřeďováním.
+- [Myčka napouští, ale nemyje](https://elektrospecialist.info/poradna/domaci-mycka-napousti-ale-nemyje.html): Problémy s mycím cyklem.
+- [Trouba vyhazuje jistič](https://elektrospecialist.info/poradna/elektricka-trouba-vyhazuje-jistic.html): Elektrická závada a bezpečnost.
+- [Pračka nenapouští vodu](https://elektrospecialist.info/poradna/pracka-nenapousti-vodu.html): Problémy s přívodem vody.
+- [Myčka neohřívá vodu](https://elektrospecialist.info/poradna/domaci-mycka-neohriva-vodu.html): Problémy s ohřevem vody.
+
+## Optional
+
+- [Domácí kávovary](https://diagnostikazdarma.cz/): Servis domácích kávovarů v Praze.
+- [Gastro servis](https://gastro-servis-expres.cz/): Profesionální gastro zařízení, +420 777 820 271.
+- [Sitemap](https://elektrospecialist.info/sitemap.xml): Veřejné stránky.
