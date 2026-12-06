@@ -1,3 +1,4 @@
+import {expandServiceCatalog} from './expand-service-catalog.mjs';
 import {cp,mkdir,readFile,writeFile,readdir,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {auditSite} from './audit-site.mjs';
@@ -384,6 +385,7 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  await writeFile(p,h);
 }
 
+if(production&&url.origin==='https://elektrospecialist.cz')await expandServiceCatalog({dest,origin:url.origin,locs});
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Google-Extended','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
 await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
