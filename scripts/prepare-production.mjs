@@ -387,6 +387,31 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 }
 
 if(production&&url.origin==='https://elektrospecialist.cz')await expandServiceCatalog({dest,origin:url.origin,locs});
+
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const codes=[
+ ['mycka-bosch-e24','Myčka Bosch nebo Siemens – chyba E24','U modelů s tímto významem kódu E24 signalizuje problém s odtokem vody.','Zanesený filtr, omezený odpad nebo porucha odpadního okruhu.','Vypněte myčku, nechte vodu vychladnout a podle návodu zkontrolujte přístupný filtr a viditelnou část hadice.','mycka-nevypousti-vodu.html','https://www.bosch-home.com/cz/servis/podpora/chyby-mycky-nadobi-prehled'],
+ ['pracka-lg-oe','Pračka LG – chyba OE','U příslušných modelů LG znamená OE potíže s vypouštěním vody.','Omezený odtok, zanesený filtr nebo závada čerpadla.','Vypněte pračku. Filtr kontrolujte jen podle návodu, po vychladnutí vody a s ohledem na riziko vytečení.','pracka-nevypousti-vodu.html','https://www.lg.com/sk/podpora/rady-tipy-navody/CT20214044-20154403820026'],
+ ['pracka-lg-ie','Pračka LG – chyba IE','U příslušných modelů LG upozorňuje IE na nedostatečné napouštění vody.','Uzavřený kohout, omezený přívod nebo závada napouštění.','Ověřte otevření přístupného kohoutu a zda není viditelná hadice zalomená. Nerozebírejte ventil.','pracka-nenapousti-vodu.html','https://www.lg.com/sk/podpora/rady-tipy-navody/CT20214044-20154403820026'],
+ ['pracka-electrolux-e20','Pračka Electrolux nebo AEG – chyba E20','U příslušných modelů E20 upozorňuje na potíže s odtokem vody.','Omezená odpadní cesta, filtr nebo čerpadlo.','Vypněte spotřebič a postupujte podle návodu konkrétního modelu. Neotevírejte filtr s horkou vodou v bubnu.','pracka-nevypousti-vodu.html','https://support.electrolux.cz/support-articles/article/chybova-hlaseni-na-displejich-pracek-electrolux']
+ ];
+ const esc=escapeHtml;
+ const existing=new Set(await readdir(dest));
+ const links=[];
+ for(const [slug,title,meaning,causes,safe,related,source] of codes){
+  const name=slug+'.html', canonical=url.origin+'/'+name;
+  links.push('<li><a href="/'+name+'">'+esc(title)+'</a></li>');
+  if(existing.has(name))continue;
+  const schema={"@context":"https://schema.org","@type":"TechArticle","headline":title,"inLanguage":"cs","mainEntityOfPage":canonical,"author":{"@type":"Organization","name":"Elektro Specialist s.r.o."}};
+  const h='<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>'+esc(title)+' – význam a oprava | Elektro Specialist</title><meta name="description" content="'+esc(meaning)+' Bezpečný postup a servis v Praze a Středočeském kraji."><link rel="canonical" href="'+canonical+'"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">'+JSON.stringify(schema)+'</script></head><body><header class="top"><div class="wrap nav"><a class="brand" href="/">Elektro Specialist</a><a href="/poradna.html">Poradna</a><a class="call" href="tel:+420770644383">+420 770 644 383</a></div></header><main><section><div class="wrap article"><h1>'+esc(title)+'</h1><p class="intro">'+esc(meaning)+'</p><p>Přesný význam ověřte v návodu podle modelového označení. Samotný kód neurčuje vadný díl.</p><h2>Možné příčiny</h2><p>'+esc(causes)+'</p><h2>Co bezpečně zkontrolovat</h2><p>'+esc(safe)+'</p><p>Při úniku vody, kouři nebo vybavování jističe spotřebič nepoužívejte. Neodstraňujte kryty.</p><h2>Kdy objednat servis</h2><p>Pokud se chyba opakuje, sdělte nám přesný model, kód a fázi programu. Příčinu a cenu opravy potvrdíme po diagnostice. Servis v Praze a Středočeském kraji.</p><div class="buttons"><a class="btn" href="tel:+420770644383">Zavolat technikovi</a><a class="btn dark-outline" href="/#callback">Poptat opravu</a></div><p><a href="'+source+'">Podpora výrobce</a> · <a href="/'+related+'">Související závada</a> · <a href="/poradna.html">Další závady</a></p></div></section></main><footer class="footer"><div class="wrap">Elektro Specialist s.r.o. · IČO 17707943 · <a href="/kontakt-firma.html">Kontakt</a></div></footer></body></html>';
+  await writeFile(resolve(dest,name),h);locs.push(canonical);
+ }
+ for(const name of ['index.html','poradna.html']){
+  const p=resolve(dest,name);const h=await readFile(p,'utf8');
+  await writeFile(p,h.replace('</main>','<section class="soft" id="kody-poradna"><div class="wrap"><h2>Chybové kódy praček a myček</h2><ul>'+links.join('')+'</ul></div></section></main>'));
+ }
+}
+
 if(production&&url.origin==='https://elektrospecialist.cz')await finalizeIndexing({dest,origin:url.origin,locs});
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
 await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
