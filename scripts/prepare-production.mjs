@@ -461,17 +461,25 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 }
 
 const zizkovWasherCase = 'https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html';
+const boschE15Case = 'https://elektrospecialist.info/pripady/oprava-mycky-bosch-e15-praha-6.html';
+const aegI20Case = 'https://elektrospecialist.info/pripady/oprava-mycky-aeg-i20.html';
 const serviceCaseGuides = new Map([
+ ['servis-mycek-praha.html', ['Dvě skutečné opravy: únik vody a neprůchodný odtok', 'U myčky Bosch v Praze 6 se při chybě E15 potvrdila netěsnost u vany a pomohla výměna těsnění. U myčky AEG s chybou i20 stačilo vyčistit vypouštěcí hadici. U obou závad diagnostika určila rozsah práce; samotný kód nestačil k rozhodnutí o výměně dílů.', [[boschE15Case,'Fotodokumentace opravy Bosch v Praze 6'],[aegI20Case,'Fotodokumentace opravy AEG s chybou i20']]]],
+ ['cena-opravy-mycek.html', ['Kolik stály dvě doložené opravy myčky?', 'Zákazník s myčkou Bosch a hlášením E15 uhradil 2 640 Kč za opravu s originální sadou těsnění. U myčky AEG s i20 zákazník zaplatil 1 680 Kč za zásah bez výměny dílů. Jsou to ceny konkrétních zakázek, nikoli pevné sazby za chybový kód.', [[boschE15Case,'Zakázka Bosch E15 za 2 640 Kč'],[aegI20Case,'Zakázka AEG i20 za 1 680 Kč']]]],
+ ['mycka-bosch-e15.html', ['Bosch E15 v Praze 6: netěsnost u vany', 'Myčka v tomto případě hlásila E15 a nepřetržitě vypouštěla. Technik lokalizoval netěsnost u vany v oblasti čerpadla a vyměnil těsnění za originální opravnou sadu. Po zkoušce myčka fungovala. Tento nález není univerzální příčinou E15.', [[boschE15Case,'Celý případ Bosch E15 a fotografie']]]],
+ ['mycka-electrolux-i20.html', ['AEG i20: vypouštění se obnovilo bez výměny dílu', 'U zdokumentované myčky AEG technik našel neprůchodnou vypouštěcí hadici, nikoli vadné čerpadlo. Hadici vyčistil a po zapojení ověřil napouštění i vypouštění. Chyba se při zkoušce nevrátila. U jiného stroje stejný kód příčinu neurčuje.', [[aegI20Case,'Celý případ AEG i20 a fotografie']]]],
+
  ['servis-pracek-praha.html', ['Oprava pračky AEG v Praze 3: hučení při odstřeďování', 'Pračka AEG L6FBG68SC v Žižkově při odstřeďování silně hučela. Technik při návštěvě zjistil vadné ložisko a vyměnil je u zákazníka. Po funkční zkoušce pračka pracovala bez nadměrného hluku. Zákazník za tuto konkrétní opravu uhradil 3 860 Kč.']],
  ['pracka-hluci.html', ['Silné hučení: potvrzená závada ložiska u pračky AEG', 'V Praze 3 zákazník nahlásil výrazné hučení při odstřeďování u modelu AEG L6FBG68SC. Vadné ložisko potvrdila až diagnostika na místě. Po výměně a funkční zkoušce pračka pracovala bez nadměrného hluku. Stejný zvuk u jiného stroje ještě není diagnóza.']],
  ['cena-opravy-pracky.html', ['Příklad skutečné ceny: výměna ložiska AEG za 3 860 Kč', 'Při opravě pračky AEG L6FBG68SC v Praze 3 technik vyměnil vadné ložisko a ověřil chod pračky. Zákazník uhradil 3 860 Kč. Jde o cenu jedné doložené zakázky, nikoli pevnou sazbu pro jiný model nebo stejný příznak.']],
 ]);
 if(production&&url.origin==='https://elektrospecialist.cz'){
- for(const [name,[heading,summary]] of serviceCaseGuides){
+ for(const [name,[heading,summary,links=[[zizkovWasherCase,'Prohlédnout fotodokumentaci opravy v Žižkově']]]] of serviceCaseGuides){
   const file=resolve(dest,name);
   const html=await readFile(file,'utf8');
   if(html.split('</main>').length!==2)throw Error('Missing main section: '+name);
-  const evidence='<section class="soft" id="oprava-aeg-zizkov"><div class="wrap"><h2>'+escapeHtml(heading)+'</h2><p>'+escapeHtml(summary)+'</p><p><a href="'+zizkovWasherCase+'">Prohlédnout fotodokumentaci opravy v Žižkově</a></p></div></section>';
+  const id=links[0][0]===zizkovWasherCase?'oprava-aeg-zizkov':'overene-opravy-mycek';
+  const evidence='<section class="soft" id="'+id+'"><div class="wrap"><h2>'+escapeHtml(heading)+'</h2><p>'+escapeHtml(summary)+'</p><p>'+links.map(([href,label])=>'<a href="'+escapeHtml(href)+'">'+escapeHtml(label)+'</a>').join(' · ')+'</p></div></section>';
   await writeFile(file,html.replace('</main>',evidence+'</main>'));
  }
 }
