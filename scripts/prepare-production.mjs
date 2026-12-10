@@ -442,8 +442,26 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 
 }
 
+const updatedSymptomGuides = new Map([
+ ['mycka-nevypousti-vodu.html', ['Je na displeji Bosch E22 nebo E24?', 'U myček Bosch může E22 upozornit na zanesené filtry, kdežto E24 u příslušných modelů hlásí problém s odtokem. Zapište celý kód a označení E-Nr. Filtr kontrolujte jen po vypnutí myčky a vychladnutí vody, podle návodu ke konkrétnímu modelu. Hlášení samo o sobě neprokazuje vadné čerpadlo.', [['mycka-bosch-e22.html','Bosch E22: co zkontrolovat u filtru'],['mycka-bosch-e24.html','Bosch E24: potíže s vypouštěním']]]],
+ ['pracka-tece.html', ['Pračka Bosch hlásí E23 nebo F23: co dělat?', 'U praček Bosch popsaných výrobcem tento kód znamená, že zareagovala ochrana AquaStop. Nezkoušejte další praní ani reset. Je-li to bezpečné, zavřete přívod vody. Pokud je voda u elektrického připojení, zástrčky se nedotýkejte. Připravte pro servis E-Nr a informaci, zda voda unikla i na podlahu.', [['pracka-bosch-e23.html','Podrobný postup pro pračku Bosch s E23/F23']]]],
+ ['pracka-nenapousti-vodu.html', ['Pračka Electrolux hlásí E10 nebo C1', 'U popsaných praček Electrolux může E10 nebo C1 upozornit na problém s napouštěním, ale někdy souvisí i s vypouštěním. Bez rozebírání ověřte, zda je otevřený přívod vody a zda není viditelná hadice zalomená. Pro diagnostiku připravte PNC a fázi, ve které se program zastaví.', [['pracka-electrolux-e10.html','Electrolux E10/C1: jak popsat závadu a co ověřit']]]],
+ ['pracka-nevypousti-vodu.html', ['Co znamená F05 u Hotpoint a E20 u Electrolux?', 'Oba kódy u odpovídajících modelů upozorňují na potíže s vypouštěním. Neznamenají automaticky vadné čerpadlo. Jestli je v bubnu horká voda nebo jsou dvířka zamčená, dvířka neotevírejte násilím. Podle značky a modelu si ověřte pokyny pro bezpečnou kontrolu v návodu výrobce.', [['pracka-hotpoint-f05.html','Hotpoint F05: proč voda zůstává v bubnu'],['pracka-electrolux-e20.html','Electrolux E20: co může bránit vypouštění']]]],
+]);
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ for(const [name,[heading,summary,links]] of updatedSymptomGuides){
+  const file=resolve(dest,name);
+  const html=await readFile(file,'utf8');
+  if(html.split('</main>').length!==2)throw Error('Missing main section: '+name);
+  for(const [target] of links)await readFile(resolve(dest,target),'utf8');
+  const list=links.map(([target,label])=>'<li><a href="/'+target+'">'+escapeHtml(label)+'</a></li>').join('');
+  const context='<section class="soft" id="souvisejici-chybove-kody"><div class="wrap"><h2>'+escapeHtml(heading)+'</h2><p>'+escapeHtml(summary)+'</p><ul>'+list+'</ul></div></section>';
+  await writeFile(file,html.replace('</main>',context+'</main>'));
+ }
+}
+
 if(production&&url.origin==='https://elektrospecialist.cz')await finalizeIndexing({dest,origin:url.origin,locs});
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
-await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(updatedSymptomGuides.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; canonical duplicates excluded.');
