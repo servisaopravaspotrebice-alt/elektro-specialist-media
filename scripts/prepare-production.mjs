@@ -460,8 +460,24 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+const zizkovWasherCase = 'https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html';
+const serviceCaseGuides = new Map([
+ ['servis-pracek-praha.html', ['Oprava pračky AEG v Praze 3: hučení při odstřeďování', 'Pračka AEG L6FBG68SC v Žižkově při odstřeďování silně hučela. Technik při návštěvě zjistil vadné ložisko a vyměnil je u zákazníka. Po funkční zkoušce pračka pracovala bez nadměrného hluku. Zákazník za tuto konkrétní opravu uhradil 3 860 Kč.']],
+ ['pracka-hluci.html', ['Silné hučení: potvrzená závada ložiska u pračky AEG', 'V Praze 3 zákazník nahlásil výrazné hučení při odstřeďování u modelu AEG L6FBG68SC. Vadné ložisko potvrdila až diagnostika na místě. Po výměně a funkční zkoušce pračka pracovala bez nadměrného hluku. Stejný zvuk u jiného stroje ještě není diagnóza.']],
+ ['cena-opravy-pracky.html', ['Příklad skutečné ceny: výměna ložiska AEG za 3 860 Kč', 'Při opravě pračky AEG L6FBG68SC v Praze 3 technik vyměnil vadné ložisko a ověřil chod pračky. Zákazník uhradil 3 860 Kč. Jde o cenu jedné doložené zakázky, nikoli pevnou sazbu pro jiný model nebo stejný příznak.']],
+]);
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ for(const [name,[heading,summary]] of serviceCaseGuides){
+  const file=resolve(dest,name);
+  const html=await readFile(file,'utf8');
+  if(html.split('</main>').length!==2)throw Error('Missing main section: '+name);
+  const evidence='<section class="soft" id="oprava-aeg-zizkov"><div class="wrap"><h2>'+escapeHtml(heading)+'</h2><p>'+escapeHtml(summary)+'</p><p><a href="'+zizkovWasherCase+'">Prohlédnout fotodokumentaci opravy v Žižkově</a></p></div></section>';
+  await writeFile(file,html.replace('</main>',evidence+'</main>'));
+ }
+}
+
 if(production&&url.origin==='https://elektrospecialist.cz')await finalizeIndexing({dest,origin:url.origin,locs});
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
-await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(updatedSymptomGuides.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; canonical duplicates excluded.');
