@@ -103,4 +103,4 @@ export async function refineHomepageSeo({dest,origin,locs}){
  }
 }
 
-export const refreshedDecember12 = new Set(['','pracka-bosch-e18.html','kontakt-firma.html','podminky-servisu.html','reklamace.html',...[...localCases.keys()].map(n=>'opravy-spotrebicu-praha-'+n+'.html')]);
+export const refreshedDecember12 = new Set(['','servis-praha-obvody.html','pracka-bosch-e18.html','kontakt-firma.html','podminky-servisu.html','reklamace.html',...[...localCases.keys()].map(n=>'opravy-spotrebicu-praha-'+n+'.html')]);
