@@ -8,7 +8,7 @@ const guarantee='Na všechny provedené opravy poskytujeme záruku 24 měsíců.
 const firm='https://www.firmy.cz/detail/13463315-elektro-specialist-praha-vysehrad.html';
 const visitorHours='<p><strong>Příjem zákazníků na adrese Vratislavova 21/26:</strong> Po–Pá 9:00–18:00, So–Ne 10:00–17:00.</p>';
 const originalPhoto='/realizace-media/005-01.webp';
-const faqContent = [["Kolik stojí oprava a výjezd technika?","Výjezd technika v Praze a Středočeském kraji je zdarma. Ceny v ceníku jsou orientační; částku podle modelu a zjištěné závady potvrdíme před zahájením opravy."],["Jak rychle může technik přijet?","Termín potvrdíme podle adresy, typu závady a aktuální dostupnosti technika. Pokud je závada naléhavá, sdělte nám to při objednání, abychom mohli ověřit nejbližší volný termín."],["Mohu objednat opravu o víkendu nebo ve svátek?","Ano, telefonické objednávky přijímáme denně od 8:00 do 23:00, včetně víkendů a svátků. Termín návštěvy potvrdíme podle dostupnosti technika."],["Opravujete i můj model a jste autorizovaný servis?","Jsme nezávislý servis, nikoli autorizovaný servis výrobců. Pošlete nám značku a model ze štítku, abychom mohli ověřit možnosti opravy a dostupnost dílů."],["Jaká je záruka na opravu?","Na všechny provedené opravy poskytujeme záruku 24 měsíců. Zákonná práva z vadného plnění zůstávají zachována."],["Co si mám připravit před příjezdem technika?","Připravte značku, model, popis závady a případný chybový kód. Při úniku vody, kouři nebo zápachu spáleniny spotřebič nepoužívejte a nerozebírejte ho."],["Vyplatí se oprava, nebo je lepší nový spotřebič?","Porovnejte cenu zjištěné opravy se stavem spotřebiče a s cenou vhodné náhrady. Po diagnostice vám sdělíme, co se musí opravit a kolik to bude stát; rozhodnutí je na vás."],["Co zahrnuje diagnostika a kdy se platí?","Při diagnostice technik ověří pravděpodobnou příčinu závady a navrhne další postup. Pokud opravu schválíte a provedeme ji, diagnostiku neúčtujeme. Při odmítnutí opravy může být zpoplatněna podle podmínek sjednaných předem."]];
+const faqContent = [["Kolik stojí oprava a výjezd technika?","Výjezd technika v Praze a Středočeském kraji je zdarma. Ceny v ceníku jsou orientační; částku podle modelu a zjištěné závady potvrdíme před zahájením opravy."],["Jak rychle může technik přijet?","Termín potvrdíme podle adresy, typu závady a aktuální dostupnosti technika. Pokud je závada naléhavá, sdělte nám to při objednání, abychom mohli ověřit nejbližší volný termín."],["Mohu objednat opravu o víkendu nebo ve svátek?","Ano. Telefonické objednávky přijímáme a technici vyjíždějí denně od 8:00 do 23:00. Termín návštěvy závisí na adrese a dostupnosti technika."],["Opravujete i můj model a jste autorizovaný servis?","Jsme nezávislý servis, nikoli autorizovaný servis výrobců. Pošlete nám značku a model ze štítku, abychom mohli ověřit možnosti opravy a dostupnost dílů."],["Jaká je záruka na opravu?","Na všechny provedené opravy poskytujeme záruku 24 měsíců. Zákonná práva z vadného plnění zůstávají zachována."],["Co si mám připravit před příjezdem technika?","Připravte značku, model, popis závady a případný chybový kód. Při úniku vody, kouři nebo zápachu spáleniny spotřebič nepoužívejte a nerozebírejte ho."],["Vyplatí se oprava, nebo je lepší nový spotřebič?","Porovnejte cenu zjištěné opravy se stavem spotřebiče a s cenou vhodné náhrady. Po diagnostice vám sdělíme, co se musí opravit a kolik to bude stát; rozhodnutí je na vás."],["Co zahrnuje diagnostika a kdy se platí?","Při diagnostice technik ověří pravděpodobnou příčinu závady a navrhne další postup. Pokud opravu schválíte a provedeme ji, diagnostiku neúčtujeme. Při odmítnutí opravy může být zpoplatněna podle podmínek sjednaných předem."]];
 const localCases=new Map([
  [3, ['Pračka AEG v Žižkově silně hučela při odstřeďování', 'U modelu AEG L6FBG68SC technik zjistil vadné ložisko, vyměnil je u zákazníka a ověřil chod pračky. Tato konkrétní oprava stála 3 860 Kč.', 'https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html', 'Fotografie opravy pračky v Žižkově']],
  [4, ['Trouba Gorenje na Praze 4 nehřála shora', 'Horní topné těleso bylo v pořádku. Příčinou byl vadný přepínač funkcí. Po výměně technik ověřil horní ohřev; konkrétní oprava stála 2 130 Kč.', '/trouba-nehreje.html#pripad-gorenje-praha-4', 'Podrobnosti opravy trouby Gorenje']],
@@ -31,7 +31,7 @@ export async function refineHomepageSeo({dest,origin,locs}){
  h=once(h,/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="'+title+'">');
  h=once(h,/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="'+description+'"><meta property="og:type" content="website"><meta property="og:url" content="'+origin+'/"><meta property="og:image" content="'+origin+originalPhoto+'"><meta property="og:image:alt" content="Dvířka pračky při skutečné opravě v Praze 7">');
  h=once(h,/<h1>Opravy domácích spotřebičů<br><span>u vás doma<\/span><\/h1>/,'<h1>Opravy domácích spotřebičů v Praze<br><span>u vás doma</span></h1>');
- h=once(h,/<p class="lead conversion-question">[^<]+<\/p>/,"<p class=\"lead conversion-question\">Elektro Specialist opravuje pračky, myčky nádobí, sušičky, trouby a indukční desky v Praze a Středočeském kraji. Výjezd technika je zdarma; diagnostiku neúčtujeme, pokud opravu schválíte a provedeme ji. Orientační ceny začínají od 990 Kč u myček, od 1 090 Kč u praček a sušiček a od 1 070 Kč u trub; cenu opravy indukce určíme podle závady. Objednávky přijímáme denně od 8:00 do 23:00 na čísle 770 644 383.</p>");
+ h=once(h,/<p class="lead conversion-question">[^<]+<\/p>/,"<p class=\"lead conversion-question\">Elektro Specialist opravuje pračky, myčky nádobí, sušičky, trouby a indukční desky v Praze a Středočeském kraji. Výjezd technika je zdarma; diagnostiku neúčtujeme, pokud opravu schválíte a provedeme ji. Orientační ceny začínají od 990 Kč u myček, od 1 090 Kč u praček a sušiček a od 1 070 Kč u trub; cenu opravy indukce určíme podle závady. Telefonické objednávky i výjezdy techniků probíhají denně od 8:00 do 23:00; konkrétní termín potvrdíme podle adresy a dostupnosti.</p>");
  h=once(h,/<div class="redesign-catalog" aria-label="Orientační ceny podle spotřebiče">[\s\S]*?<\/div><p class="redesign-note">[\s\S]*?<\/p>/,block=>block.replace('Orientační ceny podle spotřebiče','Služby podle spotřebiče').replace(/<strong>(?:od [^<]+|Dle závady)<\/strong>/g,'').replace(/<p class="redesign-note">[\s\S]*?<\/p>/,'<p class="redesign-note"><a href="#orientacni-ceny">Orientační ceník podle spotřebiče</a>.</p>'));
  h=once(h,/<section class="soft" id="orientacni-ceny">[\s\S]*?<\/section>/,block=>block
    .replace('Ceník oprav a skutečný příklad opravy','Orientační ceny oprav domácích spotřebičů')
@@ -74,6 +74,32 @@ export async function refineHomepageSeo({dest,origin,locs}){
    const keys=[['Oprava praček','servis-pracek-praha.html',1090],['Oprava myček nádobí','servis-mycek-praha.html',990],['Oprava sušiček','servis-susicek-praha.html',1090],['Oprava elektrických trub','servis-trub-praha.html',1070],['Oprava indukčních desek','servis-indukcnich-desek-praha.html',null]];
    business.hasOfferCatalog.itemListElement=keys.map(([name,slug,minPrice])=>({'@type':'Offer',url:origin+'/'+slug,itemOffered:{'@type':'Service',name,provider:{'@id':business['@id']}},...(minPrice===null?{}:{priceSpecification:{'@type':'PriceSpecification',minPrice,priceCurrency:'CZK'}})}));
    return open+JSON.stringify(data).replace(/</g,'\\u003c')+close;
+ });
+
+ // Keep real booking controls and the existing submission contract; remove duplicate contact actions.
+ const heroActions=/<div class="redesign-actions">[\s\S]*?<\/div>/;
+ const cleanedActions='<div class="redesign-actions"><a class="btn" href="tel:+420770644383">Zavolat: 770 644 383</a><a class="btn outline" href="https://wa.me/420770644383">Napsat na WhatsApp</a></div>';
+ h=once(h,heroActions,'__HOME_BOOKING_ACTIONS__');
+ h=h.replace(/ · Poradit se telefonicky: <a\b[^>]*>[^<]*<\/a>/g,'')
+    .replace(/\. Nebo volejte <a\b[^>]*>[^<]*<\/a>\./g,'.')
+    .replace(/<a\b[^>]*href=["'](?:tel:[^"']*|https:\/\/wa\.me\/[^"']*|\/?#callback)["'][^>]*>[\s\S]*?<\/a>/gi,'')
+    .replace(/<div class="buttons">\s*<\/div>/g,'')
+    .replace(/<section class="soft emergency-faq">[\s\S]*?<\/section>/g,'')
+    .replace(/alt="Servis sušičky prádla – ilustrační zobrazení"/g,'alt="Sušička prádla"')
+    .replace(/alt="Servis elektrické trouby – ilustrační zobrazení"/g,'alt="Elektrická trouba"')
+    .replace(/alt="Servis indukční varné desky – ilustrační zobrazení"/g,'alt="Indukční varná deska"')
+    .replace('Operátoři každý den','Telefonické objednávky a výjezdy každý den')
+    .replace('Spotřebič nefunguje? Zavolejte, pomůžeme vám najít řešení.','Jak domlouváme servisní výjezd')
+    .replace('__HOME_BOOKING_ACTIONS__',cleanedActions);
+ h=once(h,/(<section[^>]*id="kontakt"[^>]*>[\s\S]*?<h2>[^<]+<\/h2>)/,'$1<p><strong>Telefonické objednávky a výjezdy techniků:</strong> denně 8:00–23:00. Přesný termín závisí na adrese a dostupnosti technika.</p>');
+ h=once(h,/<section class="soft" id="orientacni-ceny">[\s\S]*?<\/section>/,block=>block.replace(/<tr><th scope="row">(?:Výjezd technika|Diagnostika při provedené opravě|Diagnostika při odmítnutí opravy|Indukční desky)[^<]*<\/th><td>[^<]*<\/td><\/tr>/g,''));
+ h=once(h,/<\/main>/,'<p class="wrap fine">Obsah: <a href="/kontakt-firma.html">Elektro Specialist s.r.o.</a> · Aktualizováno <time datetime="2026-12-12">12. prosince 2026</time>.</p></main>');
+ const dispatchHours={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],opens:'08:00',closes:'23:00'};
+ h=h.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(block,open,raw,close)=>{
+   const data=JSON.parse(raw);
+   if(data['@type']!=='Service')return block;
+   data.hoursAvailable=dispatchHours;
+   return open+JSON.stringify(data)+close;
  });
  await save('index.html',h);
 
