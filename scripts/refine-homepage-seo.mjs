@@ -77,11 +77,6 @@ export async function refineHomepageSeo({dest,origin,locs}){
  });
  await save('index.html',h);
 
- const about='Elektro Specialist s.r.o. je pražská servisní firma. Opravujeme domácí spotřebiče u zákazníků v Praze a Středočeském kraji. V poradně zveřejňujeme zdokumentované servisní případy a oddělujeme možné příčiny poruch od závad potvrzených diagnostikou. Nejsme prodejna elektroniky.';
- let c=await get('kontakt-firma.html');
- c=c.replace('<title>Kontakt a provozovatel | Elektro Specialist s.r.o.</title>','<title>O nás a kontakt | Elektro Specialist s.r.o.</title>').replace('<h1>Kontakt a provozovatel</h1>','<h1>O nás a kontakt</h1>').replace('<h2>Kdo poskytuje servis</h2>','<h2>Kdo poskytuje servis</h2><p>'+about+'</p><p><a href="/realizace.html">Prohlédnout doložené opravy</a> · <a href="/poradna.html">Servisní poradna</a></p>');
- c=once(c,/<h2>Provozní doba a havarijní servis<\/h2>/,'<h2>Návštěva provozovny</h2>'+visitorHours+'<h2>Telefonické objednávky a havarijní servis</h2>');
- await save('kontakt-firma.html',c);
  let t=await get('podminky-servisu.html');
  t=once(t,/<h2>Reklamace<\/h2>/,'<h2>Záruka a reklamace</h2><p>'+guarantee+'</p>');
  await save('podminky-servisu.html',t);
