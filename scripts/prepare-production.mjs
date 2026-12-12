@@ -246,41 +246,9 @@ function linkReviewedGuides(h,name){
 
 
 const publishedProjects = [
-  [
-    "https://elektrospecialist.info/",
-    "Elektro Specialist – fotodokumentace",
-    "Fotografie skutečných oprav a zkušenosti ze servisu."
-  ],
-  [
-    "https://diagnostikazdarma.cz/",
-    "Diagnostika Zdarma – domácí kávovary",
-    "Servis domácích kávovarů v Praze."
-  ],
-  [
-    "https://diagnostikazdarma.online/",
-    "Diagnostika Zdarma – profesionální kávovary",
-    "Servis profesionálních kávovarů a mlýnků pro firmy."
-  ],
-  [
-    "https://www.gastro-servis-expres.cz/",
-    "Gastro Servis Expres – akutní servis",
-    "Akutní servis gastro zařízení v Praze, zejména v Praze 1, 2 a 3."
-  ],
-  [
-    "https://gastro-servis-expres.online/",
-    "Gastro Opravy – plánovaná údržba",
-    "Údržba, servisní smlouvy a ověření náhradních dílů pro gastro provozy."
-  ],
-  [
-    "https://opravy-express.cz/",
-    "Opravy Express – servis spotřebičů",
-    "Opravy domácích spotřebičů, kávovarů a profesionálního gastro zařízení."
-  ],
-  [
-    "https://technik-soused.cz/",
-    "Technik Soused – poptávky a poradna",
-    "Portál pro poptávky na řemeslné práce a poradna o závadách."
-  ]
+  ["https://elektrospecialist.info/","Elektro Specialist – fotodokumentace","Fotografie skutečných oprav a zkušenosti ze servisu."],
+  ["https://diagnostikazdarma.cz/","Diagnostika Zdarma – domácí kávovary","Servis domácích kávovarů v Praze."],
+  ["https://www.gastro-servis-expres.cz/","Gastro Servis Expres – akutní servis","Akutní servis profesionálního gastro zařízení v Praze."]
 ];
 const companyId='https://elektrospecialist.cz/#organization';
 function normalizeCompanySchema(h, isHome){
@@ -299,7 +267,7 @@ function normalizeCompanySchema(h, isHome){
 }
 function relatedSites(h,business){
  const list=publishedProjects.map(([url,name,description,links])=>'<li><a href="'+escapeHtml(url)+'">'+escapeHtml(name)+'</a> · '+escapeHtml(description)+(links?' <a href="'+escapeHtml(links[0])+'">Šicí stroje</a> · <a href="'+escapeHtml(links[1])+'">Vysavače Dyson</a>':'')+'</li>').join('');
- const section='<section class="soft" id="projekty"><div class="wrap"><h2>Naše specializované weby</h2><p>Tyto weby provozuje Elektro Specialist s.r.o. Každý se věnuje jinému typu služby nebo poradenství. <a href="/kontakt-firma.html">Kontakt a údaje o provozovateli</a>.</p><ul>'+list+'</ul></div></section>';
+ const section='<section class="soft" id="projekty"><div class="wrap"><h2>Naše specializované weby</h2><p>Hledáte fotodokumentaci, servis domácího kávovaru nebo technika pro profesionální gastro zařízení? Tyto specializované weby provozuje Elektro Specialist s.r.o. <a href="/kontakt-firma.html">Kontakt a údaje o provozovateli</a>.</p><ul>'+list+'</ul></div></section>';
  const ref={"@id":companyId};
  const head={"@type":"WebSite","@id":"https://elektrospecialist.cz/#website","url":"https://elektrospecialist.cz/","name":"Elektro Specialist","inLanguage":"cs","publisher":ref};
  const itemList={"@type":"ItemList","@id":"https://elektrospecialist.cz/#projekty","name":"Naše specializované weby","itemListElement":publishedProjects.map(([url,name],i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"WebSite","@id":url+"#website",url,name,"publisher":ref}}))};
