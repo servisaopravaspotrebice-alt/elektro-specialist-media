@@ -37,7 +37,8 @@ const documentedAreas=[
  [3,'Pračka AEG v Žižkově','Při odstřeďování silně hučela. Technik potvrdil vadné ložisko, vyměnil je a ověřil chod pračky.'],
  [4,'Trouba Gorenje na Praze 4','Horní ohřev se obnovil po výměně vadného přepínače funkcí, nikoli topného tělesa.'],
  [6,'Myčka Bosch na Praze 6','Při hlášení E15 technik našel netěsnost u vany v oblasti čerpadla a vyměnil těsnění.'],
- [7,'Dvířka pračky na Praze 7','V místním přehledu najdete doloženou opravu dvířek a odkaz na fotografii.']
+ [7,'Dvířka pračky na Praze 7','V místním přehledu najdete doloženou opravu dvířek a odkaz na fotografii.'],
+ [10,'Trouba Amica v Záběhlicích','Po výměně podhořelého přepínače funkcí byla trouba znovu funkční.']
 ];
 const districtCases='<div class="cards">'+documentedAreas.map(([i,title,detail])=>'<article class="card"><h3>'+href(areaFile(i),title)+'</h3><p>'+esc(detail)+'</p></article>').join('')+'</div>';
 const cityBoundary='https://praha.eu/documents/d/praha/priloha-c-1-brezen-2025';
