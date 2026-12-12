@@ -462,7 +462,66 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   if(html.includes('https://maps.app.goo.gl/5jGoca9Hrc9frP116'))await writeFile(file,html.replaceAll('https://maps.app.goo.gl/5jGoca9Hrc9frP116','https://www.google.com/maps/place/Elektro+Specialist+s.r.o./data=!4m7!3m6!1s0x470b95a67973d257:0x8f666c07d5d45747!8m2!3d50.0662104!4d14.4191553!16s%2Fg%2F11w305pk17!19sChIJV9JzeaaVC0cRR1fU1QdsZo8'));
  }
 }
+
+const priorityEvidence=[["servis-pracek-praha.html","Kolik stála oprava hlučné pračky v Žižkově?","Výměna ložiska pračky AEG v Žižkově stála 3 860 Kč. Po zkoušce pračka odstřeďovala bez nadměrného hluku. Jde o cenu konkrétního zásahu, ne o ceníkovou sazbu.","aeg-pracka-zizkov","Prohlédnout servisní záznam pračky AEG","replace-washer"],["servis-mycek-praha.html","Jak se opravila myčka Bosch, která nevypouštěla?","U myčky Bosch v Praze 8 technik našel ve vypouštěcím čerpadle sklo a čerpadlo vyměnil. Zakázka s hlášením E24 a E23 stála 2 860 Kč.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít záznam opravy myčky Bosch","price"],["servis-susicek-praha.html","Kolik stála výměna pantu dvířek sušičky AEG?","Ve Velké Dobré technik vyměnil pant dvířek a ověřil chod sušičky. Celá zakázka stála 2 345 Kč. Cena platí pro tento případ.","aeg-susicka-pant-velka-dobra","Otevřít servisní záznam sušičky AEG"],["pracka-nevypousti-vodu.html","Příklad: pračka Candy po hlášení E03","U pračky Candy v Jesenici technik vyměnil vypouštěcí čerpadlo a pročistil odpad. Zakázka stála 2 540 Kč. Samotné hlášení neříká, že se musí vyměnit čerpadlo.","candy-e03-jesenice","Otevřít servisní záznam Candy E03"],["mycka-nevypousti-vodu.html","Příklad z Prahy 8: sklo ve vypouštěcím čerpadle","U myčky Bosch, která nevypouštěla a hlásila E24 a E23, našel technik sklo v čerpadle. Čerpadlo vyměnil. Vedle čištění hadice je to příklad jiného řešení stejného příznaku.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít servisní záznam z Prahy 8"],["mycka-bosch-e15.html","Kdy diagnostika E15 nevedla k opravě?","U myčky Bosch ve Velkých Popovicích technik zjistil poškozenou nádobu systému sušení. Zákazník se rozhodl spotřebič vyměnit. Účtovaných 1 500 Kč bylo za tento zásah bez opravy.","bosch-mycka-e15-diagnostika-velke-popovice","Otevřít záznam diagnostiky Bosch E15"],["mycka-electrolux-i20.html","Příklad i20: příčina byla v domovním odpadu","U myčky AEG v Liboměřicích technik při hlášení i20 zjistil problém v domovním odpadu. Oprava myčky ani vyčištění odpadu nejsou zaznamenány; případ vedeme jako diagnostiku.","aeg-mycka-i20-odpad-libomerice","Otevřít záznam diagnostiky AEG i20"],["cena-opravy-mycek.html","Příklad skutečné ceny: čerpadlo myčky Bosch","Výměna vypouštěcího čerpadla u myčky Bosch v Praze 8 stála v této zakázce 2 860 Kč. Technik našel v čerpadle sklo. Nejde o pevnou cenu za kód E24 nebo E23.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít zakázku Bosch za 2 860 Kč"],["mycka-bosch-e24.html","Příklad E24 a E23: sklo v čerpadle","Myčka v Praze 8 přestala vypouštět a hlásila E24 i E23. Technik našel sklo uvnitř vypouštěcího čerpadla a čerpadlo vyměnil. Tento nález není příčinou všech chyb E24.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít doloženou opravu"],["pracka-hluci.html","Druhý případ hluku: výměna ložisek na Lhotce","Pračka AEG v Praze 4 na Lhotce byla při odstřeďování velmi hlučná. Technik vyměnil ložiska. Zakázka stála 2 450 Kč; cena se liší podle modelu a zjištěné závady.","aeg-pracka-loziska-praha-4-lhotka","Otevřít servisní záznam pračky AEG na Lhotce"]]; 
+const priorityEvidencePages=new Set();
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const localUrl=name=>url.origin+'/'+(name==='index.html'?'':name);
+ const list=new Set(locs);
+ const docs=new Map();
+ for(const name of (await readdir(dest)).filter(n=>n.endsWith('.html'))){
+   docs.set(localUrl(name),{name,html:await readFile(resolve(dest,name),'utf8')});
+ }
+ const aliases=new Map();
+ for(const [address,{html}] of docs){
+   if(list.has(address))continue;
+   const robots=html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i)?.[0]??'';
+   const canonical=html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i)?.[1];
+   if(/\bnoindex\b/i.test(robots)&&canonical&&canonical!==address&&list.has(canonical)&&docs.has(canonical))aliases.set(address,canonical);
+ }
+ let changed=0, pages=0; const pairs=new Set();
+ const updateLinks=(html,address)=>html.replace(/(<a\b[^>]*?\s+href=)(["'])([^"']+)\2/gi,(tag,prefix,quote,raw)=>{
+   if(raw.startsWith('#'))return tag;
+   let u;try{u=new URL(raw,address)}catch{return tag}
+   const target=aliases.get(u.origin+u.pathname);
+   if(!target)return tag;
+   const anchor=u.hash.slice(1);
+   if(anchor&&!docs.get(target).html.includes('id="'+anchor+'"')&&!docs.get(target).html.includes("id='"+anchor+"'"))return tag;
+   pairs.add(address+' '+u.pathname);changed++;
+   return prefix+quote+new URL(target).pathname+u.search+u.hash+quote;
+ });
+ const portfolio=docs.get(localUrl('realizace.html')).html;
+ for(const [name,title,copy,caseId,label,placement] of priorityEvidence){
+   const record=docs.get(localUrl(name));
+   if(!record||!list.has(localUrl(name)))throw Error('Missing priority URL '+name);
+   if(!portfolio.includes('id="'+caseId+'"'))throw Error('Missing portfolio anchor '+caseId);
+   const id=placement==='replace-washer'?'oprava-aeg-zizkov':'overeny-servisni-pripad';
+   let original=record.html;
+   if(placement==='replace-washer'){
+     const marker=/<section class="soft" id="oprava-aeg-zizkov">[\s\S]*?<\/section>/;
+     if(!marker.test(original))throw Error('Missing original washer case');
+     original=original.replace(marker,'');
+   }
+   if(original.includes('id="'+id+'"'))throw Error('Duplicate case block: '+name);
+   const block='<section class="soft" id="'+id+'"><div class="wrap"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(copy)+'</p><p><a href="/realizace.html#'+caseId+'">'+escapeHtml(label)+'</a></p></div></section>';
+   if((placement==='price'||placement==='replace-washer')&&original.includes('<section class="soft" id="servisni-cenik-2026"')){
+     original=original.replace('<section class="soft" id="servisni-cenik-2026"',block+'<section class="soft" id="servisni-cenik-2026"');
+   }else{
+     if(original.split('</main>').length!==2)throw Error('Missing main section: '+name);
+     original=original.replace('</main>',block+'</main>');
+   }
+   record.html=original;priorityEvidencePages.add(name);
+ }
+ for(const [address,record] of docs){
+   if(!list.has(address))continue;
+   const revised=updateLinks(record.html,address);
+   if(revised!==record.html){pages++;priorityEvidencePages.add(record.name)}
+   if(priorityEvidencePages.has(record.name))await writeFile(resolve(dest,record.name),revised);
+ }
+ console.log('Internal link rollout: '+pairs.size+' unique source/target pairs ('+changed+' links on '+pages+' pages); '+priorityEvidence.length+' priority case placements.');
+}
+
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
-await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(refreshedDecember12.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; canonical duplicates excluded.');
