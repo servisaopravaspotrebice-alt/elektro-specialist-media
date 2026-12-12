@@ -1,0 +1,99 @@
+import {readFile, writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+
+const company='Elektro Specialist s.r.o.';
+const title='Servis domácích spotřebičů v Praze | Elektro Specialist';
+const description='Oprava praček, myček, sušiček, trub a indukce v Praze a Středočeském kraji. Výjezd zdarma, orientační cena předem. Volejte 770 644 383.';
+const guarantee='Na všechny provedené opravy poskytujeme záruku 24 měsíců. Zákonná práva z vadného plnění zůstávají zachována.';
+const firm='https://www.firmy.cz/detail/13463315-elektro-specialist-praha-vysehrad.html';
+const originalPhoto='/realizace-media/005-01.webp';
+const localCases=new Map([
+ [3, ['Pračka AEG v Žižkově silně hučela při odstřeďování', 'U modelu AEG L6FBG68SC technik zjistil vadné ložisko, vyměnil je u zákazníka a ověřil chod pračky. Tato konkrétní oprava stála 3 860 Kč.', 'https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html', 'Fotografie opravy pračky v Žižkově']],
+ [4, ['Trouba Gorenje na Praze 4 nehřála shora', 'Horní topné těleso bylo v pořádku. Příčinou byl vadný přepínač funkcí. Po výměně technik ověřil horní ohřev; konkrétní oprava stála 2 130 Kč.', '/trouba-nehreje.html#pripad-gorenje-praha-4', 'Podrobnosti opravy trouby Gorenje']],
+ [6, ['Myčka Bosch na Praze 6 hlásila E15', 'Myčka hlásila E15 a nepřetržitě vypouštěla. Technik našel netěsnost u vany v oblasti čerpadla a vyměnil těsnění. Tento zásah stál 2 640 Kč; stejný kód u jiného stroje neurčuje vadu.', 'https://elektrospecialist.info/pripady/oprava-mycky-bosch-e15-praha-6.html', 'Fotografie opravy myčky Bosch']],
+ [7, ['Oprava dvířek pračky na Praze 7', 'Za opravu dvířek pračky zákazník v tomto případě zaplatil 1 860 Kč. Cenu dalšího zásahu technik potvrdí až po upřesnění modelu a závady.', '/realizace.html', 'Přehled realizací a fotografie']],
+]);
+
+function once(html, pattern, replacement){
+ if(!pattern.test(html))throw new Error('Missing SEO source: '+pattern);
+ return html.replace(pattern,replacement);
+}
+
+export async function refineHomepageSeo({dest,origin,locs}){
+ const get=name=>readFile(resolve(dest,name),'utf8');
+ const save=(name,html)=>writeFile(resolve(dest,name),html);
+ let h=await get('index.html');
+ h=once(h,/<title>[^<]+<\/title>/, '<title>'+title+'</title>');
+ h=once(h,/<meta name="description" content="[^"]*">/, '<meta name="description" content="'+description+'">');
+ h=once(h,/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="'+title+'">');
+ h=once(h,/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="'+description+'"><meta property="og:type" content="website"><meta property="og:url" content="'+origin+'/"><meta property="og:image" content="'+origin+originalPhoto+'">');
+ h=once(h,/<h1>Opravy domácích spotřebičů<br><span>u vás doma<\/span><\/h1>/,'<h1>Opravy domácích spotřebičů v Praze<br><span>u vás doma</span></h1>');
+ h=once(h,/<p class="lead conversion-question">[^<]+<\/p>/,'<p class="lead conversion-question">Elektro Specialist opravuje pračky, myčky, sušičky, trouby a indukční desky u zákazníků v Praze a Středočeském kraji. Výjezd technika je zdarma. Diagnostiku při schválené a provedené opravě neúčtujeme. Ceny začínají od 990 Kč u myček; přesnou cenu potvrdíme před opravou. Telefonické objednávky přijímáme denně od 8:00 do 23:00 na čísle 770 644 383.</p>');
+ h=once(h,/<div class="redesign-catalog" aria-label="Orientační ceny podle spotřebiče">[\s\S]*?<\/div><p class="redesign-note">[\s\S]*?<\/p>/,block=>block.replace('Orientační ceny podle spotřebiče','Služby podle spotřebiče').replace(/<strong>(?:od [^<]+|Dle závady)<\/strong>/g,'').replace(/<p class="redesign-note">[\s\S]*?<\/p>/,'<p class="redesign-note"><a href="#orientacni-ceny">Orientační ceník podle spotřebiče</a>.</p>'));
+ h=once(h,/<section class="soft" id="orientacni-ceny">[\s\S]*?<\/section>/,block=>block
+   .replace('Ceník oprav a skutečný příklad opravy','Orientační ceny oprav domácích spotřebičů')
+   .replace('<table><thead>','<span id="servisni-cenik-2026"></span><div style="overflow-x:auto"><table><caption>Ceník k prosinci 2026</caption><thead>')
+   .replace(/<th>/g,'<th scope="col">')
+   .replace(/<tr><td>([^<]+)<\/td><td>/g,'<tr><th scope="row">$1</th><td>')
+   .replace(/<tr><td><a href="https:\/\/diagnostikazdarma\.cz\/">[^<]+<\/a><\/td><td>[^<]+<\/td><\/tr>/,'')
+   .replace(/<tr><th scope="row">Oprava dvířek pračky v Praze 7[^<]*<\/th><td>[^<]+<\/td><\/tr>/,'')
+   .replace('</table>','</table></div>')
+   .replace(' Uvedená realizace je samostatný skutečný případ.','')
+   .replace('<a href="realizace.html">Skutečné opravy</a>','<p>Podrobný ceník: <a href="/servis-pracek-praha.html#servisni-cenik-2026">pračky</a> · <a href="/servis-mycek-praha.html#servisni-cenik-2026">myčky</a> · <a href="/servis-susicek-praha.html#servisni-cenik-2026">sušičky</a> · <a href="/servis-trub-praha.html#servisni-cenik-2026">trouby</a>.</p>'));
+ h=once(h,/<section class="soft" id="servisni-cenik-2026">[\s\S]*?<\/section>/,'');
+ h=h.replace(/(<section[^>]*id="chybove-kody-servis"[^>]*>[\s\S]*?<\/section>)/,block=>block
+   .replace('<h2>Chybové kódy a ceny oprav</h2>','<h2>Chybové kódy spotřebičů</h2>')
+   .replace('<th>Možná cena opravy</th>','').replace(/<th>Možná cena opravy<\/th>/g,'')
+   .replace(/(<tr><th scope="row">[^<]*<\/th><td>[^<]*<\/td>)<td>[^<]*<\/td>(<\/tr>)/g,'$1$2'));
+ h=h.replaceAll('Případná smluvní záruka se řídí potvrzením o opravě. Zákonná práva z vadného plnění zůstávají zachována.',guarantee)
+  .replace('<strong>Praha: dle dostupnosti</strong><span>Praha a Středočeský kraj: termín podle dostupnosti.</span>','<strong>24 měsíců</strong><span>Záruka na provedené opravy</span>')
+  .replace('Výjezd je zdarma. Diagnostiku při schválené a provedené opravě neúčtujeme samostatně. Cenu a podmínky si odsouhlasíte předem.','Cenu a podmínky si odsouhlasíte předem.')
+  .replace('Dostupnost. Výjezd zdarma.','Dostupnost.')
+  .replace('podle dostupnosti. Výjezd zdarma.','podle dostupnosti.')
+  .replace('<a href="kontakt-firma.html">Ověřit údaje společnosti</a>','<a href="kontakt-firma.html">O nás a kontaktní údaje</a>')
+  .replace(/<a class="btn" href="tel:\+420770644383">Zavolat technikovi: \+420 770 644 383<\/a>/g,'');
+ const photo='<figure><a href="/realizace.html"><img src="'+originalPhoto+'" width="864" height="1536" alt="Dvířka pračky při skutečné opravě v Praze 7" loading="lazy" decoding="async" style="width:min(100%,360px);height:auto"></a><figcaption>Oprava dvířek pračky, Praha 7: doložená zakázka za 1 860 Kč.</figcaption></figure>';
+ h=once(h,/<img class="category-photo" src="images\/pracky\.webp"[^>]+>/,'<img class="category-photo" src="https://elektrospecialist.info/photos/1000149966.jpg" width="1400" height="1055" alt="Výměna ložiska pračky AEG v Praze 3 – Žižkov" loading="lazy" decoding="async">');
+ h=once(h,/<img class="category-photo" src="images\/mycky\.webp"[^>]+>/,'<img class="category-photo" src="https://elektrospecialist.info/photos/1000149962.jpg" width="1400" height="1055" alt="Servisní dokumentace myčky Bosch s chybou E15 v Praze 6" loading="lazy" decoding="async">');
+ h=once(h,/(<section class="soft" id="overene-realizace">[\s\S]*?<\/p>)/, '$1'+photo);
+ h=h.replace(/(<a class="btn dark-outline" href="https:\/\/maps\.app\.goo\.gl\/5jGoca9Hrc9frP116"[^>]*>Recenze a profil na Google<\/a>)/,'$1 <a href="'+firm+'">Veřejné recenze na Firmy.cz</a>');
+ h=h.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(block,open,raw,close)=>{
+   const data=JSON.parse(raw);
+   const business=data['@graph']?.find(n=>n['@id']===origin+'/#organization');
+   if(!business)return block;
+   business.email='specialistelektro@gmail.com';
+   business.sameAs=[firm,'https://mapy.com/cs/?source=firm&id=13463315',business.hasMap].filter(Boolean);
+   business.image=origin+originalPhoto;
+   const keys=[['Oprava praček','servis-pracek-praha.html',1090],['Oprava myček nádobí','servis-mycek-praha.html',990],['Oprava sušiček','servis-susicek-praha.html',1090],['Oprava elektrických trub','servis-trub-praha.html',1070],['Oprava indukčních desek','servis-indukcnich-desek-praha.html',null]];
+   business.hasOfferCatalog.itemListElement=keys.map(([name,slug,minPrice])=>({'@type':'Offer',url:origin+'/'+slug,itemOffered:{'@type':'Service',name,provider:{'@id':business['@id']}},...(minPrice===null?{}:{priceSpecification:{'@type':'PriceSpecification',minPrice,priceCurrency:'CZK'}})}));
+   return open+JSON.stringify(data).replace(/</g,'\\u003c')+close;
+ });
+ await save('index.html',h);
+
+ const about='Elektro Specialist s.r.o. je pražská servisní firma. Opravujeme domácí spotřebiče u zákazníků v Praze a Středočeském kraji. V poradně zveřejňujeme zdokumentované servisní případy a oddělujeme možné příčiny poruch od závad potvrzených diagnostikou. Nejsme prodejna elektroniky.';
+ let c=await get('kontakt-firma.html');
+ c=c.replace('<title>Kontakt a provozovatel | Elektro Specialist s.r.o.</title>','<title>O nás a kontakt | Elektro Specialist s.r.o.</title>').replace('<h1>Kontakt a provozovatel</h1>','<h1>O nás a kontakt</h1>').replace('<h2>Kdo poskytuje servis</h2>','<h2>Kdo poskytuje servis</h2><p>'+about+'</p><p><a href="/realizace.html">Prohlédnout doložené opravy</a> · <a href="/poradna.html">Servisní poradna</a></p>');
+ await save('kontakt-firma.html',c);
+ let t=await get('podminky-servisu.html');
+ t=once(t,/<h2>Reklamace<\/h2>/,'<h2>Záruka a reklamace</h2><p>'+guarantee+'</p>');
+ await save('podminky-servisu.html',t);
+ let r=await get('reklamace.html');
+ r=once(r,/Případná smluvní záruka se řídí potvrzením; zákonná práva z vadného plnění zůstávají zachována\./,guarantee);
+ await save('reklamace.html',r);
+ for(let district=1;district<=22;district++){
+   const name='opravy-spotrebicu-praha-'+district+'.html';
+   let p=await get(name);
+   const proof=localCases.get(district);
+   if(proof){
+     const [heading,summary,link,label]=proof;
+     p=once(p,/<\/main>/,'<section class="soft"><div class="wrap"><h2>'+heading+'</h2><p>'+summary+'</p><p><a href="'+link+'">'+label+'</a></p></div></section></main>');
+   }else{
+     p=once(p,/<meta name="robots" content="index,follow">/,'<meta name="robots" content="noindex,follow">');
+     const i=locs.indexOf(origin+'/'+name);
+     if(i!==-1)locs.splice(i,1);
+   }
+   await save(name,p);
+ }
+}
+
+export const refreshedDecember12 = new Set(['','kontakt-firma.html','podminky-servisu.html','reklamace.html',...[...localCases.keys()].map(n=>'opravy-spotrebicu-praha-'+n+'.html')]);
