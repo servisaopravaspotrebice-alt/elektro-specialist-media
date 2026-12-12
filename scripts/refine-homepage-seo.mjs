@@ -101,6 +101,8 @@ export async function refineHomepageSeo({dest,origin,locs}){
    data.hoursAvailable=dispatchHours;
    return open+JSON.stringify(data)+close;
  });
+ h=once(h,/<\/main>/,"<section class=\"soft\" id=\"vybrane-recenze\"><div class=\"wrap\"><h2>Vybrané recenze z Google Maps</h2><p>Zákazníci v těchto recenzích oceňují rychlou opravu pračky, přístup servisu a dochvilnost technika. Níže jsou stručná shrnutí, nikoli doslovné citace.</p><ul><li>Po rychlé opravě pračky byl zákazník se servisem spokojený. <a href=\"https://maps.app.goo.gl/durMfKpPcfPPxPin9\" rel=\"noopener noreferrer\">Recenze opravy pračky na Google Maps</a></li><li>Zákaznice byla spokojená s obsluhou a servis doporučila. <a href=\"https://maps.app.goo.gl/VbYTeg6WgLKFqW1x7\" rel=\"noopener noreferrer\">Recenze obsluhy na Google Maps</a></li><li>Zákaznice ocenila zdvořilost a dochvilnost technika. <a href=\"https://maps.app.goo.gl/YP61mEyEAseutdwDA\" rel=\"noopener noreferrer\">Recenze přístupu technika na Google Maps</a></li></ul></div></section></main>");
+ h=h.replace(/<a\b[^>]*>Recenze a profil na Google<\/a>/g,'').replace(/<a\b[^>]*>Veřejné recenze na Firmy\.cz<\/a>/g,'');
  await save('index.html',h);
 
  let t=await get('podminky-servisu.html');
