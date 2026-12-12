@@ -521,6 +521,49 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  console.log('Internal link rollout: '+pairs.size+' unique source/target pairs ('+changed+' links on '+pages+' pages); '+priorityEvidence.length+' priority case placements.');
 }
 
+
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const file=resolve(dest,'index.html');
+ let homepage=await readFile(file,'utf8');
+ function swap(pattern,updated){
+   if(!pattern.test(homepage))throw Error('Missing homepage source: '+pattern);
+   homepage=homepage.replace(pattern,()=>updated);
+ }
+ const flattened=[];
+ homepage=homepage.replace(/<script\b[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,(_,raw)=>{
+   const data=JSON.parse(raw);
+   flattened.push(...(data['@graph']||[data]));
+   return '';
+ });
+ const node=type=>{const values=flattened.filter(n=>n['@type']===type);if(values.length!==1)throw Error('Unexpected homepage type '+type);return values[0];};
+ const company=node('LocalBusiness'), website=node('WebSite'), faq=node('FAQPage');
+ company.geo={'@type':'GeoCoordinates',latitude:50.0662104,longitude:14.4191553};company.priceRange='od 990 Kč';
+ delete faq['@context'];
+ const service={"@type":"Service","@id":"https://elektrospecialist.cz/#service","url":"https://elektrospecialist.cz/","name":"Opravy domácích spotřebičů","serviceType":"Opravy domácích spotřebičů u zákazníka","description":"Opravujeme pračky, myčky nádobí, sušičky, elektrické trouby a indukční desky u zákazníků v Praze a Středočeském kraji. Telefonické objednávky i výjezdy techniků probíhají denně od 8:00 do 23:00; termín potvrdíme podle adresy a dostupnosti technika.","provider":{"@id":"https://elektrospecialist.cz/#organization"},"areaServed":[{"@type":"City","name":"Praha"},{"@type":"AdministrativeArea","name":"Středočeský kraj"}],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}};
+ const combined={'@context':'https://schema.org','@graph':[company,website,service,faq]};
+ swap(/<\/head>/,'<script type="application/ld+json">\n'+JSON.stringify(combined,null,2).replace(/</g,'\\u003c')+'\n</script>\n</head>');
+ swap(/<section class="soft conversion-steps">[\s\S]*?<\/section>/,"<section class=\"soft conversion-steps\" id=\"jak-probiha-oprava\"><div class=\"wrap\"><p class=\"eyebrow\">Jednoduchý postup</p><h2>Jak probíhá oprava</h2><p>Nejdřív upřesníme závadu a termín; opravu provedeme až po vašem schválení ceny.</p><div class=\"steps\"><div class=\"step\"><h3>1. Poptávka</h3><p>Sdělte typ nebo model spotřebiče, příznak závady a adresu.</p></div><div class=\"step\"><h3>2. Potvrzení ceny a času</h3><p>Sdělíme orientační cenu a termín výjezdu potvrdíme podle adresy a dostupnosti technika.</p></div><div class=\"step\"><h3>3. Výjezd a diagnostika</h3><p>Technik prověří závadu a před opravou potvrdí cenu práce a dílů. Výjezd je zdarma; diagnostiku neúčtujeme při schválené a provedené opravě.</p></div><div class=\"step\"><h3>4. Oprava a platba</h3><p>Po vašem souhlasu provedeme opravu, pokud to závada a dostupnost dílů umožňují. Úhrada proběhne podle dohodnutých podmínek.</p></div></div></div></section>");
+ swap(/<section class="soft"><div class="wrap"><h2>Servis podle města<\/h2>[\s\S]*?<\/section>/,"<section class=\"soft\" id=\"kde-pracujeme\"><div class=\"wrap\"><h2>Kde pracujeme</h2><p>Vyjíždíme do všech oblastí Praha 1 až 22 a do Středočeského kraje. Termín potvrdíme podle přesné adresy a dostupnosti technika.</p><p><a href=\"/servis-praha-obvody.html\">Praha 1 až 22</a> · <a href=\"/servis-mesta.html\">Středočeský kraj</a></p></div></section>");
+ swap(/Názvy výrobců označují servisované spotřebiče, nikoli autorizaci či zastoupení výrobce\./,'Jsme nezávislý servis, nikoli autorizovaný servis výrobce.');
+ swap(/>Kontakt a ověření společnosti<\/a>/,'>O nás a kontakt</a>');
+ homepage=homepage.replace(/<footer\b[\s\S]*?<\/footer>/,footer=>footer.replace('IČO 17707943 · Vratislavova 21/26, Praha 2<br>','IČO 17707943 · Vratislavova 21/26, 128 00 Praha 2<br>Jsme nezávislý servis, nikoli autorizovaný servis výrobce.<br>').replace('>Kontakt a provozovatel</a>','>O nás a kontakt</a>'));
+ const absolute=u=>{
+    if(!u||u.startsWith('//'))return u;
+    if(/^[a-z][a-z0-9+.-]*:/i.test(u)){
+       let link=new URL(u);return /^https?:$/.test(link.protocol)&&link.hostname===url.hostname?link.pathname+link.search+link.hash:u;
+    }
+    return u.startsWith('/')?u:'/'+u;
+ };
+ homepage=homepage.replace(/<(?:a|img|script|link|source|video)\b[^>]*>/gi,tag=>
+   /^<link[^>]*rel=["']canonical["']/i.test(tag)?tag:
+   tag.replace(/\b(href|src|srcset)=(["'])(.*?)\2/g,(_,key,q,v)=>{
+      const value=key==='srcset'?v.split(',').filter(s=>s.trim()).map(s=>s.trim().replace(/^\S+/,absolute)).join(', '):absolute(v);
+      return key+'='+q+value+q;
+   }));
+ swap(/<script src="\/events\.js" defer><\/script>/,"<script src=\"/events.js\" defer></script>\n<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n  document.querySelectorAll('.top .links, .top .appliance-nav').forEach(function (nav) {\n    var seen = new Set();\n    nav.querySelectorAll('a[href]').forEach(function (link) {\n      var url = new URL(link.href, location.href);\n      if (url.origin !== location.origin ||\n          (url.pathname !== '/realizace.html' && url.pathname !== '/servis-mesta.html')) return;\n      var key = url.pathname + url.search + url.hash;\n      if (seen.has(key)) link.remove();\n      else { seen.add(key); link.setAttribute('href', key); }\n    });\n  });\n});\n</script>");
+ await writeFile(file,homepage);
+}
+
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
 await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
