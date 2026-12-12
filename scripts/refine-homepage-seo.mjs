@@ -89,7 +89,7 @@ export async function refineHomepageSeo({dest,origin,locs}){
  r=once(r,/Případná smluvní záruka se řídí potvrzením; zákonná práva z vadného plnění zůstávají zachována\./,guarantee);
  await save('reklamace.html',r);
  const oven=await get('servis-trub-praha.html');
- await save('servis-trub-praha.html',once(oven,/<\/main>/,'<section class="soft" id="pripad-amica-praha-10"><div class="wrap"><h2>Z praxe: trouba Amica v Záběhlicích nehřála</h2><p>Technik vyměnil podhořelý přepínač funkcí a ověřil chod trouby. Oprava stála 2 800 Kč; nejde o sazbu pro jinou zakázku.</p><p><a href="/realizace.html#amica-trouba-praha-10">Celý případ opravy trouby Amica</a></p></div></section></main>'));
+ await save('servis-trub-praha.html',once(oven,/<\/main>/,'<section class="soft" id="pripad-amica-praha-10"><div class="wrap"><h2>Z praxe: trouba Amica v Záběhlicích nehřála</h2><p>Technik vyměnil podhořelý přepínač funkcí a ověřil chod trouby. Oprava stála 2 800 Kč; nejde o sazbu pro jinou zakázku.</p><p><a href="/realizace.html#amica-trouba-praha-10">Celý případ opravy trouby Amica</a></p><h3>Zanussi: nefungoval horkovzduch</h3><p>V Praze 14 na Černém Mostě technik vyměnil kruhové topné těleso. Tato konkrétní oprava stála 2 350 Kč.</p><p><a href="/realizace.html#zanussi-trouba-horkovzduch-praha-14">Celý případ opravy trouby Zanussi</a></p></div></section></main>'));
  for(let district=1;district<=22;district++){
    const name='opravy-spotrebicu-praha-'+district+'.html';
    let p=await get(name);
