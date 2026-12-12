@@ -6,6 +6,7 @@ const title='Servis domácích spotřebičů v Praze | Elektro Specialist';
 const description='Oprava praček, myček, sušiček, trub a indukce v Praze a Středočeském kraji. Výjezd zdarma, orientační cena předem. Volejte 770 644 383.';
 const guarantee='Na všechny provedené opravy poskytujeme záruku 24 měsíců. Zákonná práva z vadného plnění zůstávají zachována.';
 const firm='https://www.firmy.cz/detail/13463315-elektro-specialist-praha-vysehrad.html';
+const visitorHours='<p><strong>Příjem zákazníků na adrese Vratislavova 21/26:</strong> Po–Pá 9:00–18:00, So–Ne 10:00–17:00.</p>';
 const originalPhoto='/realizace-media/005-01.webp';
 const localCases=new Map([
  [3, ['Pračka AEG v Žižkově silně hučela při odstřeďování', 'U modelu AEG L6FBG68SC technik zjistil vadné ložisko, vyměnil je u zákazníka a ověřil chod pračky. Tato konkrétní oprava stála 3 860 Kč.', 'https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html', 'Fotografie opravy pračky v Žižkově']],
@@ -50,6 +51,7 @@ export async function refineHomepageSeo({dest,origin,locs}){
   .replace('Výjezd je zdarma. Diagnostiku při schválené a provedené opravě neúčtujeme samostatně. Cenu a podmínky si odsouhlasíte předem.','Cenu a podmínky si odsouhlasíte předem.')
   .replace('Dostupnost. Výjezd zdarma.','Dostupnost.')
   .replace('podle dostupnosti. Výjezd zdarma.','podle dostupnosti.')
+  .replace('IČO 17707943. Vratislavova 21/26, Praha 2 – Vyšehrad.</p>','IČO 17707943. Vratislavova 21/26, Praha 2 – Vyšehrad.</p>'+visitorHours)
   .replace('<a href="kontakt-firma.html">Ověřit údaje společnosti</a>','<a href="kontakt-firma.html">O nás a kontaktní údaje</a>')
   .replace(/<a class="btn" href="tel:\+420770644383">Zavolat technikovi: \+420 770 644 383<\/a>/g,'');
  const photo='<figure><a href="/realizace.html"><img src="'+originalPhoto+'" width="864" height="1536" alt="Dvířka pračky při skutečné opravě v Praze 7" loading="lazy" decoding="async" style="width:min(100%,360px);height:auto"></a><figcaption>Oprava dvířek pračky, Praha 7: doložená zakázka za 1 860 Kč.</figcaption></figure>';
@@ -62,6 +64,7 @@ export async function refineHomepageSeo({dest,origin,locs}){
    const business=data['@graph']?.find(n=>n['@id']===origin+'/#organization');
    if(!business)return block;
    business.email='specialistelektro@gmail.com';
+   business.openingHoursSpecification=[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'18:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:['Saturday','Sunday'],opens:'10:00',closes:'17:00'}];
    business.sameAs=[firm,'https://mapy.com/cs/?source=firm&id=13463315',business.hasMap].filter(Boolean);
    business.image=origin+originalPhoto;
    const keys=[['Oprava praček','servis-pracek-praha.html',1090],['Oprava myček nádobí','servis-mycek-praha.html',990],['Oprava sušiček','servis-susicek-praha.html',1090],['Oprava elektrických trub','servis-trub-praha.html',1070],['Oprava indukčních desek','servis-indukcnich-desek-praha.html',null]];
@@ -73,6 +76,7 @@ export async function refineHomepageSeo({dest,origin,locs}){
  const about='Elektro Specialist s.r.o. je pražská servisní firma. Opravujeme domácí spotřebiče u zákazníků v Praze a Středočeském kraji. V poradně zveřejňujeme zdokumentované servisní případy a oddělujeme možné příčiny poruch od závad potvrzených diagnostikou. Nejsme prodejna elektroniky.';
  let c=await get('kontakt-firma.html');
  c=c.replace('<title>Kontakt a provozovatel | Elektro Specialist s.r.o.</title>','<title>O nás a kontakt | Elektro Specialist s.r.o.</title>').replace('<h1>Kontakt a provozovatel</h1>','<h1>O nás a kontakt</h1>').replace('<h2>Kdo poskytuje servis</h2>','<h2>Kdo poskytuje servis</h2><p>'+about+'</p><p><a href="/realizace.html">Prohlédnout doložené opravy</a> · <a href="/poradna.html">Servisní poradna</a></p>');
+ c=once(c,/<h2>Provozní doba a havarijní servis<\/h2>/,'<h2>Návštěva provozovny</h2>'+visitorHours+'<h2>Telefonické objednávky a havarijní servis</h2>');
  await save('kontakt-firma.html',c);
  let t=await get('podminky-servisu.html');
  t=once(t,/<h2>Reklamace<\/h2>/,'<h2>Záruka a reklamace</h2><p>'+guarantee+'</p>');
