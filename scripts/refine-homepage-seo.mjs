@@ -13,7 +13,8 @@ const localCases=new Map([
  [3, ['Pračka AEG v Žižkově silně hučela při odstřeďování', 'U modelu AEG L6FBG68SC technik zjistil vadné ložisko, vyměnil je u zákazníka a ověřil chod pračky. Tato konkrétní oprava stála 3 860 Kč.', 'https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html', 'Fotografie opravy pračky v Žižkově']],
  [4, ['Trouba Gorenje na Praze 4 nehřála shora', 'Horní topné těleso bylo v pořádku. Příčinou byl vadný přepínač funkcí. Po výměně technik ověřil horní ohřev; konkrétní oprava stála 2 130 Kč.', '/trouba-nehreje.html#pripad-gorenje-praha-4', 'Podrobnosti opravy trouby Gorenje']],
  [6, ['Myčka Bosch na Praze 6 hlásila E15', 'Myčka hlásila E15 a nepřetržitě vypouštěla. Technik našel netěsnost u vany v oblasti čerpadla a vyměnil těsnění. Tento zásah stál 2 640 Kč; stejný kód u jiného stroje neurčuje vadu.', 'https://elektrospecialist.info/pripady/oprava-mycky-bosch-e15-praha-6.html', 'Fotografie opravy myčky Bosch']],
- [7, ['Oprava dvířek pračky na Praze 7', 'Za opravu dvířek pračky zákazník v tomto případě zaplatil 1 860 Kč. Cenu dalšího zásahu technik potvrdí až po upřesnění modelu a závady.', '/realizace.html', 'Přehled realizací a fotografie']],
+ [7, ['Oprava dvířek pračky na Praze 7', 'Za opravu dvířek pračky zákazník v tomto případě zaplatil 1 860 Kč. Cenu dalšího zásahu technik potvrdí až po upřesnění modelu a závady.', '/realizace.html#pracka-praha-7', 'Přehled realizací a fotografie']],
+ [10, ['Trouba Amica v Záběhlicích nehřála', 'Technik našel podhořelý přepínač funkcí, vyměnil ho a zprovoznil troubu. Tato konkrétní oprava stála 2 800 Kč.', '/realizace.html#amica-trouba-praha-10', 'Celý případ opravy trouby Amica']],
 ]);
 
 function once(html, pattern, replacement){
@@ -87,6 +88,8 @@ export async function refineHomepageSeo({dest,origin,locs}){
  let r=await get('reklamace.html');
  r=once(r,/Případná smluvní záruka se řídí potvrzením; zákonná práva z vadného plnění zůstávají zachována\./,guarantee);
  await save('reklamace.html',r);
+ const oven=await get('servis-trub-praha.html');
+ await save('servis-trub-praha.html',once(oven,/<\/main>/,'<section class="soft" id="pripad-amica-praha-10"><div class="wrap"><h2>Z praxe: trouba Amica v Záběhlicích nehřála</h2><p>Technik vyměnil podhořelý přepínač funkcí a ověřil chod trouby. Oprava stála 2 800 Kč; nejde o sazbu pro jinou zakázku.</p><p><a href="/realizace.html#amica-trouba-praha-10">Celý případ opravy trouby Amica</a></p></div></section></main>'));
  for(let district=1;district<=22;district++){
    const name='opravy-spotrebicu-praha-'+district+'.html';
    let p=await get(name);
@@ -103,4 +106,4 @@ export async function refineHomepageSeo({dest,origin,locs}){
  }
 }
 
-export const refreshedDecember12 = new Set(['','servis-praha-obvody.html','pracka-bosch-e18.html','kontakt-firma.html','podminky-servisu.html','reklamace.html',...[...localCases.keys()].map(n=>'opravy-spotrebicu-praha-'+n+'.html')]);
+export const refreshedDecember12 = new Set(['','realizace.html','servis-trub-praha.html','servis-praha-obvody.html','pracka-bosch-e18.html','kontakt-firma.html','podminky-servisu.html','reklamace.html',...[...localCases.keys()].map(n=>'opravy-spotrebicu-praha-'+n+'.html')]);
