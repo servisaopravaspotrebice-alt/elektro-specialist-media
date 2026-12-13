@@ -464,6 +464,19 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 }
 
 const priorityEvidence=[["servis-pracek-praha.html","Kolik stála oprava hlučné pračky v Žižkově?","Výměna ložiska pračky AEG v Žižkově stála 3 860 Kč. Po zkoušce pračka odstřeďovala bez nadměrného hluku. Jde o cenu konkrétního zásahu, ne o ceníkovou sazbu.","aeg-pracka-zizkov","Prohlédnout servisní záznam pračky AEG","replace-washer"],["servis-mycek-praha.html","Jak se opravila myčka Bosch, která nevypouštěla?","U myčky Bosch v Praze 8 technik našel ve vypouštěcím čerpadle sklo a čerpadlo vyměnil. Zakázka s hlášením E24 a E23 stála 2 860 Kč.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít záznam opravy myčky Bosch","price"],["servis-susicek-praha.html","Kolik stála výměna pantu dvířek sušičky AEG?","Ve Velké Dobré technik vyměnil pant dvířek a ověřil chod sušičky. Celá zakázka stála 2 345 Kč. Cena platí pro tento případ.","aeg-susicka-pant-velka-dobra","Otevřít servisní záznam sušičky AEG"],["pracka-nevypousti-vodu.html","Příklad: pračka Candy po hlášení E03","U pračky Candy v Jesenici technik vyměnil vypouštěcí čerpadlo a pročistil odpad. Zakázka stála 2 540 Kč. Samotné hlášení neříká, že se musí vyměnit čerpadlo.","candy-e03-jesenice","Otevřít servisní záznam Candy E03"],["mycka-nevypousti-vodu.html","Příklad z Prahy 8: sklo ve vypouštěcím čerpadle","U myčky Bosch, která nevypouštěla a hlásila E24 a E23, našel technik sklo v čerpadle. Čerpadlo vyměnil. Vedle čištění hadice je to příklad jiného řešení stejného příznaku.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít servisní záznam z Prahy 8"],["mycka-bosch-e15.html","Kdy diagnostika E15 nevedla k opravě?","U myčky Bosch ve Velkých Popovicích technik zjistil poškozenou nádobu systému sušení. Zákazník se rozhodl spotřebič vyměnit. Účtovaných 1 500 Kč bylo za tento zásah bez opravy.","bosch-mycka-e15-diagnostika-velke-popovice","Otevřít záznam diagnostiky Bosch E15"],["mycka-electrolux-i20.html","Příklad i20: příčina byla v domovním odpadu","U myčky AEG v Liboměřicích technik při hlášení i20 zjistil problém v domovním odpadu. Oprava myčky ani vyčištění odpadu nejsou zaznamenány; případ vedeme jako diagnostiku.","aeg-mycka-i20-odpad-libomerice","Otevřít záznam diagnostiky AEG i20"],["cena-opravy-mycek.html","Příklad skutečné ceny: čerpadlo myčky Bosch","Výměna vypouštěcího čerpadla u myčky Bosch v Praze 8 stála v této zakázce 2 860 Kč. Technik našel v čerpadle sklo. Nejde o pevnou cenu za kód E24 nebo E23.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít zakázku Bosch za 2 860 Kč"],["mycka-bosch-e24.html","Příklad E24 a E23: sklo v čerpadle","Myčka v Praze 8 přestala vypouštět a hlásila E24 i E23. Technik našel sklo uvnitř vypouštěcího čerpadla a čerpadlo vyměnil. Tento nález není příčinou všech chyb E24.","bosch-mycka-e24-e23-sklo-praha-8","Otevřít doloženou opravu"],["pracka-hluci.html","Druhý případ hluku: výměna ložisek na Lhotce","Pračka AEG v Praze 4 na Lhotce byla při odstřeďování velmi hlučná. Technik vyměnil ložiska. Zakázka stála 2 450 Kč; cena se liší podle modelu a zjištěné závady.","aeg-pracka-loziska-praha-4-lhotka","Otevřít servisní záznam pračky AEG na Lhotce"]]; 
+const pragueCaseCards = {
+  'servis-pracek-praha.html': [
+    ['aeg-pracka-zizkov', 'AEG v Žižkově: hučení při odstřeďování', 'Pračka při odstřeďování silně hučela. Technik vyměnil vadné ložisko a při zkoušce pračka pracovala bez nadměrného hluku. Zakázka stála 3 860 Kč.'],
+    ['aeg-pracka-1998-filtr-cerpadlo-praha-4', 'AEG v Praze 4: únik vody při odstřeďování', 'Při odstřeďování unikala voda a filtr nešel vytáhnout. Technik vyčistil filtr a vyměnil vypouštěcí čerpadlo a dva tlumiče. Cena dokončené opravy byla 3 460 Kč.'],
+    ['pracka-praha-7', 'Pračka v Praze 7: ulomený háček dvířek', 'Ulomený háček zůstal v zámku. Technik odstranil ulomenou část a vyměnil háček přímo u zákazníka. Původní zámek nebylo nutné měnit. Zakázka stála 1 860 Kč.']
+  ],
+  'servis-mycek-praha.html': [
+    ['bosch-mycka-e24-e23-sklo-praha-8', 'Bosch v Praze 8: myčka nevypouštěla', 'Myčka hlásila E24 a E23. Technik našel sklo ve vypouštěcím čerpadle a čerpadlo vyměnil. Cena dokončené opravy byla 2 860 Kč.'],
+    ['bosch-mycka-e15-praha-6', 'Bosch v Praze 6: chyba E15 a netěsnost', 'Myčka nepřetržitě vypouštěla. Technik našel netěsnost u vany, vyměnil těsnění a funkční zkouška potvrdila, že myčka pracuje. Zakázka stála 2 640 Kč.', boschE15Case],
+    ['aeg-mycka-i20', 'AEG: chyba i20 a neprůchodná odtoková hadice', 'Myčka nevypouštěla. Technik vyčistil odtokovou hadici bez výměny dílů. Při zkoušce myčka napouštěla i vypouštěla. Zakázka stála 1 680 Kč.', aegI20Case]
+  ]
+};
+
 const priorityEvidencePages=new Set();
 if(production&&url.origin==='https://elektrospecialist.cz'){
  const localUrl=name=>url.origin+'/'+(name==='index.html'?'':name);
@@ -503,7 +516,18 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
      original=original.replace(marker,'');
    }
    if(original.includes('id="'+id+'"'))throw Error('Duplicate case block: '+name);
-   const block='<section class="soft" id="'+id+'"><div class="wrap"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(copy)+'</p><p><a href="/realizace.html#'+caseId+'">'+escapeHtml(label)+'</a></p></div></section>';
+   const cards=pragueCaseCards[name];
+   if(name==='servis-mycek-praha.html'){
+     const marker=/<section class="soft" id="overene-opravy-mycek">[\s\S]*?<\/section>/;
+     if(!marker.test(original))throw Error('Missing original dishwasher cases');
+     original=original.replace(marker,'');
+   }
+   const block=cards
+     ? '<section class="soft" id="'+id+'"><div class="wrap"'+(name==='servis-mycek-praha.html'?' id="overene-opravy-mycek"':'')+'><h2>Ukázky oprav a skutečné ceny</h2><p>Uvedené ceny platí pro tyto konkrétní zakázky. Cenu vaší opravy potvrdíme po diagnostice.</p>'+cards.map(([anchor,heading,summary,photo])=>{
+         if(!portfolio.includes('id="'+anchor+'"'))throw Error('Missing portfolio anchor '+anchor);
+         return '<article><h3>'+escapeHtml(heading)+'</h3><p>'+escapeHtml(summary)+'</p><p><a href="/realizace.html#'+anchor+'">Servisní záznam: '+escapeHtml(heading)+'</a>'+(photo?' · <a href="'+escapeHtml(photo)+'">Fotodokumentace</a>':'')+'</p></article>';
+       }).join('')+'</div></section>'
+     : '<section class="soft" id="'+id+'"><div class="wrap"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(copy)+'</p><p><a href="/realizace.html#'+caseId+'">'+escapeHtml(label)+'</a></p></div></section>';
    if((placement==='price'||placement==='replace-washer')&&original.includes('<section class="soft" id="servisni-cenik-2026"')){
      original=original.replace('<section class="soft" id="servisni-cenik-2026"',block+'<section class="soft" id="servisni-cenik-2026"');
    }else{
@@ -565,6 +589,6 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 }
 
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
-await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(pragueCaseCards[l.slice(url.origin.length+1)]?'<lastmod>2026-12-13</lastmod>':(refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; canonical duplicates excluded.');
