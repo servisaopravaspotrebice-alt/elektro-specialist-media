@@ -1,3 +1,4 @@
+import {inlinePublicStyles} from './inline-public-styles.mjs';
 import {cleanPublicVisualCopy} from './clean-public-visual-copy.mjs';
 import {updateVisitTerms} from './update-visit-terms.mjs';
 import {refineHomepageSeo, refreshedDecember12} from './refine-homepage-seo.mjs';
@@ -596,6 +597,7 @@ if(production&&url.origin==='https://elektrospecialist.cz')await publishExtraCit
 if(production&&url.origin==='https://elektrospecialist.cz')await publishLocalRequestForms({dest});
 if(production&&url.origin==='https://elektrospecialist.cz')await updateVisitTerms(dest);
 if(production&&url.origin==='https://elektrospecialist.cz')await cleanPublicVisualCopy(dest);
+if(production&&url.origin==='https://elektrospecialist.cz')await inlinePublicStyles(dest);
 
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
