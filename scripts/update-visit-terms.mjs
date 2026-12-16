@@ -47,7 +47,7 @@ export async function updateVisitTerms(dest) {
   const old = await readFile(file, 'utf8');
   let html = old;
   for (const [from,to] of replacements) html = html.replaceAll(from, to);
-  const landing = /^(?:index|servis-spotrebicu|servis-mesta|servis-praha-obvody|servis-spotrebicu-brno|(?:mesto-.+-)?servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)-.+|opravy-spotrebicu-praha-\d+)\.html$/;
+  const landing = /^(?:index|servis-spotrebicu|servis-mesta|servis-praha-obvody|servis-spotrebicu-brno|mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)|servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)-.+|opravy-spotrebicu-praha-\d+)\.html$/;
   if (landing.test(e.name)) {
    const hero = /<main\b[^>]*>\s*<section\b[^>]*>[\s\S]*?<\/h1>/;
    if (!hero.test(html)) throw Error('Visit notice: missing landing hero in ' + e.name);
@@ -59,7 +59,38 @@ export async function updateVisitTerms(dest) {
     html = html.replace(hero, block => block + '<p class="service-hours visit-term"><strong>' + heading + ':</strong> ' + note + '</p>');
    }
   }
+  html = addLocalCoverage(html, e.name);
   if (html !== old) { await writeFile(file,html); changed++; }
  }
  console.log('Usual technician visit time updated on ' + changed + ' pages.');
+}
+
+// Service coverage is display copy. Keep city names used for search filters,
+// lead routing, addresses, breadcrumbs, and historical jobs unchanged.
+function addLocalCoverage(html, name) {
+ const category = '(?:pracek|mycek|susicek|trub|indukcnich-desek)';
+ const city = new RegExp('^mesto-.+-servis-' + category + '\\.html$').test(name);
+ const alias = new RegExp('^servis-' + category + '-.+\\.html$').test(name)
+   && /<link rel="canonical" href="https:\/\/elektrospecialist\.cz\/mesto-.+-servis-[a-z-]+\.html">/.test(html);
+ const brno = name === 'servis-spotrebicu-brno.html';
+ const prague = name === 'index.html' || new RegExp('^servis-' + category + '-praha\\.html$').test(name);
+ const extend = text => /\ba okolí\b/.test(text) ? text : text.trimEnd().replace(/[.!]$/, '') + ' a okolí';
+ if (city || alias || brno || prague) {
+  function titleCoverage(s) {
+   if (name === 'index.html') return s.replace('v Praze', 'v Praze a okolí');
+   return s.replace(/^(.*?)(\s*\|.*)?$/, (_, label, suffix) => extend(label) + (suffix || ''));
+  }
+  html = html.replace(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/i, (_, attrs, content) => {
+   if (name === 'index.html') content = content.replace('v Praze', 'v Praze a okolí');
+   else if (/<span[^>]*>[^<]+<\/span>\s*$/.test(content)) {
+    content = content.replace(/(<span[^>]*>)([^<]+)(<\/span>\s*)$/, (_, open, value, close) => open + extend(value) + close);
+   } else content = extend(content);
+   return '<h1' + (attrs || '') + '>' + content + '</h1>';
+  }).replace(/<title>([^<]+)<\/title>/, (_, title) => '<title>' + titleCoverage(title) + '</title>');
+ }
+ if (name === 'servis-mesta.html') {
+  html = html.replace(/(data-city-name="[^"]+"[^>]*>\s*<h2>)([^<]+)(<\/h2>)/g, (_, open, city, close) => open + extend(city) + close);
+  html = html.replace(/<h3>(Karlovy Vary|Liberec|Plzeň|Brno)<\/h3>/g, (_, city) => '<h3>' + extend(city) + '</h3>');
+ }
+ return html;
 }
