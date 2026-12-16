@@ -100,7 +100,7 @@ form.addEventListener('focusin',start,{once:true});
 (function(){
  if(!document.querySelector('.service-hours')&&!/^\/(?:|servis-spotrebicu\.html|kontakt-firma\.html)$/.test(location.pathname)){
   const hero=document.querySelector('.hero');const anchor=hero?.querySelector('.free-offer')||hero?.querySelector('h1');
-  if(anchor)anchor.insertAdjacentHTML('afterend','<p class="service-hours"><strong>Telefonické objednávky a výjezdy:</strong> denně 8:00–23:00. Termín potvrdíme podle dostupnosti.</p>');
+  if(anchor)anchor.insertAdjacentHTML('afterend','<p class="service-hours"><strong>Telefonické objednávky a výjezdy:</strong> denně 8:00–23:00. Technik obvykle přijede v den objednání nebo následující den. Přesný termín potvrdíme při domluvě.</p>');
  }
  document.addEventListener('click',e=>{if(e.target.closest('.emergency-call'))window.serviceEvent?.('emergency_phone_click');});
 })();
