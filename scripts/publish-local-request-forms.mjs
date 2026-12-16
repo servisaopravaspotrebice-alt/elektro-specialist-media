@@ -76,5 +76,25 @@ export async function publishLocalRequestForms({dest}){
     if(!/<script\b[^>]*src="\/?events\.js"/.test(html))html=html.replace('</body>','<script src="/events.js" defer></script></body>');
     await writeFile(destFile,html);
   }
+  // Old duplicate URLs still receive visits; maintain their canonical/noindex
+  // and give a form the same locale defaults without duplicating the primary FAQ.
+  const aliases=directory.filter(f=>/^servis-(pracek|mycek|susicek|trub|indukcnich-desek)-.+\.html$/.test(f));
+  let aliasCount=0;
+  for(const f of aliases){
+    const file=resolve(dest,f), html=await readFile(file,'utf8');
+    const canonical=html.match(/<link rel="canonical" href="https:\/\/elektrospecialist\.cz\/(mesto-([a-z0-9-]+)-servis-([a-z-]+)\.html)">/);
+    if(!canonical||!html.includes('<meta name="robots" content="noindex,follow">'))continue;
+    const canonicalPage=await readFile(resolve(dest,canonical[1]),'utf8');
+    const local=canonicalPage.match(/data-service-city="([^"]+)"/)?.[1], c=categories[canonical[3]];
+    if(!local||!c)throw Error('Missing canonical locality for '+f);
+    const old=excerpt(html,/<form\b[^>]*id="request"[\s\S]*?<\/form>/,'alias form '+f);
+    const form=template
+      .replace(/(<input id="cb-area" name="area")(?=\s)/,'$1 value="'+esc(local)+'"')
+      .replace('<option value="'+esc(c[0])+'">','<option value="'+esc(c[0])+'" selected>');
+    const updated=html.replace(/<body\b([^>]*)>/,'<body$1 data-service-city="'+esc(local)+'" data-service-appliance="'+esc(c[0])+'">')
+      .replace(old,form+'<p class="fine"><a href="/'+canonical[1]+'">Aktuální informace k opravám · '+esc(local)+'</a></p>');
+    await writeFile(file,updated);aliasCount++;
+  }
   console.info('Inline requests and FAQ on '+target.length+' existing locality landing pages.');
+  console.info('Matched and aligned '+aliasCount+' nonindexable city aliases.');
 }
