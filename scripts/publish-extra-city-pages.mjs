@@ -3,6 +3,39 @@ import {resolve} from 'node:path';
 
 const cities = [
   [
+    "brno",
+    "Brno",
+    "v Brně",
+    "Předem upřesněte adresu v Brně nebo okolí. U vestavných spotřebičů popište, jak je zařízení přístupné; kvůli objednání jej nedemontujte.",
+    [
+      [
+        "Pračka se zastaví před odstřeďováním",
+        "Při poptávce napište, zda v bubnu zůstala voda nebo zda pračka vodu vypustí, ale buben se neroztočí. Uveďte poslední dokončenou fázi programu a případný kód.",
+        "Pokud pračka při odstřeďování silně poskakuje nebo teče, nepouštějte znovu stejný program. K určení příčiny pomůže značka a přesný model."
+      ],
+      [
+        "Myčka nevypouští vodu nebo nedomyje nádobí",
+        "Voda na dně po dokončení programu a špatně umyté nádobí jsou dva různé příznaky. Napište, zda myčka normálně napustí, zda se cyklus zastaví a v jaké fázi se objeví chyba.",
+        "U vestavné myčky pomůže upřesnit typ instalace. Máte-li na displeji kód, vyfoťte jej spolu s typovým štítkem; při úniku vody mimo myčku ji už nespouštějte."
+      ],
+      [
+        "Sušička běží, ale prádlo zůstává mokré",
+        "Uveďte, zda se buben otáčí a prádlo se zahřívá, zda program končí příliš brzy a jestli chyba nastává i při menší náplni.",
+        "Pokud sušička hlásí nádržku, připište, zda máte samostatnou nádržku nebo přímý odvod do odpadu. Při zápachu spáleniny zařízení odstavte."
+      ],
+      [
+        "Elektrická trouba nehřeje v jednom režimu",
+        "Napište, zda nefunguje horní či spodní ohřev, horký vzduch nebo všechny režimy. Opište případnou chybu a zmiňte, zda funguje ovládání.",
+        "Při jiskření nebo opakovaném vybavování jističe troubu znovu nezapínejte. U vestavné trouby stačí popsat přístup bez demontáže."
+      ],
+      [
+        "Indukční deska ohřívá jen na některých zónách",
+        "Při popisu závady upřesněte, které zóny nereagují a zda panel ukazuje kód nebo symbol. Je užitečné vědět, zda stejná nádoba dříve na zóně fungovala.",
+        "Při prasklém skle, jiskření nebo zápachu desku nepoužívejte. Před návštěvou technika nezasahujte do pevného elektrického připojení."
+      ]
+    ]
+  ],
+  [
     "karlovy-vary",
     "Karlovy Vary",
     "v Karlových Varech",
@@ -182,12 +215,12 @@ export async function publishExtraCityPages({dest, origin, locs}) {
       await publish(name,layout(origin,name,title,desc,city,intro,body));
     }
   }
-  await publish(brno,layout(origin,brno,'Opravy domácích spotřebičů v Brně','Opravy praček, myček, sušiček, elektrických trub a indukčních desek v Brně. Dostupnost termínu a podmínky ověřte na 770 644 383.','Brno','V Brně můžete poptat opravu pračky, myčky nádobí, sušičky, elektrické trouby i indukční desky. Zavolejte nebo použijte poptávku; dostupnost termínu a výjezdu ověříme podle adresy a závady.',section('Jakou techniku potřebujete opravit?','<div class="cards">'+brnoNotes.map(([h,text])=>card(h,p(text))).join('')+'</div>')+section('Jak poptat opravu v Brně',p(common)+p('U spotřebiče ve vestavbě napište také, jak je přístupný. Zařízení kvůli objednání nerozebírejte.')+'<p>'+a(citiesSection,'Všechna města a oblasti servisu')+'</p>')));
+  await publish(brno,layout(origin,brno,'Opravy domácích spotřebičů v Brně','Opravy praček, myček, sušiček, elektrických trub a indukčních desek v Brně. Dostupnost termínu a podmínky ověřte na 770 644 383.','Brno','V Brně můžete poptat opravu pračky, myčky nádobí, sušičky, elektrické trouby i indukční desky. Zavolejte nebo použijte poptávku; dostupnost termínu a výjezdu ověříme podle adresy a závady.',section('Jakou techniku potřebujete opravit?','<div class="cards">'+brnoNotes.map(([h,text], i)=>card(h,p(text)+'<p>'+a('/'+slug('brno',appliance[i][0]),'Servis · '+h)+'</p>')).join('')+'</div>')+section('Jak poptat opravu v Brně',p(common)+p('U spotřebiče ve vestavbě napište také, jak je přístupný. Zařízení kvůli objednání nerozebírejte.')+'<p>'+a(citiesSection,'Všechna města a oblasti servisu')+'</p>')));
   const kutna='kutna-hora';
   const kutnaUrls=appliance.map(([service])=>slug(kutna,service));
   for (const name of kutnaUrls) if(!known.has(name)||!links.has(origin+'/'+name))throw Error('Missing established Kutná Hora page: '+name);
   const regionBlocks=[...cities.map(([id,city])=>[id,city]),[kutna,'Kutná Hora']].map(([id,city])=>card(city,'<ul>'+appliance.map(([service,,label])=>'<li>'+a('/'+slug(id,service),label)+'</li>').join('')+'</ul>')).join('')
-    + card('Brno','<p>'+a('/'+brno,'Přehled oprav domácích spotřebičů v Brně')+'</p><p>Pračky, myčky nádobí, sušičky, elektrické trouby a indukční desky.</p>');
+    + '<p>'+a('/'+brno,'Přehled oprav domácích spotřebičů v Brně')+'</p>';
   const hub='<section class="soft" id="dalsi-mesta"><div class="wrap"><h2>Servis v dalších městech</h2><p>Vyberte město a druh spotřebiče. Dostupnost návštěvy a její podmínky potvrdíme pro vaši adresu.</p><div class="cards">'+regionBlocks+'</div></div></section>';
   const hubPath=resolve(dest,'servis-mesta.html');
   await writeFile(hubPath,exact('servis-mesta.html',await readFile(hubPath,'utf8'),'</main>',hub+'</main>'));
