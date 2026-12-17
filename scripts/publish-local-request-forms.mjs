@@ -8,6 +8,14 @@ const categories={
   trub:['Elektrická trouba','Elektrické trouby','servis-trub','Trouba nehřeje','Napište, zda nehřeje pouze v jednom režimu, nebo ve všech. Pokud trouba jiskří nebo opakovaně vybavuje jistič, znovu ji nezapínejte.','/trouba-nehreje.html'],
   'indukcnich-desek':['Indukční deska','Indukční desky','servis-indukcnich-desek','Indukce nehřeje','Uveďte, jestli se problém týká jedné zóny, nebo celé desky, a opište případné hlášení. Desku s prasklým sklem nepoužívejte.','/indukce-nehreje.html'],
 };
+const districtEquipment={
+  pracek:['pracka','Oprava praček','Pračka nepere, neodstřeďuje, teče nebo v ní zůstala voda? Přidejte fázi programu a případný chybový kód.'],
+  mycek:['mycka','Oprava myček nádobí','Myčka nenapouští, nevypouští nebo nechává nádobí špinavé? Uveďte, v jaké části programu závada nastává a zda jde o vestavný spotřebič.'],
+  susicek:['susicka','Oprava sušiček prádla','Sušička neohřívá, končí předčasně nebo hlásí plnou nádržku? Uveďte použitý program a případné hlášení displeje.'],
+  trub:['trouba','Oprava elektrických trub','Trouba nehřeje nebo peče nerovnoměrně? Napište, které režimy fungují. Při jiskření nebo vybavování jističe troubu dál nepoužívejte.'],
+  'indukcnich-desek':['indukce','Oprava indukčních desek','Indukce nedetekuje nádobí, vypíná se nebo hlásí chybu? Popište, kterých zón se závada týká. Desku s prasklým sklem nepoužívejte.'],
+};
+const districtDeepLinkScript = '<script>(()=>{const key=new URLSearchParams(location.search).get("spotrebic");if(!key)return;const links=Array.from(document.querySelectorAll("a[data-district-equipment]"));const link=links.find(item=>item.dataset.districtEquipment===key);if(!link)return;const heading=document.querySelector(".catalog-heading h1");const intro=document.querySelector(".catalog-heading .intro");const form=document.getElementById("request");const field=form&&form.elements.type;if(!heading||!intro||!field||!Array.from(field.options).some(option=>option.value===link.dataset.applianceValue))return;heading.textContent=link.dataset.serviceHeading;intro.textContent=link.dataset.serviceIntro;field.value=link.dataset.applianceValue;document.body.dataset.serviceAppliance=link.dataset.applianceValue;link.setAttribute("aria-current","page");const hint=document.getElementById("district-equipment-tip");if(hint){hint.textContent=link.dataset.serviceTip;hint.hidden=false;}})();</script>';
 const fresh={brno:'Brno','karlovy-vary':'Karlovy Vary',liberec:'Liberec',plzen:'Plzeň'};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const excerpt=(s,re,what)=>{const a=s.match(re);if(!a)throw Error('Missing '+what);return a[0];};
@@ -64,7 +72,12 @@ export async function publishLocalRequestForms({dest}){
       ...(c?[[c[3]+'. Co uvést v poptávce?',c[4]]]:[['Jaké domácí spotřebiče můžu poptat?','Ve formuláři vyberte pračku, myčku, sušičku, elektrickou troubu nebo indukční desku. Doplňte značku a model, pokud je máte po ruce.']]),
     ];
     // Keep service details, cases and originals in place; only add shared components and actual local FAQ.
-    const extraNav=!oldCity&&!isBrno&&!cat&&!citiesHub?'<section class="soft"><div class="wrap"><h2>Co potřebujete opravit?</h2><p>Poptávku na všechny uvedené spotřebiče můžete odeslat přímo z této stránky.</p><div class="quicklinks">'+siblings.map(([url,label])=>'<a href="'+url+'">'+label+'</a>').join('')+'</div></div></section>':'';
+    const districtLinks=district?Object.entries(districtEquipment).map(([id,[key,heading,intro]])=>{
+      const [value,label,,,tip]=categories[id];
+      return '<a data-district-equipment="'+key+'" data-appliance-value="'+esc(value)+'" data-service-heading="'+esc(heading+' · '+city)+'" data-service-intro="'+esc('Servis na vaší adrese v oblasti '+city+'. '+intro)+'" data-service-tip="'+esc(tip)+'" href="/'+f+'?spotrebic='+key+'">'+esc(label)+'</a>';
+    }).join(''):'';
+    const extraNav=district?'<section class="soft" id="vyber-spotrebice"><div class="wrap"><h2>Co potřebujete opravit?</h2><p>Vyberte spotřebič. Typ zařízení a oblast se předvyplní v poptávce.</p><div class="quicklinks">'+districtLinks+'</div><p id="district-equipment-tip" hidden></p></div></section>':'';
+
     const warranty='<p class="fine">Elektro Specialist s.r.o. je nezávislý servis. <a href="/kontakt-firma.html">O nás a kontakt</a> · <a href="/podminky-servisu.html">Podmínky servisu</a></p>';
     const faq='<section class="soft" id="caste-dotazy"><div class="wrap"><h2>Časté dotazy · '+local+'</h2><p>Pro opravu na vaší adrese vyplňte <a href="'+formAnchor+'">poptávku</a> nebo volejte <a href="'+call+'">+420 770 644 383</a>. Telefonické objednávky přijímáme denně od 8:00 do 23:00.</p><div class="faq">'+content.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div>'+(c?'<p><a href="'+c[5]+'">Rady k závadě: '+esc(c[3])+'</a></p>':'')+warranty+'</div></section>';
     const localSteps=isFresh?steps.replace(' Výjezd je zdarma; diagnostiku neúčtujeme při schválené a provedené opravě.',' Podmínky výjezdu a diagnostiky potvrdíme před návštěvou.'):steps;
@@ -74,6 +87,7 @@ export async function publishLocalRequestForms({dest}){
       html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head>');
     }
     if(!/<script\b[^>]*src="\/?events\.js"/.test(html))html=html.replace('</body>','<script src="/events.js" defer></script></body>');
+    if(district)html=html.replace('</body>',districtDeepLinkScript+'</body>');
     await writeFile(destFile,html);
   }
   // Old duplicate URLs still receive visits; maintain their canonical/noindex
