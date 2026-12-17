@@ -8,7 +8,7 @@ const categories={
   trub:['Elektrická trouba','Elektrické trouby','servis-trub','Trouba nehřeje','Napište, zda nehřeje pouze v jednom režimu, nebo ve všech. Pokud trouba jiskří nebo opakovaně vybavuje jistič, znovu ji nezapínejte.','/trouba-nehreje.html'],
   'indukcnich-desek':['Indukční deska','Indukční desky','servis-indukcnich-desek','Indukce nehřeje','Uveďte, jestli se problém týká jedné zóny, nebo celé desky, a opište případné hlášení. Desku s prasklým sklem nepoužívejte.','/indukce-nehreje.html'],
 };
-const fresh={'karlovy-vary':'Karlovy Vary',liberec:'Liberec',plzen:'Plzeň'};
+const fresh={brno:'Brno','karlovy-vary':'Karlovy Vary',liberec:'Liberec',plzen:'Plzeň'};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const excerpt=(s,re,what)=>{const a=s.match(re);if(!a)throw Error('Missing '+what);return a[0];};
 export async function publishLocalRequestForms({dest}){
