@@ -52,7 +52,7 @@ export async function updateVisitTerms(dest) {
    const hero = /<main\b[^>]*>\s*<section\b[^>]*>[\s\S]*?<\/h1>/;
    if (!hero.test(html)) throw Error('Visit notice: missing landing hero in ' + e.name);
    if (!html.match(hero)[0].includes(short)) {
-    const extended = /(?:karlovy-vary|liberec|plzen)-servis-|^servis-spotrebicu-brno\./.test(e.name);
+    const extended = /(?:karlovy-vary|liberec|plzen|brno)-servis-|^servis-spotrebicu-brno\./.test(e.name);
     const note = extended
      ? 'Pokud je výjezd na vaši adresu možný, technik obvykle přijede v den objednání nebo následující den. Termín potvrdíme předem.'
      : usual + ' Přesný termín potvrdíme při domluvě.';
