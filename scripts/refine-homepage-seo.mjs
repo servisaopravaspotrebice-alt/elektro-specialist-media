@@ -9,13 +9,78 @@ const firm='https://www.firmy.cz/detail/13463315-elektro-specialist-praha-vysehr
 const visitorHours='<p><strong>Příjem zákazníků na adrese Vratislavova 21/26:</strong> Po–Pá 9:00–18:00, So–Ne 10:00–17:00.</p>';
 const originalPhoto='/realizace-media/005-01.webp';
 const faqContent = [["Kolik stojí oprava a výjezd technika?","Výjezd technika v Praze a Středočeském kraji je zdarma. Ceny v ceníku jsou orientační; částku podle modelu a zjištěné závady potvrdíme před zahájením opravy."],["Jak rychle může technik přijet?","Termín potvrdíme podle adresy, typu závady a aktuální dostupnosti technika. Pokud je závada naléhavá, sdělte nám to při objednání, abychom mohli ověřit nejbližší volný termín."],["Mohu objednat opravu o víkendu nebo ve svátek?","Ano. Telefonické objednávky přijímáme a technici vyjíždějí denně od 8:00 do 23:00. Termín návštěvy závisí na adrese a dostupnosti technika."],["Opravujete i můj model a jste autorizovaný servis?","Jsme nezávislý servis, nikoli autorizovaný servis výrobců. Pošlete nám značku a model ze štítku, abychom mohli ověřit možnosti opravy a dostupnost dílů."],["Jaká je záruka na opravu?","Na všechny provedené opravy poskytujeme záruku 24 měsíců. Zákonná práva z vadného plnění zůstávají zachována."],["Co si mám připravit před příjezdem technika?","Připravte značku, model, popis závady a případný chybový kód. Při úniku vody, kouři nebo zápachu spáleniny spotřebič nepoužívejte a nerozebírejte ho."],["Vyplatí se oprava, nebo je lepší nový spotřebič?","Porovnejte cenu zjištěné opravy se stavem spotřebiče a s cenou vhodné náhrady. Po diagnostice vám sdělíme, co se musí opravit a kolik to bude stát; rozhodnutí je na vás."],["Co zahrnuje diagnostika a kdy se platí?","Při diagnostice technik ověří pravděpodobnou příčinu závady a navrhne další postup. Pokud opravu schválíte a provedeme ji, diagnostiku neúčtujeme. Při odmítnutí opravy může být zpoplatněna podle podmínek sjednaných předem."]];
+// Link each district to its documented service record. Keep the hub and sitemap in sync.
+const decemberDistrictCases = new Map([
+ [1, [
+   'Lednice v Praze 1 se nerozběhla. Kompresor mohl zůstat',
+   'U lednice s kompresorem Embraco EMT 2121U se motor nerozbíhal. Technik našel vadný rozběhový kondenzátor a vyměnil ho na místě. Lednice pak opět fungovala s původním kompresorem. Zákazník zaplatil 1 680 Kč.',
+   '/realizace.html#lednice-praha-1', 'Jak se podařilo zachovat původní kompresor'
+ ]],
+ [2, [
+   'Výměna topného tělesa pračky AEG na Vinohradech',
+   'Zákazník z Prahy 2 hlásil, že pračka nevypouští vodu. Technik vyměnil topné těleso a pračku vyčistil. Zakázka stála 2 850 Kč. Co přesně bránilo odtoku, záznam neuvádí. Při podobné závadě nám řekněte, ve které fázi praní zůstane v bubnu voda.',
+   '/realizace.html#aeg-pracka-topne-teleso-cisteni-vinohrady', 'Co uvádí servisní záznam pračky AEG'
+ ]],
+ [5, [
+   'Výměna zámku dvířek mikrovlnné trouby AEG v Praze 5',
+   'Zákazník si všiml problému s dvířky. U této trouby technik vyměnil jejich zámek. Cena opravy byla 2 350 Kč. Při objednání uveďte, zda dvířka nejdou dovřít, nebo se trouba nespustí ani po jejich zavření.',
+   '/realizace.html#aeg-mikrovlnna-trouba-zamek-praha-5', 'Záznam výměny zámku dvířek'
+ ]],
+ [8, [
+   'Myčka Bosch v Kobylisích se zastavovala a displej blikal',
+   'V myčce zůstávala voda. Technik v Praze 8 zjistil, že se dvířka špatně dovírají. Vyměnil jejich zámek a cena opravy byla 1 860 Kč. Když se myčka zastavuje, pomůže nám vědět, co v té chvíli ukazuje displej.',
+   '/realizace.html#bosch-mycka-zamek-dvirek-kobylisy', 'Podrobnosti opravy myčky v Kobylisích'
+ ]],
+ [11, [
+   'Myčka Indesit na Chodově hlásila chybu 13',
+   'Hlášení se objevovalo jednu až dvě minuty po spuštění. Technik opravil programátor a myčka znovu fungovala. Tento zásah v Praze 11 stál 2 716 Kč. Při objednání nám kromě kódu řekněte, za jak dlouho po spuštění se chyba objeví.',
+   '/realizace.html#indesit-mycka-chyba-13-programator-chodov', 'Průběh opravy programátoru myčky Indesit'
+ ]],
+ [12, [
+   'U trouby Brandt na Kamýku se nezapínal programátor',
+   'Programátor trouby se nezapnul, i když měl napájení. Technik v Praze 12 opravil samotný programátor a ověřil jeho funkci. Oprava stála 2 340 Kč. Pokud se vaše trouba nezapne, uveďte, zda svítí displej a jestli ovládání reaguje na volbu režimu.',
+   '/realizace.html#brandt-trouba-oprava-programatoru-kamyk', 'Záznam opravy trouby Brandt na Kamýku'
+ ]],
+ [14, [
+   'Troubě Zanussi na Černém Mostě nefungoval horkovzduch',
+   'U této trouby v Praze 14 technik vyměnil kruhové topné těleso pro horkovzduch. Zakázka stála 2 350 Kč. Při hlášení závady rozlište, zda trouba nehřeje vůbec, nebo nefunguje jen určitý režim, například horkovzduch či horní ohřev.',
+   '/realizace.html#zanussi-trouba-horkovzduch-praha-14', 'Jakou součástku technik vyměnil'
+ ]],
+ [15, [
+   'Pračka Miele ve Štěrboholech měla nefunkční displej',
+   'Zákazník měl také podezření, že pračka neohřívá vodu. Technik opravil řídicí modul a vyměnil topné těleso. Celá zakázka stála 3 218 Kč. Při objednání nám pomůže, když popíšete i to, zda pračka se zhasnutým displejem dokončí program.',
+   '/realizace.html#miele-pracka-displej-ohrev-sterboholy', 'Záznam obou prací na pračce Miele'
+ ]],
+ [16, [
+   'Pračka se sušičkou Ariston v Lipencích nevypouštěla vodu',
+   'V servisním záznamu tohoto modelu je uveden kód F08. Technik vyměnil vypouštěcí čerpadlo a pročistil systém. Zakázka stála 2 600 Kč. U jiného modelu samotný kód k určení vadného dílu nestačí. Napište nám také, zda se problém objevuje při praní, nebo při sušení.',
+   '/realizace.html#ariston-pracka-susicka-f08-praha-lipence', 'Záznam opravy spotřebiče Ariston 2 v 1'
+ ]],
+ [20, [
+   'Myčka Bosch v Horních Počernicích hlásila E19',
+   'Technik u této myčky v Praze 20 vyměnil ventil a myčku vyčistil. Cena celé zakázky byla 2 040 Kč. Pokud se vám zobrazuje stejný kód, připište k němu označení E-Nr ze štítku. Podle něj ověříme přesnou variantu myčky.',
+   '/realizace.html#bosch-mycka-e19-ventil-praha-20', 'Podrobnosti výměny ventilu a čištění'
+ ]],
+ [22, [
+   'Myčka Beko v Kolovratech hlásila E01 a unikala z ní voda',
+   'Za diagnostiku zákazník zaplatil 1 500 Kč. Technik doporučil výměnu čerpadla při další návštěvě. Provedení výměny nemáme potvrzené, proto uvedená částka platí jen za diagnostiku.',
+   '/realizace.html#beko-mycka-e01-diagnostika-kolovraty', 'Co technik zjistil při diagnostice v Kolovratech'
+ ]],
+]);
+export const updatedDistrictPages = new Set([
+ 'servis-praha-obvody.html',
+ ...Array.from(decemberDistrictCases.keys(), n=>'opravy-spotrebicu-praha-'+n+'.html')
+]);
 const localCases=new Map([
+ ...decemberDistrictCases,
  [3, ['Pračka AEG v Žižkově silně hučela při odstřeďování', 'U modelu AEG L6FBG68SC technik zjistil vadné ložisko, vyměnil je u zákazníka a ověřil chod pračky. Tato konkrétní oprava stála 3 860 Kč.', 'https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html', 'Fotografie opravy pračky v Žižkově']],
  [4, ['Trouba Gorenje na Praze 4 nehřála shora', 'Horní topné těleso bylo v pořádku. Příčinou byl vadný přepínač funkcí. Po výměně technik ověřil horní ohřev; konkrétní oprava stála 2 130 Kč.', '/trouba-nehreje.html#pripad-gorenje-praha-4', 'Podrobnosti opravy trouby Gorenje']],
  [6, ['Myčka Bosch na Praze 6 hlásila E15', 'Myčka hlásila E15 a nepřetržitě vypouštěla. Technik našel netěsnost u vany v oblasti čerpadla a vyměnil těsnění. Tento zásah stál 2 640 Kč; stejný kód u jiného stroje neurčuje vadu.', 'https://elektrospecialist.info/pripady/oprava-mycky-bosch-e15-praha-6.html', 'Fotografie opravy myčky Bosch']],
  [7, ['Oprava dvířek pračky na Praze 7', 'Za opravu dvířek pračky zákazník v tomto případě zaplatil 1 860 Kč. Cenu dalšího zásahu technik potvrdí až po upřesnění modelu a závady.', '/realizace.html#pracka-praha-7', 'Přehled realizací a fotografie']],
  [10, ['Trouba Amica v Záběhlicích nehřála', 'Technik našel podhořelý přepínač funkcí, vyměnil ho a zprovoznil troubu. Tato konkrétní oprava stála 2 800 Kč.', '/realizace.html#amica-trouba-praha-10', 'Celý případ opravy trouby Amica']],
 ]);
+
+export const districtsWithCases = new Set(localCases.keys());
 
 function once(html, pattern, replacement){
  if(!pattern.test(html))throw new Error('Missing SEO source: '+pattern);
@@ -113,6 +178,11 @@ export async function refineHomepageSeo({dest,origin,locs}){
  await save('reklamace.html',r);
  const oven=await get('servis-trub-praha.html');
  await save('servis-trub-praha.html',once(oven,/<\/main>/,'<section class="soft" id="pripad-amica-praha-10"><div class="wrap"><h2>Z praxe: trouba Amica v Záběhlicích nehřála</h2><p>Technik vyměnil podhořelý přepínač funkcí a ověřil chod trouby. Oprava stála 2 800 Kč; nejde o sazbu pro jinou zakázku.</p><p><a href="/realizace.html#amica-trouba-praha-10">Celý případ opravy trouby Amica</a></p><h3>Zanussi: nefungoval horkovzduch</h3><p>V Praze 14 na Černém Mostě technik vyměnil kruhové topné těleso. Tato konkrétní oprava stála 2 350 Kč.</p><p><a href="/realizace.html#zanussi-trouba-horkovzduch-praha-14">Celý případ opravy trouby Zanussi</a></p></div></section></main>'));
+ const portfolio=await get('realizace.html');
+ for(const [district,[,,link]] of decemberDistrictCases){
+   const anchor=link.split('#')[1];
+   if(!anchor||!portfolio.includes('id="'+anchor+'"'))throw Error('Missing local service record for Praha '+district);
+ }
  for(let district=1;district<=22;district++){
    const name='opravy-spotrebicu-praha-'+district+'.html';
    let p=await get(name);
