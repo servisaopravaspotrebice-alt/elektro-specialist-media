@@ -62,6 +62,14 @@ export async function publishLocalRequestForms({dest}){
       html=html.replace(heading,localized+inline).replaceAll('href="/#callback"','href="#callback"');
       }
     }
+    // These city pages use a plain footer. A sticky bar reserves its own height
+    // at the end of the page and stays out of the way while the form is in use.
+    if(cat&&Object.hasOwn(fresh,cat[1])&&!html.includes('class="bottom"')){
+      if(!html.includes('id="'+formAnchor.slice(1)+'"')||!html.includes('</footer>'))throw Error('Missing local action target in '+f);
+      const mobile='<div class="bottom"><a class="btn dark-outline" href="'+call+'">Zavolat</a><a class="btn" href="'+formAnchor+'">Poptat opravu</a></div>';
+      const reserve='<style>@media(max-width:800px){html{scroll-padding-bottom:calc(7rem + env(safe-area-inset-bottom,0px))}body>.bottom{position:sticky}main:has(#request:focus-within)~.bottom{visibility:hidden}}</style>';
+      html=html.replace('</head>',reserve+'</head>').replace('</footer>','</footer>'+mobile);
+    }
     const isFresh=Boolean(citiesHub||isBrno||(cat&&fresh[cat[1]]));
     const transport=isFresh
       ? 'Možnost výjezdu, termín a podmínky potvrdíme podle adresy a dostupnosti technika. Nejde o místní pobočku.'
