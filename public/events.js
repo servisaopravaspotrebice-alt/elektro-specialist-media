@@ -38,7 +38,32 @@ refreshMode();
 
 const message=(str,kind='')=>{status.textContent=str;status.dataset.state=kind;};
 const sync=()=>{button.disabled=!ready||busy||photoBusy;};
-async function availability(){try{const r=await fetch(API+'/health',{cache:'no-store',signal:AbortSignal.timeout(65000)});const j=await r.json();ready=r.ok&&j.configured===true;message(ready?'':'Online formulář nyní není dostupný. Zavolejte nám na +420 770 644 383.',ready?'':'error');}catch{ready=false;message('Online formulář se nepodařilo připojit. Zavolejte na +420 770 644 383.','error');}sync();}
+async function availability(){
+ // Retry only the readiness check while the callback service wakes up.
+ const deadline=Date.now()+65000;
+ for(const delay of [0,3000,7000,14000,24000]){
+  const budget=deadline-Date.now();
+  if(budget<=0)break;
+  if(delay)await new Promise(resolve=>setTimeout(resolve,Math.min(delay,Math.max(0,budget-3000))));
+  const remaining=deadline-Date.now();
+  if(remaining<=0)break;
+  try{
+   const r=await fetch(API+'/health',{cache:'no-store',signal:AbortSignal.timeout(Math.min(15000,remaining))});
+   if(![502,503,504].includes(r.status)){
+    ready=r.ok&&(await r.json()).configured===true;
+    message(ready?'':'Online formulář nyní není dostupný. Zavolejte nám na +420 770 644 383.',ready?'':'error');
+    sync();
+    return;
+   }
+  }catch(err){
+   if(!['TypeError','NetworkError','TimeoutError','AbortError'].includes(err.name))break;
+  }
+  message('Připojujeme formulář. Můžete nám také zavolat na +420 770 644 383.');
+ }
+ ready=false;
+ message('Online formulář se nepodařilo připojit. Zavolejte na +420 770 644 383.','error');
+ sync();
+}
 function clear(){photo=null;input.value='';if(camera)camera.value='';if(url)URL.revokeObjectURL(url);url='';img.removeAttribute('src');preview.hidden=true;}
 preview.querySelector('button').addEventListener('click',clear);
 async function onPhoto(e){const f=e.target.files[0];if(e.target===camera)input.value='';else if(camera)camera.value='';photo=null;if(url)URL.revokeObjectURL(url);preview.hidden=true;if(!f)return;
