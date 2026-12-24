@@ -622,9 +622,39 @@ if(production&&url.origin==='https://elektrospecialist.cz')await updateVisitTerm
 if(production&&url.origin==='https://elektrospecialist.cz')await cleanPublicVisualCopy(dest);
 if(production&&url.origin==='https://elektrospecialist.cz')await inlinePublicStyles(dest);
 
+// Editorial review: keep appliance topics separate and connect symptom guides to matching codes.
+const december25EditorialPages=new Set();
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const localUrl=name=>url.origin+'/'+name;
+ const allowed=new Set(locs);
+ const related=new Map([
+  ['mycka-electrolux-i30.html',['i30, únik vody a další projevy','Je pod spotřebičem voda, nebo jen běží vypouštěcí čerpadlo? Ochrana proti úniku může reagovat i na vodu uvnitř spotřebiče. Myčku nenaklánějte; bez diagnostiky nelze určit místo úniku. Kód E15 u některých myček Bosch a Siemens má podobný význam, ale jde o odlišné modely a postupy.',[['mycka-tece.html','Myčka teče: jak postupovat při úniku vody'],['mycka-bosch-e15.html','Bosch a Siemens E15: ochrana proti úniku']]]],
+  ['mycka-bosch-e24.html',['E24, nebo ochrana proti úniku vody?','Při E24 bývá u příslušných modelů problém s vypouštěním. Voda pod myčkou nebo hlášení E15 vyžaduje jiný postup: ukončete provoz a uzavřete přívod vody. Kód si ověřte v návodu konkrétního modelu.',[['mycka-nevypousti-vodu.html','Myčka nevypouští vodu: možné příčiny'],['mycka-bosch-e15.html','Bosch E15: ochrana proti úniku']]]]
+ ]);
+ for(const name of new Set([...reviewedGuides.map(([f])=>f).filter(f=>f!=='mycka-bosch-e15.html'),'index.html','servis-pracek-praha.html','servis-pracek-stredocesky-kraj.html',...related.keys()])){
+   const address=name==='index.html'?url.origin+'/':localUrl(name);
+   if(!allowed.has(address))continue;
+   const file=resolve(dest,name), original=await readFile(file,'utf8');
+   let revised=original;
+   revised=revised.replace(/(<section\b[^>]*id="prakticke-rady"[^>]*>)([\s\S]*?)(<\/section>)/,(whole,start,body,end)=>start+body.replace(/<li>\s*<a\b[^>]*href="(?:\/)?mycka-bosch-e15\.html"[^>]*>Myčka Bosch nebo Siemens hlásí E15<\/a>\s*<\/li>/,'')+end);
+   if(name==='pracka-nevypousti-vodu.html'&&revised.includes('Z praxe: Candy E03 v Jesenici u Prahy')&&revised.includes('realizace.html#candy-e03-jesenice')){
+     revised=revised.replace(/<section class="soft" id="overeny-servisni-pripad"><div class="wrap"><h2>Příklad: pračka Candy po hlášení E03<\/h2>[\s\S]*?<\/section>/,'');
+   }
+   if(related.has(name)&&!revised.includes('id="souvisejici-diagnoza"')){
+     const [heading,body,links]=related.get(name);
+     if(links.every(([f])=>allowed.has(localUrl(f)))&&revised.split('</main>').length===2){
+       const section='<section class="soft" id="souvisejici-diagnoza"><div class="wrap"><h2>'+escapeHtml(heading)+'</h2><p>'+escapeHtml(body)+'</p><ul>'+links.map(([f,label])=>'<li><a href="/'+f+'">'+escapeHtml(label)+'</a></li>').join('')+'</ul></div></section>';
+       revised=revised.replace('</main>',section+'</main>');
+     }
+   }
+   if(revised!==original){await writeFile(file,revised);december25EditorialPages.add(name);}
+ }
+ console.log('Editorial review changed '+december25EditorialPages.size+' pages.');
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
-await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+((l==='https://elektrospecialist.cz/'||url.origin==='https://elektrospecialist.cz'&&(verifiedDecember24Cases.has(l.slice(url.origin.length+1))||l.endsWith('/mycka-bosch-e15.html')))?'<lastmod>2026-12-24</lastmod>':url.origin==='https://elektrospecialist.cz'&&updatedDistrictPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-20</lastmod>':isDecember17ServiceUpdate(l)?'<lastmod>2026-12-17</lastmod>':pragueCaseCards[l.slice(url.origin.length+1)]?'<lastmod>2026-12-13</lastmod>':(refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(url.origin==='https://elektrospecialist.cz'&&december25EditorialPages.has(l===url.origin+'/'?'index.html':l.slice(url.origin.length+1))?'<lastmod>2026-12-25</lastmod>':(l==='https://elektrospecialist.cz/'||url.origin==='https://elektrospecialist.cz'&&(verifiedDecember24Cases.has(l.slice(url.origin.length+1))||l.endsWith('/mycka-bosch-e15.html')))?'<lastmod>2026-12-24</lastmod>':url.origin==='https://elektrospecialist.cz'&&updatedDistrictPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-20</lastmod>':isDecember17ServiceUpdate(l)?'<lastmod>2026-12-17</lastmod>':pragueCaseCards[l.slice(url.origin.length+1)]?'<lastmod>2026-12-13</lastmod>':(refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; canonical duplicates excluded.');
