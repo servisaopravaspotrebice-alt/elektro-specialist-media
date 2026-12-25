@@ -1709,6 +1709,15 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const name='chybove-kody-spotrebicu.html',file=resolve(dest,name),old=await readFile(file,'utf8');
+ const h=old.replace(/(<title>[^<]*|<h1[^>]*>[^<]*)Chybové kódy praček a myček/g,'$1Chybové kódy praček, myček a sušiček')
+ .replace(/(<meta[^>]+(?:property|name)="(?:og:title|twitter:title)"[^>]+content="[^"]*)Chybové kódy praček a myček/g,'$1Chybové kódy praček, myček a sušiček')
+ .replace('Přehled chybových hlášení s odkazy na odborné vysvětlení a bezpečný další postup podle modelu.','Chybové kódy praček, myček a sušiček Bosch, Electrolux a dalších značek. Vysvětlení příznaků a bezpečný postup podle modelu.');
+ if(h!==old){await writeFile(file,h);december25EditorialPages.add(name);}
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
