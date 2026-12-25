@@ -1898,6 +1898,29 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+
+/* Align dedicated price guides with the already-published service price catalogue. */
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const pricingGuides=[
+  ['mycek','myčky nádobí','Pokud myčka nevypouští, může být příčina v odtoku, nikoli v oběhovém čerpadle. U úniku vody záleží na místě netěsnosti. Při hlášení E15 spotřebič nepoužívejte a uzavřete přívod vody, pokud je bezpečně přístupný. Doložené částky za jednotlivé zakázky níže nejsou paušální ceník.'],
+  ['susicek','sušičky prádla','U sušičky s tepelným čerpadlem se dlouhé sušení posuzuje jinak než u modelu s elektrickým ohřívačem. Pro odhad nám řekněte, zda se buben otáčí, prádlo se zahřívá a kondenzát odtéká. Náklady na zásah do chladivového okruhu je nutné posoudit samostatně.'],
+  ['trub','elektrické trouby','Jestliže nefunguje pouze jeden režim pečení, popište který. Cena opravy topného tělesa neplatí automaticky pro každý případ bez ohřevu. U přehřívání nebo vybavování jističe troubu nepoužívejte.'],
+  ['indukcnich-desek','indukční desky','Když nehřeje jedna zóna, příčinou nemusí být cívka. Pokud se deska vypíná nebo současně nefunguje několik zón, může být nutné posoudit napájení či elektroniku. Při prasklém skle, jiskření nebo vybavování jističe desku nepoužívejte.']
+ ];
+ for(const [key,label,explanation] of pricingGuides){
+  const name='cena-opravy-'+key+'.html', service='servis-'+key+'-praha.html';
+  if(!locs.includes(url.origin+'/'+name)||!locs.includes(url.origin+'/'+service))continue;
+  const path=resolve(dest,name), old=await readFile(path,'utf8'), anchor='<h2>Co ovlivňuje cenu</h2>';
+  if(old.split(anchor).length!==2||old.includes('id="cenik-podle-zavady-25-prosince"'))continue;
+  const items=servicePriceGroups[key][1];
+  const rows=items.map(([action,price,symptom])=>'<tr><th scope="row" style="text-align:left;padding:8px">'+escapeHtml(action)+'</th><td style="padding:8px">'+escapeHtml(symptom)+'</td><td style="white-space:nowrap;padding:8px">'+price.toLocaleString('cs-CZ')+' Kč</td></tr>').join('');
+  const conditions=key==='trub'?'':'<p>Výjezd: 0 Kč. Diagnostika při schválené a provedené opravě: 0 Kč. Případný poplatek při odmítnutí opravy sdělíme před objednáním.</p>';
+  const addition='<section id="cenik-podle-zavady-25-prosince"><h2>Orientační ceny opravy '+escapeHtml(label)+'</h2>'+conditions+'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption>Výchozí ceny podle zveřejněného servisního ceníku</caption><thead><tr><th scope="col">Servisní úkon</th><th scope="col">Možný příznak</th><th scope="col">Cena od</th></tr></thead><tbody>'+rows+'</tbody></table></div><p>'+escapeHtml(explanation)+'</p><p>Přesnou cenu včetně potřebných dílů, práce a příslušných daní potvrdíme před opravou. <a href="/'+service+'#servisni-cenik-2026">Ceník a informace o servisu</a> · <a href="/podminky-servisu.html">Podmínky diagnostiky a opravy</a>.</p></section>';
+  const updated=old.replace(anchor,addition+anchor);
+  await writeFile(path,updated);december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
