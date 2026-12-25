@@ -1490,6 +1490,200 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+
+// electrolux-dishwasher-guides-20261225: verified manufacturer troubleshooting, separate appliance type.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const guides=[
+  {
+    "file": "mycka-electrolux-i10.html",
+    "title": "Myčka Electrolux i10 nebo i11: nenapouští vodu",
+    "heading": "Myčka Electrolux i10 nebo i11: nenapouští vodu",
+    "description": "Myčka Electrolux jednou pípne nebo ukazuje i10 či i11. Jak rozlišit problém s přívodem vody od závady myčky.",
+    "source": "https://support.electrolux.cz/support-articles/article/mycka-nadobi-zobrazuje-chybove-kody-al5-c1-f1-i10-nebo-i11-jednou-zapipa-nebo-jednou-zablika-kontrolka",
+    "intro": "Pokud domácí myčka Electrolux hlásí i10 nebo i11, u modelů s těmito kódy se nedaří přivést potřebné množství vody. Nejprve ověřte, zda má vůbec vodu k dispozici. Jedno pípnutí může mít u příslušných modelů stejný význam.",
+    "sections": [
+      [
+        "Voda neteče ani z kuchyňské baterie",
+        "Pokud je dodávka vody přerušená i jinde, myčku zatím nepoužívejte. Při běžném tlaku v kuchyni a současné poruše myčky ověřte, zda je její přívodní ventil otevřený. Pokud je přívod skrytý za vestavbou, spotřebič nevytahujte."
+      ],
+      [
+        "Chyba po instalaci nebo při používání více spotřebičů",
+        "U vypnuté myčky zkontrolujte jen viditelný úsek hadice, zda není sevřený. Pokud se chyba objevuje při souběhu s pračkou nebo odběrem vody v domácnosti, zaznamenejte tuto souvislost. Hadice ani ventil nerozebírejte."
+      ],
+      [
+        "Myčka vodu stále nenabírá",
+        "Po obnovení přívodu postupujte podle návodu přesného modelu. Jestliže chyba trvá, nebo je pod myčkou voda, ukončete provoz. Servisu sdělte PNC, zda zařízení napouští alespoň trochu vody a jestli chyba vznikla po instalaci. Příčinu nelze určit pouze podle kódu."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-electrolux-i20.html",
+        "i20 – potíže s vypouštěním"
+      ],
+      [
+        "mycka-electrolux-i30.html",
+        "i30 – ochrana proti zaplavení"
+      ]
+    ],
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze"
+  },
+  {
+    "file": "mycka-electrolux-i40.html",
+    "title": "Myčka Electrolux i40, i43 nebo i44: kontrola hladiny",
+    "heading": "Myčka Electrolux i40, i43 nebo i44: kontrola hladiny",
+    "description": "Co znamená i40, i43 nebo i44 a proč čistý filtr ještě nevylučuje poruchu snímání vody.",
+    "source": "https://support.electrolux.cz/support-articles/article/mycka-nadobi-zobrazuje-chybovy-kod-i40-i43-a-i44",
+    "intro": "U příslušných domácích myček Electrolux se skupina i40 týká kontroly množství vody. Výrobce doporučuje začít u filtrů, ale z kódu samotného nelze určit, zda bude nutné měnit snímač.",
+    "sections": [
+      [
+        "Filtr a hladina vody nejsou totéž",
+        "Po vypnutí myčky a vychladnutí vody zkontrolujte vyjímatelné filtry podle uživatelského návodu. Pokud jsou zanesené zbytky jídla, vyčistěte je a vraťte do správné polohy. Do prostoru čerpadla nevkládejte nástroje."
+      ],
+      [
+        "Kdy chyba nastává",
+        "Uveďte, zda se i40 zobrazí hned po napuštění nebo až během mytí. Důležité je, jestli na dně zůstává voda, nebo zda se napouštění opakovaně přerušuje. Tyto příznaky pomohou odlišit hydraulický problém od nesprávného měření hladiny."
+      ],
+      [
+        "Kdy už nepokračovat",
+        "Při úniku vody, neobvyklém napouštění nebo opakování chyby myčku vypněte a nepoužívejte ji. Technik potřebuje přesný kód a PNC. Snímače ani tlakové hadičky sami neodpojujte."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-electrolux-i10.html",
+        "i10 – přívod vody"
+      ],
+      [
+        "mycka-electrolux-i20.html",
+        "i20 – odtok vody"
+      ]
+    ],
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze"
+  },
+  {
+    "file": "mycka-electrolux-i50.html",
+    "title": "Myčka Electrolux i50 až i59: závada čerpadla nebo pohonu",
+    "heading": "Myčka Electrolux i50 až i59: závada čerpadla nebo pohonu",
+    "description": "Kódy i50 až i59 u myček Electrolux: co pozorovat při mytí a jak připravit diagnostiku.",
+    "source": "https://support.electrolux.cz/support-articles/article/mycka-nadobi-zobrazuje-chybove-hlaseni-i50-i51-i52-i53-i54-i55-i56-i57-i58-i59-i5a-i5b-i5h-i5c-i5d-i5e-i5f",
+    "intro": "Kódy ze skupiny i5 u některých domácích myček Electrolux souvisejí s čerpadly nebo jejich řízením. Podle konkrétního modelu může jít o mycí či vypouštěcí okruh. Neobjednávejte motor jen podle čísla chyby.",
+    "sections": [
+      [
+        "V myčce je voda, ale nádobí zůstává špinavé",
+        "Pokud se zařízení napustilo, ale mytí nezačalo nebo se zastavilo s hlukem, zaznamenejte čas a přesný projev. Jestliže voda zůstává na dně až na konci programu, sdělte to technikovi zvlášť. Jde o odlišné fáze práce myčky."
+      ],
+      [
+        "Neopakujte program při neobvyklém zvuku",
+        "Při drhnutí, zápachu, úniku vody nebo vybavení jističe spotřebič odstavte. U jinak bezpečného zařízení se řiďte pouze postupem pro daný model. Pokud se hlášení vrátí, další pokusy o mytí nejsou vhodné."
+      ],
+      [
+        "Co bude potřeba ověřit",
+        "Připravte PNC a úplný kód, například i53 místo pouhého i5. Servis podle konstrukce a průběhu poruchy ověří příslušné čerpadlo, jeho napájení a řízení. Přesná cena závisí na výsledku diagnostiky a dostupnosti dílu."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-electrolux-i20.html",
+        "i20 – vypouštění"
+      ],
+      [
+        "mycka-electrolux-i40.html",
+        "i40 – měření hladiny"
+      ]
+    ],
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze"
+  },
+  {
+    "file": "mycka-electrolux-i60.html",
+    "title": "Myčka Electrolux i60: problém s teplotou vody",
+    "heading": "Myčka Electrolux i60: problém s teplotou vody",
+    "description": "Myčka Electrolux hlásí i60, i61 nebo i69: proč je důležitá teplota přívodu a kdy objednat servis.",
+    "source": "https://support.electrolux.cz/support-articles/article/mycka-nadobi-zobrazuje-chybove-hlaseni-i60",
+    "intro": "U myček Electrolux s chybou i60 jde o nesrovnalost v teplotě vody. Výrobce v pokynech k i60 upozorňuje také na teplotu vody přiváděné do spotřebiče. Nejde automaticky o spálené topné těleso.",
+    "sections": [
+      [
+        "Je myčka připojena k teplé vodě?",
+        "Ověřte v návodu, jaké připojení váš model dovoluje. Podpora Electrolux u i60 uvádí jako horní hranici přívodu 60 °C. Neměňte nastavení ohřívače ani připojení myčky bez ověření instalace."
+      ],
+      [
+        "Program končí předčasně, nádobí je studené",
+        "Teplota nádobí po skončení nemusí spolehlivě ukazovat poruchu, protože programy a způsob sušení se liší. Zapište, při jakém programu se kód objevil a zda myčka cyklus dokončila. Při neobvyklém přehřívání nebo zápachu ji ihned vypněte."
+      ],
+      [
+        "Rozhodnutí o opravě",
+        "Pokud se kód opakuje, spotřebič nepoužívejte až do odstranění závady. Technik podle PNC prověří teplotu, její snímání a systém ohřevu. U modelu s jiným podkódem je nutné ověřit význam v jeho dokumentaci."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-electrolux-i50.html",
+        "i50 – čerpadla"
+      ],
+      [
+        "mycka-electrolux-i40.html",
+        "i40 – hladina vody"
+      ]
+    ],
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze"
+  },
+  {
+    "file": "mycka-electrolux-i90.html",
+    "title": "Myčka Electrolux i90 až i99: chyba elektroniky",
+    "heading": "Myčka Electrolux i90 až i99: chyba elektroniky",
+    "description": "Myčka Electrolux ukazuje i90 až i99 nebo nereaguje na ovládání. Co sdělit technikovi.",
+    "source": "https://support.electrolux.cz/support-articles/article/mycka-zobrazuje-chybu-i90-i91-i92-i93-i94-i95-i96-i97-i98-nebo-i99",
+    "intro": "Hlášení ze skupiny i90 u příslušných domácích myček Electrolux může souviset s elektronikou nebo jejím nastavením. Rozhodující je úplný kód a model, nikoli pouze to, že ovládací panel nereaguje.",
+    "sections": [
+      [
+        "Závada po výpadku proudu",
+        "Poznamenejte, zda se hlášení objevilo po přerušení dodávky elektřiny nebo během běžného mytí. Pokud myčka nemá žádné známky poškození a návod to připouští, použijte postup výrobce pro jednorázový restart. Při zápachu, horké zásuvce nebo opakovaném vybavení jističe další pokus nedělejte."
+      ],
+      [
+        "Panel svítí, ale program se nespustí",
+        "Zkontrolujte pouze běžně přístupné ovládání podle návodu. Vyfoťte displej, zapište, zda jde měnit program a zda se kód ukáže před startem. Nepoužívejte neověřené servisní kombinace tlačítek."
+      ],
+      [
+        "Co ověřuje servis",
+        "Technik potřebuje PNC a všechny znaky hlášení, protože jednotlivé podkódy mohou mít odlišné příčiny. Podle modelu ověří komunikaci a konfiguraci elektroniky. Výměnu řídicí desky lze posoudit až po diagnostice."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-electrolux-i50.html",
+        "i50 – čerpadlo nebo pohon"
+      ],
+      [
+        "mycka-electrolux-i60.html",
+        "i60 – teplota vody"
+      ]
+    ],
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze"
+  }
+];
+ const e=escapeHtml;
+ for(const g of guides){
+  const canonical=url.origin+'/'+g.file;
+  if(locs.includes(canonical))continue;
+  const schema={'@context':'https://schema.org','@graph':[
+   {'@type':'TechArticle','@id':canonical+'#article',headline:g.heading,description:g.description,inLanguage:'cs',datePublished:'2026-12-25',dateModified:'2026-12-25',mainEntityOfPage:canonical,publisher:{'@type':'Organization','@id':url.origin+'/#organization',name:'Elektro Specialist s.r.o.',url:url.origin+'/'},citation:g.source},
+   {'@type':'BreadcrumbList',itemListElement:[['Elektro Specialist','/'],['Chybové kódy','/chybove-kody-spotrebicu.html'],[g.title,'/'+g.file]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:url.origin+path}))}
+  ]};
+  const html='<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+e(g.title)+' | Elektro Specialist</title><meta name="description" content="'+e(g.description)+'"><link rel="canonical" href="'+canonical+'"><meta property="og:type" content="article"><meta property="og:locale" content="cs_CZ"><meta property="og:title" content="'+e(g.heading)+'"><meta property="og:description" content="'+e(g.description)+'"><meta property="og:url" content="'+canonical+'"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header class="top"><div class="wrap"><a href="/">Elektro Specialist</a> · <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> · <a href="tel:+420770644383">770 644 383</a></div></header><main><article><section><div class="wrap"><nav aria-label="Drobečková navigace"><a href="/">Úvod</a> / <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> / '+e(g.title)+'</nav><h1>'+e(g.heading)+'</h1><p>'+e(g.intro)+'</p><p>25. 12. 2026 · Elektro Specialist s.r.o.</p>'+g.sections.map(([h,p])=>'<h2>'+e(h)+'</h2><p>'+e(p)+'</p>').join('')+'<h2>Objednání a cena opravy</h2><p>Výjezd technika je zdarma v Praze a Středočeském kraji. Diagnostiku samostatně neúčtujeme při odsouhlasené a provedené opravě. Při odmítnutí může být diagnostika zpoplatněna podle předem sjednaných podmínek. Rozsah práce a cenu dílů potvrdíme před opravou. <a href="/podminky-servisu.html">Podmínky servisu</a>.</p><p><a href="/#callback">Poptat opravu</a> · <a href="tel:+420770644383">+420 770 644 383</a>. Jsme nezávislý servis.</p><h2>Zdroje a související informace</h2><ul><li><a href="'+e(g.source)+'">Oficiální podpora Electrolux k chybě</a></li>'+ (g.file==='pracka-bosch-e26.html'?'<li><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-f27">Bosch: F27</a></li>':g.file==='mycka-bosch-e14.html'?'<li><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e16-e17">Bosch: E16 a E17</a></li>':'')+'<li><a href="https://support.electrolux.cz/support-articles/article/kde-najdu-produktove-cislo-pnc-spotrebice">Kde najít produktové číslo PNC</a></li>'+g.related.map(([f,l])=>'<li><a href="/'+e(f)+'">'+e(l)+'</a></li>').join('')+'<li><a href="/'+g.category+'">'+e(g.categoryLabel)+'</a></li></ul></div></section></article></main></body></html>';
+  await writeFile(resolve(dest,g.file),html);
+  locs.push(canonical); december25EditorialPages.add(g.file);
+ }
+
+ const name='chybove-kody-spotrebicu.html',file=resolve(dest,name),old=await readFile(file,'utf8');
+ if(locs.includes(url.origin+'/'+name)&&!old.includes('id="electrolux-mycky-diagnostika"')&&old.split('</main>').length===2){
+  await writeFile(file,old.replace('</main>',"<section class=\"soft\" id=\"electrolux-mycky-diagnostika\"><div class=\"wrap\"><h2>Chybové kódy domácích myček Electrolux</h2><p>i10 označuje přívod vody, i20 odtok a i30 ochranu proti úniku. Další kódy rozlišují měření hladiny, čerpadla, teplotu a elektroniku. PNC hledejte na boku dvířek podle návodu modelu; u pračky bývá štítek v okolí dvířek nebo přístupu k filtru. <a href=\"https://support.electrolux.cz/support-articles/article/kde-najdu-produktove-cislo-pnc-spotrebice\">Oficiální návod k nalezení PNC</a>.</p><ul><li><a href=\"/mycka-electrolux-i10.html\">Myčka Electrolux i10 nebo i11: nenapouští vodu</a></li><li><a href=\"/mycka-electrolux-i40.html\">Myčka Electrolux i40, i43 nebo i44: kontrola hladiny</a></li><li><a href=\"/mycka-electrolux-i50.html\">Myčka Electrolux i50 až i59: závada čerpadla nebo pohonu</a></li><li><a href=\"/mycka-electrolux-i60.html\">Myčka Electrolux i60: problém s teplotou vody</a></li><li><a href=\"/mycka-electrolux-i90.html\">Myčka Electrolux i90 až i99: chyba elektroniky</a></li></ul></div></section>"+'</main>')); december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
