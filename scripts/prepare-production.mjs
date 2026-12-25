@@ -690,6 +690,29 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+
+/* Editorial additions based on the published Bosch support documentation, 2026-12-25. */
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const allowed=new Set(locs);
+ const revise=async(name,transform)=>{
+   if(!allowed.has(url.origin+'/'+name))return;
+   const file=resolve(dest,name),old=await readFile(file,'utf8'),next=transform(old);
+   if(next!==old){await writeFile(file,next);december25EditorialPages.add(name);}
+ };
+ const e15='mycka-bosch-e15.html',e24='mycka-bosch-e24.html',e25='mycka-bosch-e25.html';
+ const link=(name,label)=>'<a href="/'+name+'">'+label+'</a>';
+ const section=(id,body)=>'<section class="soft" id="'+id+'"><div class="wrap">'+body+'</div></section>';
+ const insert=(html,id,body)=>html.includes('id="'+id+'"')||html.split('</main>').length!==2?html:html.replace('</main>',section(id,body)+'</main>');
+ if([e15,e24,e25].every(f=>allowed.has(url.origin+'/'+f))){
+   await revise(e25,h=>insert(h,'bosch-e25-rozdil','<h2>E25 po čištění filtru: proč se chyba může vracet?</h2><p>Podle servisní poradny Bosch může být příčinou i nesprávně usazené víko vypouštěcího čerpadla. Pokud se chyba objevila hned po čištění, sdělte to technikovi. Není nutné předem objednávat nové čerpadlo. Při kontrole se držte návodu ke konkrétnímu modelu; hrozí pořezání o střepy. Při úniku vody spotřebič nezapínejte.</p><h3>Je to E25, E24, nebo E15?</h3><p>'+link(e24,'E24')+' se u příslušných modelů týká odtoku, zatímco '+link(e15,'E15')+' upozorňuje na ochranu proti úniku vody. U E25 si poznamenejte, zda se závada objevila po čištění a zda myčka vůbec odčerpává vodu.</p><p>Zdroj: <a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e25">oficiální vysvětlení E25 od Bosch</a>.</p>'));
+   await revise('poradna.html',h=>{
+     const re=/(<section\b[^>]*id="kody-poradna"[^>]*>[\s\S]*?)(<\/ul>)/;
+     return h.replace(re,(whole,start,end)=>start+[ [e15,'Myčka Bosch nebo Siemens – chyba E15'],[e25,'Myčka Bosch – chyba E25'] ].filter(([f])=>!start.includes(f)).map(([f,label])=>'<li>'+link(f,label)+'</li>').join('')+end);
+   });
+ }
+ await revise('chybove-kody-spotrebicu.html',h=>insert(h,'overeni-modelu-bosch','<h2>Jak ověřit, že vysvětlení chyby platí pro váš model?</h2><p>U spotřebičů Bosch opište celé označení E-Nr. včetně číslic za lomítkem. Hledejte typový štítek v okolí dvířek podle druhu spotřebiče. Pokud není bezpečně přístupný, neodsunujte vestavnou myčku ani nesundávejte kryty. Podle označení najdete správný návod a předejdete záměně kódů pračky a myčky.</p><p><a href="https://www.bosch-home.com/cz/servis/vyhledavac-typovych-stitku">Kde najít typový štítek (Bosch)</a> · <a href="https://www.bosch-home.com/cz/cs/find-manuals">Vyhledat návod podle modelu (Bosch)</a></p>'));
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
