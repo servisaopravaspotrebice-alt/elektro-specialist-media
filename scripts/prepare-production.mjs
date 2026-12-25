@@ -1771,6 +1771,19 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const name='chybove-kody-spotrebicu.html',file=resolve(dest,name),old=await readFile(file,'utf8');
+ const summary='Chybové kódy praček, myček, sušiček, trub a indukčních desek. Význam hlášení Bosch, Electrolux a dalších značek, bezpečné kontroly podle modelu.';
+ let updated=old.replaceAll('Přehled chybových hlášení s odkazy na odborné vysvětlení a bezpečný další postup podle modelu.',summary);
+ updated=updated.replace(/<meta\b[^>]*>/gi,tag=>/\b(?:name|property)\s*=\s*["'](?:description|og:description|twitter:description)["']/i.test(tag)?tag.replace(/\bcontent\s*=\s*(["'])(.*?)\1/i,(_,quote)=>'content='+quote+escapeHtml(summary)+quote):tag);
+ if(updated!==old){await writeFile(file,updated);december25EditorialPages.add(name);}
+ const guide='indukcnich-desek-hlasi-chybu.html',p=resolve(dest,guide),before=await readFile(p,'utf8');
+ const section='<section class="soft" id="srovnani-kodu-indukce"><div class="wrap"><h2>Jak rozlišit podobná hlášení na indukci Electrolux</h2><p>U konkrétního modelu ověřte PNC a úplný kód. Následující příklady pomohou rozhodnout, jaké údaje předat technikovi; nejde o diagnózu ani návod k zásahu do elektroinstalace.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Hlášení</th><th scope="col">Co obvykle znamená</th><th scope="col">Další bezpečný krok</th></tr></thead><tbody><tr><th scope="row"><a href="/indukce-electrolux-f.html">F</a></th><td>Rozpoznání nádoby nebo připojení podle způsobu zobrazení</td><td>Rozlište blikání a trvalé zobrazení; při podezření na připojení volejte elektrikáře.</td></tr><tr><th scope="row"><a href="/indukce-electrolux-e4.html">E4</a></th><td>Aktivní tepelná ochrana</td><td>Vypněte desku, nechte ji vychladnout; při návratu kódu servis.</td></tr><tr><th scope="row"><a href="/indukce-electrolux-e8.html">E8/E822</a></th><td>Napájení či komunikace elektroniky</td><td>Po montáži nejdřív odborná kontrola připojení.</td></tr><tr><th scope="row"><a href="/indukce-electrolux-e9.html">E9</a></th><td>Ovládací elektronika</td><td>Při opakované chybě desku odstavte a domluvte diagnostiku.</td></tr></tbody></table></div><p><a href="https://support.electrolux.cz/support-articles/article/chybova-hlaseni-na-displeji-indukcni-varne-desky">Přehled výrobce</a> · <a href="/chybove-kody-spotrebicu.html">Další kódy podle spotřebiče</a></p></div></section>';
+ for(const related of ['indukce-electrolux-f.html','indukce-electrolux-e4.html','indukce-electrolux-e8.html','indukce-electrolux-e9.html'])if(!locs.includes(url.origin+'/'+related))throw Error('Missing comparison relation '+related);
+ const after=before.replace(/<section\b[^>]*id="electrolux-indukce-kody-prosince"[^>]*>[\s\S]*?<\/section>/,section);
+ if(after!==before){await writeFile(p,after);december25EditorialPages.add(guide);}
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
