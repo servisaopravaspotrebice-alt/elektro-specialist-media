@@ -652,6 +652,30 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  console.log('Editorial review changed '+december25EditorialPages.size+' pages.');
 }
 
+// Full appliance advice hub: align metadata, navigation and visible content with the actual directory.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const file=resolve(dest,'poradna.html');
+ const original=await readFile(file,'utf8');
+ if(original.includes('id="poruchy-spotrebicu"')&&original.includes('id="kody-poradna"')){
+   const heading='Poradna pro domácí spotřebiče';
+   const oldDescription='Praktické odpovědi na časté problémy automatických praček. Zjistěte, jak popsat závadu, co lze bezpečně zkontrolovat a kdy kontaktovat servis.';
+   const description='Pračka, myčka, sušička, trouba nebo indukce nefunguje? Najděte možné příčiny závady, bezpečné kontroly a přehled chybových kódů.';
+   let html=original.replaceAll('Poradna pro majitele praček',heading).replaceAll(oldDescription,description);
+   html=html.replace(/(<a\b[^>]*class="brand"[^>]*href=")[^"]+(")/,(_,a,b)=>a+'/'+b)
+      .replace(/(<a\b[^>]*href=")[^"]+("[^>]*class="brand")/,(_,a,b)=>a+'/'+b)
+      .replace('<small>Servis praček Praha</small>','<small>Servis domácích spotřebičů</small>')
+      .replace(/(<div class="crumb"><a href=")[^"]+(">)[^<]+(<\/a>)/,(_,a,b,c)=>a+'/'+b+'Úvod'+c)
+      .replaceAll('href="servis-pracek-praha.html#kontakt"','href="/#callback"')
+      .replaceAll('>Poptat opravu pračky<','>Poptat opravu<')
+      .replace('Pračku nerozebírejte pod napětím.','Spotřebič nerozebírejte ani nezkoušejte opravovat pod napětím.')
+      .replace('Pro poptávku v Praze připravte značku, model, popis závady a městskou část.','Pro poptávku v Praze nebo Středočeském kraji připravte značku, model, popis závady a místo výjezdu.');
+   html=html.replace(/<h2>Vyberte příznak<\/h2><div class="cards">[\s\S]*?<\/div>/,'<h2>Najděte svůj spotřebič nebo chybový kód</h2><p>Pokud neznáte příčinu, začněte <a href="#poruchy-spotrebicu">přehledem závad podle typu spotřebiče</a>. Zobrazuje-li se na displeji kód, přejděte na <a href="/chybove-kody-spotrebicu.html">chybové kódy praček a myček podle značky</a>.</p>');
+   html=html.replace(/<section\b[^>]*id="prakticke-rady"[^>]*>[\s\S]*?<\/section>/,'<section class="soft" id="prakticke-rady"><div class="wrap"><h2>Cena, diagnostika a objednání</h2><p>Výjezd je zdarma a diagnostiku neúčtujeme při schválené a provedené opravě. Při odmítnutí opravy mohou být účtovány předem sjednané náklady na diagnostiku. Pro konkrétní spotřebič si prohlédněte <a href="/#orientacni-ceny">orientační ceník</a> nebo <a href="/podminky-servisu.html">podmínky servisu</a>.</p><p><a href="/cena-opravy-pracky.html">Cena opravy pračky</a> · <a href="/servis-pracek-praha.html">Servis praček v Praze</a> · <a href="/kontakt-firma.html">Kontakt na servis</a></p></div></section>');
+   html=html.replace('<h2>Chybové kódy praček a myček</h2><ul>','<h2>Chybové kódy praček a myček</h2><p><a href="/chybove-kody-spotrebicu.html">Úplný přehled kódů podle spotřebiče a značky</a>. Význam ověřte v návodu ke konkrétnímu modelu.</p><ul>');
+   if(html!==original){await writeFile(file,html);december25EditorialPages.add('poradna.html');}
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
