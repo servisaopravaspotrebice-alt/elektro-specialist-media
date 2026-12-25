@@ -1227,6 +1227,269 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 }
 
 
+
+// electrolux-diagnostic-guides-20261225: model-dependent user guidance, official manufacturer references.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const guides=[
+  {
+    "file": "pracka-electrolux-e30.html",
+    "title": "Pračka Electrolux E30: problém se snímáním hladiny",
+    "heading": "Pračka Electrolux E30: problém se snímáním hladiny",
+    "description": "Co znamená E30 na pračce Electrolux a proč je důležité rozlišit hladinu vody od poruchy napouštění.",
+    "source": "https://support.electrolux.cz/support-articles/article/chybova-hlaseni-na-displejich-pracek-electrolux",
+    "intro": "U modelů Electrolux, které používají E30 pro hlídání hladiny, dostává řídicí systém nesprávnou nebo neočekávanou informaci o množství vody. Neznamená to automaticky vadné čerpadlo nebo vadný tlakový snímač.",
+    "sections": [
+      [
+        "V bubnu je nezvykle mnoho vody",
+        "Pračka má při různých programech různé množství vody, ale nekontrolované napouštění nebo únik vody není běžný stav. Spotřebič vypněte, bezpečně uzavřete přívod a další program nespouštějte. Dvířka s vodou v bubnu neotvírejte násilím."
+      ],
+      [
+        "Jak popsat průběh poruchy",
+        "Zapište, zda se chyba objevila hned při napouštění, po několika minutách praní nebo při vypouštění. Pokud je vidět voda pod pračkou, sdělte to předem. Zvenčí nelze spolehlivě určit, zda jde o skutečnou hladinu nebo její snímání."
+      ],
+      [
+        "Co bude ověřovat technik",
+        "Podle čísla PNC a konstrukce spotřebiče servis rozliší problémy s přívodem, odvodem a měřením hladiny. Význam přesného kódu si ověřte v návodu svého modelu; pračku nerozebírejte."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-electrolux-e10.html",
+        "E10 – napouštění"
+      ],
+      [
+        "pracka-electrolux-e20.html",
+        "E20 – vypouštění"
+      ]
+    ],
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze"
+  },
+  {
+    "file": "pracka-electrolux-e60.html",
+    "title": "Pračka Electrolux E60: porucha ohřevu vody",
+    "heading": "Pračka Electrolux E60: porucha ohřevu vody",
+    "description": "Pračka Electrolux E60 nebo kód začínající E6: co zaznamenat a kdy je nutná oprava.",
+    "source": "https://support.electrolux.cz/support-articles/article/pracka-zobrazuje-chybovy-kod-e60",
+    "intro": "U praček Electrolux s chybou E60 nebo kódem skupiny E6 výrobce upozorňuje na problém s ohřevem. Z pouhého kódu nelze rozhodnout, že je nutná výměna topného tělesa.",
+    "sections": [
+      [
+        "Proč studená dvířka nestačí k určení závady",
+        "Některé programy perou při nízké teplotě a při posledním máchání bývá voda chladná. Na poruchu upozorňuje především opakované hlášení a průběh programu. Nezkoušejte kvůli měření teploty násilím otevřít dvířka."
+      ],
+      [
+        "Kdy pračku vypnout",
+        "Pokud je cítit spálenina, pračka neobvykle hřeje nebo vybavuje jistič, odstavte ji a nepouštějte další program. I bez těchto příznaků Electrolux u E60 doporučuje odborný servis."
+      ],
+      [
+        "Příprava návštěvy",
+        "Zapište celé hlášení, PNC, nastavený program a čas, kdy se zastavil. Technik prověří ohřev, snímání teploty a příslušné řízení podle modelu. Cena se určí až podle zjištěné závady, nikoli podle samotného E60."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-neohriva-vodu.html",
+        "Pračka neohřívá vodu"
+      ],
+      [
+        "pracka-electrolux-e70.html",
+        "E70 – snímání teploty"
+      ]
+    ],
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze"
+  },
+  {
+    "file": "pracka-electrolux-e70.html",
+    "title": "Pračka Electrolux E70: snímač teploty",
+    "heading": "Pračka Electrolux E70: snímač teploty",
+    "description": "Co znamená E70 u praček Electrolux a jak se liší od obecné poruchy ohřevu E60.",
+    "source": "https://support.electrolux.cz/support-articles/article/chybova-hlaseni-na-displejich-pracek-electrolux",
+    "intro": "Electrolux u příslušných modelů spojuje E70 se snímáním teploty (NTC). Pračka potřebuje správný údaj o teplotě, aby mohla řídit ohřev a prací cyklus. Kód není důkazem, že je vadné právě čidlo.",
+    "sections": [
+      [
+        "E70 není totéž co E60",
+        "E60 se obecně týká ohřevu, E70 upozorňuje na jeho měření. Obě závady mohou vést k přerušení programu, ale vyžadují odlišné ověření. U pračky s kombinovaným sušením zkontrolujte přesný význam v návodu modelu."
+      ],
+      [
+        "Co zjistit bez demontáže",
+        "Poznamenejte si, zda se hlášení objevilo již po spuštění nebo až při praní, jaký program byl zvolen a zda cyklus skončil. Při neobvyklém ohřevu či zápachu pračku vypněte; nezkoušejte další programy ani neměřte čidlo sami."
+      ],
+      [
+        "Proč je důležité PNC",
+        "Podobně označené pračky mohou mít jinou konstrukci. Číslo PNC ze štítku pomůže technikovi ověřit správný díl a jeho elektrické souvislosti. O výměně rozhodne až diagnostika."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-electrolux-e60.html",
+        "E60 – ohřev"
+      ],
+      [
+        "pracka-neohriva-vodu.html",
+        "Příznaky poruchy ohřevu"
+      ]
+    ],
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze"
+  },
+  {
+    "file": "pracka-electrolux-e80.html",
+    "title": "Pračka Electrolux E80: volič pracího programu",
+    "heading": "Pračka Electrolux E80: volič pracího programu",
+    "description": "Pračka Electrolux E80 nebo osm bliknutí: jak ověřit polohu voliče a kdy už objednat servis.",
+    "source": "https://support.electrolux.cz/support-articles/article/pracka-zobrazuje-chybove-hlaseni-e80-nebo-8x-zablika",
+    "intro": "U praček Electrolux s tímto hlášením může být volič nastaven mezi dvěma programy. E80 se může projevit i osmi bliknutími. U ovládání bez klasického otočného voliče ověřte význam v návodu modelu.",
+    "sections": [
+      [
+        "Závada při výběru programu",
+        "U vypnuté pračky s otočným voličem zvolte jednoznačně polohu vypnuto a poté podle návodu požadovaný program. Pokud se volič pohybuje nezvykle volně nebo se zasekává, nepoužívejte sílu."
+      ],
+      [
+        "Hlášení se opakuje i při správné volbě",
+        "Při opakovaném E80 už nejde o pouhé přestavení ovladače. Výrobce doporučuje servis; nezkoušejte opakované starty nebo demontáž panelu. Pokud je spotřebič v záruce, obraťte se na výrobce či prodejce."
+      ],
+      [
+        "Co sdělit technikovi",
+        "Uveďte PNC, zda chyba vznikne u všech programů, zda volič reaguje a kolikrát bliká kontrolka. Technik podle modelu rozliší problém ovládacího prvku od související elektroniky."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-electrolux-e90.html",
+        "E90 – komunikace elektroniky"
+      ],
+      [
+        "pracka-electrolux-e40.html",
+        "E40 – zavření dvířek"
+      ]
+    ],
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze"
+  },
+  {
+    "file": "pracka-electrolux-e90.html",
+    "title": "Pračka Electrolux E90, E91, E92, E93, E94: elektronika",
+    "heading": "Pračka Electrolux E90, E91, E92, E93, E94: elektronika",
+    "description": "Co znamenají kódy E90 až E94 u praček Electrolux a kdy je možné použít postup z návodu.",
+    "source": "https://support.electrolux.cz/support-articles/article/pracka-zobrazuje-chybovy-kod-e90-e91-e92-e93-nebo-e94",
+    "intro": "U příslušných praček Electrolux skupina E90–E94 upozorňuje na konfiguraci nebo komunikaci elektronických částí. Přesná interpretace závisí na modelu a zobrazeném kódu; není to automaticky rozsudek nad celou řídicí deskou.",
+    "sections": [
+      [
+        "Po výpadku proudu nebo při změně programu",
+        "Pokud není žádný nebezpečný příznak a návod modelu to dovoluje, lze použít jednorázové odpojení od sítě podle pokynů výrobce. Po opakovaném hlášení spotřebič nechte vypnutý. Při poškození kabelu, zápachu nebo úniku vody se o restart nepokoušejte."
+      ],
+      [
+        "Displej svítí, ale pračka nereaguje",
+        "Rozlište, zda je možné zvolit program, zda reaguje Start/Pauza a zda se chyba ukáže hned po zapnutí. Vyfoťte displej, ale neotvírejte kryt ani nezkoušejte servisní režimy."
+      ],
+      [
+        "Co se vyplatí připravit",
+        "Sdělte PNC, přesný kód a okolnosti vzniku poruchy. Technik ověří komunikaci a konfiguraci podle konkrétního zařízení. Bez takového ověření nelze odhadnout, zda je potřeba výměna elektroniky."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-electrolux-e80.html",
+        "E80 – volič programu"
+      ],
+      [
+        "pracka-electrolux-eh0.html",
+        "EH0 – napájení"
+      ]
+    ],
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze"
+  },
+  {
+    "file": "pracka-electrolux-eh0.html",
+    "title": "Pračka Electrolux EH0/EHO: problém s napájením",
+    "heading": "Pračka Electrolux EH0/EHO: problém s napájením",
+    "description": "Pračka Electrolux ukazuje EH0 nebo EHO: kdy je potřeba elektrikář a kdy servis pračky.",
+    "source": "https://support.electrolux.cz/support-articles/article/pracka-zobrazuje-chybovy-kod-eho-eh0",
+    "intro": "Hlášení EH0 (na displeji může vypadat jako EHO) u praček Electrolux označuje problém s napájením. Příčina může být mimo spotřebič, proto není správné objednávat řídicí desku jen podle této chyby.",
+    "sections": [
+      [
+        "Vypadl proud i v dalších místnostech?",
+        "Pokud současně zlobí jiné spotřebiče nebo bliká osvětlení, sdělte to elektrikáři. Při horké zásuvce, zápachu, poškozeném kabelu nebo opakovaném vybavování jističe nic dalšího nezapojujte a neprovádějte vlastní měření."
+      ],
+      [
+        "Když hlášení vzniká jen u pračky",
+        "Po běžném výpadku proudu postupujte podle návodu konkrétního modelu. Výrobce uvádí možnost odpojení a opětovného připojení, pokud je elektrická instalace bezpečná. Nepoužívejte prodlužovačku ani rozdvojku jako náhradu opravy."
+      ],
+      [
+        "Komu zavolat",
+        "Pokud se problém týká zásuvky či rozvodu, je na místě elektrikář. Pokud je napájení odborně ověřeno a kód se vrací pouze u pračky, objednejte diagnostiku spotřebiče a připravte PNC a popis situace."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-electrolux-e90.html",
+        "E90 – elektronická komunikace"
+      ],
+      [
+        "pracka-nejde-zapnout.html",
+        "Pračka nejde zapnout"
+      ]
+    ],
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze"
+  },
+  {
+    "file": "pracka-electrolux-ef0.html",
+    "title": "Pračka Electrolux EF0, EFo nebo EF3: pěna či únik vody",
+    "heading": "Pračka Electrolux EF0, EFo nebo EF3: pěna či únik vody",
+    "description": "Chyby EF0 a EF3 u praček Electrolux: bezpečné rozlišení nadměrné pěny a skutečné netěsnosti.",
+    "source": "https://support.electrolux.cz/support-articles/article/pracka-zobrazuje-chybovou-zpravu-ef0-efo-ef3-nebo-15x-zapipa-15x-zablika",
+    "intro": "U příslušných modelů Electrolux souvisí EF0, EFo či EF3 s několika různými situacemi, včetně nadměrné pěny a úniku vody. Některé modely signalizují stav proti vyplavení. Řiďte se návodem přesného modelu.",
+    "sections": [
+      [
+        "Je pod pračkou voda?",
+        "Při viditelné vodě spotřebič nepoužívejte, bezpečně uzavřete přívod a odpojte napájení pouze pokud to lze bezpečně. Nenaklánějte pračku, abyste vylili vodu ze spodní části. Tím by se příčina nevyřešila."
+      ],
+      [
+        "Místo úniku vidíte jen velké množství pěny",
+        "Pokud nejsou známky úniku a návod to připouští, nechte pěnu po vypnutí spotřebiče ustoupit. Zkontrolujte dávku pracího prostředku vzhledem k náplni a tvrdosti vody. U aktivované ochrany proti vyplavení další program nespouštějte."
+      ],
+      [
+        "Podívejte se na dostupné části",
+        "Při vypnuté pračce lze bez demontáže zkontrolovat, zda prádlo nepřiskříplo těsnění a zda není viditelně znečištěný dávkovač. Pokud je voda pod pračkou nebo se hlášení opakuje, servis musí hledat zdroj netěsnosti. Uveďte PNC a kdy voda nebo pěna vzniká."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-tece.html",
+        "Pračka teče"
+      ],
+      [
+        "pracka-electrolux-e30.html",
+        "E30 – snímání hladiny"
+      ]
+    ],
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze"
+  }
+];
+ const e=escapeHtml;
+ for(const g of guides){
+  const canonical=url.origin+'/'+g.file;
+  if(locs.includes(canonical))continue;
+  const schema={'@context':'https://schema.org','@graph':[
+   {'@type':'TechArticle','@id':canonical+'#article',headline:g.heading,description:g.description,inLanguage:'cs',datePublished:'2026-12-25',dateModified:'2026-12-25',mainEntityOfPage:canonical,publisher:{'@type':'Organization','@id':url.origin+'/#organization',name:'Elektro Specialist s.r.o.',url:url.origin+'/'},citation:g.source},
+   {'@type':'BreadcrumbList',itemListElement:[['Elektro Specialist','/'],['Chybové kódy','/chybove-kody-spotrebicu.html'],[g.title,'/'+g.file]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:url.origin+path}))}
+  ]};
+  const html='<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+e(g.title)+' | Elektro Specialist</title><meta name="description" content="'+e(g.description)+'"><link rel="canonical" href="'+canonical+'"><meta property="og:type" content="article"><meta property="og:locale" content="cs_CZ"><meta property="og:title" content="'+e(g.heading)+'"><meta property="og:description" content="'+e(g.description)+'"><meta property="og:url" content="'+canonical+'"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header class="top"><div class="wrap"><a href="/">Elektro Specialist</a> · <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> · <a href="tel:+420770644383">770 644 383</a></div></header><main><article><section><div class="wrap"><nav aria-label="Drobečková navigace"><a href="/">Úvod</a> / <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> / '+e(g.title)+'</nav><h1>'+e(g.heading)+'</h1><p>'+e(g.intro)+'</p><p>25. 12. 2026 · Elektro Specialist s.r.o.</p>'+g.sections.map(([h,p])=>'<h2>'+e(h)+'</h2><p>'+e(p)+'</p>').join('')+'<h2>Objednání a cena opravy</h2><p>Výjezd technika je zdarma v Praze a Středočeském kraji. Diagnostiku samostatně neúčtujeme při odsouhlasené a provedené opravě. Při odmítnutí může být diagnostika zpoplatněna podle předem sjednaných podmínek. Rozsah práce a cenu dílů potvrdíme před opravou. <a href="/podminky-servisu.html">Podmínky servisu</a>.</p><p><a href="/#callback">Poptat opravu</a> · <a href="tel:+420770644383">+420 770 644 383</a>. Jsme nezávislý servis.</p><h2>Zdroje a související informace</h2><ul><li><a href="'+e(g.source)+'">Oficiální podpora Electrolux k chybě</a></li>'+ (g.file==='pracka-bosch-e26.html'?'<li><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-f27">Bosch: F27</a></li>':g.file==='mycka-bosch-e14.html'?'<li><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e16-e17">Bosch: E16 a E17</a></li>':'')+'<li><a href="https://support.electrolux.cz/">Podpora výrobce a návody</a></li>'+g.related.map(([f,l])=>'<li><a href="/'+e(f)+'">'+e(l)+'</a></li>').join('')+'<li><a href="/'+g.category+'">'+e(g.categoryLabel)+'</a></li></ul></div></section></article></main></body></html>';
+  await writeFile(resolve(dest,g.file),html);
+  locs.push(canonical); december25EditorialPages.add(g.file);
+ }
+
+ const name='chybove-kody-spotrebicu.html',id='electrolux-hladina-ohrev-elektronika';
+ const file=resolve(dest,name),old=await readFile(file,'utf8');
+ if(locs.includes(url.origin+'/'+name)&&!old.includes('id="'+id+'"')&&old.split('</main>').length===2){
+  await writeFile(file,old.replace('</main>','<section class="soft" id="'+id+'"><div class="wrap">'+"<h2>Chybové kódy praček Electrolux: hladina, ohřev a elektronika</h2><ul><li><a href=\"/pracka-electrolux-e30.html\">Pračka Electrolux E30: problém se snímáním hladiny</a></li><li><a href=\"/pracka-electrolux-e60.html\">Pračka Electrolux E60: porucha ohřevu vody</a></li><li><a href=\"/pracka-electrolux-e70.html\">Pračka Electrolux E70: snímač teploty</a></li><li><a href=\"/pracka-electrolux-e80.html\">Pračka Electrolux E80: volič pracího programu</a></li><li><a href=\"/pracka-electrolux-e90.html\">Pračka Electrolux E90, E91, E92, E93, E94: elektronika</a></li><li><a href=\"/pracka-electrolux-eh0.html\">Pračka Electrolux EH0/EHO: problém s napájením</a></li><li><a href=\"/pracka-electrolux-ef0.html\">Pračka Electrolux EF0, EFo nebo EF3: pěna či únik vody</a></li></ul>"+'</div></section></main>')); december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
