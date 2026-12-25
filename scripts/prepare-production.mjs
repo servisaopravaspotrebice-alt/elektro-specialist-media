@@ -1870,6 +1870,34 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 }
 
 
+// Final editorial correction for verified production pages; keep forms and service terms unchanged.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const terms='podminky-servisu.html';
+ if(locs.includes(url.origin+'/'+terms)){
+  const file=resolve(dest,terms),old=await readFile(file,'utf8');
+  const visit='Technik obvykle přijede v den objednání nebo následující den. Přesný termín výjezdu potvrdíme podle adresy a dostupnosti technika.';
+  const updated=old.replace(visit+' '+visit,visit).replace('Ceny pro spotřebitele zahrnují příslušné daně a povinné poplatky. Výjezd technika je zdarma. Diagnostika','Ceny pro spotřebitele zahrnují příslušné daně a povinné poplatky. Diagnostika');
+  if(updated!==old){await writeFile(file,updated);december25EditorialPages.add(terms);}
+ }
+ const price='cena-opravy-trub.html';
+ if(locs.includes(url.origin+'/'+price)){
+  const file=resolve(dest,price),old=await readFile(file,'utf8');
+  const anchor='<h2>Co ovlivňuje cenu</h2>';
+  if(old.includes(anchor)&&!old.includes('id="prehled-cen-trouby"')){
+   const table='<section id="prehled-cen-trouby"><h2>Přehled cen a podmínek opravy trouby</h2><table style="width:100%;border-collapse:collapse"><caption>Výjezd, diagnostika a další náklady</caption><thead><tr><th scope="col">Položka</th><th scope="col">Cena nebo podmínka</th></tr></thead><tbody><tr><th scope="row">Výjezd technika</th><td>0 Kč</td></tr><tr><th scope="row">Diagnostika při provedené opravě</th><td>0 Kč po odsouhlasení a provedení opravy</td></tr><tr><th scope="row">Diagnostika při odmítnutí opravy</th><td>Případný poplatek sdělíme před objednáním</td></tr><tr><th scope="row">Práce a náhradní díly</th><td>Cenu potvrdíme před opravou podle modelu a zjištěné závady</td></tr></tbody></table><p>Spotřebitelské ceny zahrnují příslušné daně a povinné poplatky. Podrobnosti: <a href="/podminky-servisu.html">podmínky servisu a ceny</a>.</p></section>';
+   await writeFile(file,old.replace(anchor,table+anchor));december25EditorialPages.add(price);
+  }
+ }
+ const codes=[['trouba-bosch-e011.html','Bosch E011: ovládací panel'],['trouba-bosch-e115.html','Bosch E115: přehřátí a zámek dvířek'],['trouba-bosch-e0532.html','Bosch E0532: hlášení elektroniky']];
+ for(const [name] of codes){
+  if(!codes.every(([f])=>locs.includes(url.origin+'/'+f)))break;
+  const file=resolve(dest,name),old=await readFile(file,'utf8');
+  if(!old.includes('</article>')||old.includes('id="bosch-kody-trouby-srovnani"'))continue;
+  const section='<section id="bosch-kody-trouby-srovnani"><div class="wrap"><h2>Podobná hlášení u jiných trub Bosch</h2><p>Tyto kódy jsou popsány pro odlišné modelové řady. Význam vždy ověřte podle celého E-Nr; stejný postup nemusí platit pro všechny trouby.</p><ul>'+codes.filter(([f])=>f!==name).map(([f,label])=>'<li><a href="/'+f+'">'+escapeHtml(label)+'</a></li>').join('')+'</ul></div></section>';
+  await writeFile(file,old.replace('</article>',section+'</article>'));december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
