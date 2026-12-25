@@ -676,6 +676,20 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+// Confirmed operator insurance, limited to the household-appliance business.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const file=resolve(dest,'kontakt-firma.html');
+ const original=await readFile(file,'utf8');
+ const statement='Společnost Elektro Specialist s.r.o. má sjednané pojištění odpovědnosti za škodu.';
+ if(!original.includes(statement)){
+   const heading='<h2>Kontakt a údaje o provozovateli</h2>';
+   if(original.split(heading).length!==2)throw Error('Missing contact heading');
+   const revised=original.replace(heading,heading+'<p>'+statement+'</p>');
+   await writeFile(file,revised);
+   december25EditorialPages.add('kontakt-firma.html');
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
