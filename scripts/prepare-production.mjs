@@ -731,6 +731,39 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+// Specific manufacturer guidance, 2026-12-25.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const allowed=new Set(locs);
+ for(const [name,id,body] of [
+  [
+    "pracka-samsung-4c.html",
+    "samsung-4c-prutok",
+    "<h2>Voda do pračky teče, a přesto hlásí 4C?</h2><p>U modelů Samsung s kódem 4C nebo 4E nestačí, aby voda pouze přitékala. Spotřebič musí dosáhnout potřebné hladiny v určitém čase. Všimněte si, zda se problém objevuje při prvním napouštění, nebo až při máchání. Výrobce uvádí také možnost zaneseného přívodního sítka či zásuvky na prací prostředek. Zásuvku čistěte podle návodu, po vypnutí spotřebiče. Pokud je přívod těžko přístupný, neodpojujte hadice ani nepřemisťujte pračku sami.</p><p><a href=\"https://www.samsung.com/cz/support/home-appliances/jak-vyresit-chybove-kody-4c-nebo-4e-na-pracce/\">Samsung: postup pro kódy 4C a 4E</a>.</p>"
+  ],
+  [
+    "pracka-samsung-5c.html",
+    "samsung-5c-odstredovani",
+    "<h2>Proč pračka s chybou 5C také neždímá?</h2><p>Pokud v bubnu zůstává voda, pračka zpravidla nepřejde k běžnému odstřeďování. Podle Samsungu může být odtok omezený i bez zobrazeného kódu. Technikovi proto popište, zda voda odtekla pomalu, nebo vůbec. Neotvírejte násilím zamčená dvířka a nepovolujte filtr, dokud je uvnitř horká voda. Při opakované závadě je nutné rozlišit překážku v odtoku od poruchy čerpadla.</p><p><a href=\"https://www.samsung.com/cz/support/home-appliances/what-to-do-if-your-washing-machine-is-not-spinning/\">Samsung: souvislost vypouštění a odstřeďování</a> · <a href=\"/pracka-neodstreduje.html\">Další příčiny, proč pračka neždímá</a>.</p>"
+  ],
+  [
+    "mycka-electrolux-i20.html",
+    "electrolux-i20-instalace",
+    "<h2>Myčka hlásí i20 po výměně sifonu nebo instalaci?</h2><p>Pokud myčka přestala vypouštět hned po montáži nové kuchyně nebo výměně sifonu, nemusí být vadná. Electrolux upozorňuje také na neodstraněnou záslepku přípojky odpadu a nevhodné vedení vypouštěcí hadice. Sdělte technikovi, co se před závadou měnilo. U vestavného spotřebiče nepáčte kryty ani jej sami nevysouvejte. Pokud špatně odtéká i dřez, uveďte to při objednání.</p><p><a href=\"https://support.electrolux.cz/support-articles/article/mycka-nadobi-zobrazuje-chybovy-kod-c2-f2-i20-al6-2x-pipne-nebo-2x-blikne-kontrolka-led\">Electrolux: kontrola odtoku a instalace při i20</a>.</p>"
+  ],
+  [
+    "mycka-electrolux-i30.html",
+    "electrolux-i30-signalizace",
+    "<h2>Myčka třikrát pípá, ale na displeji není i30?</h2><p>U některých modelů Electrolux může stejný stav signalizovat trojí pípnutí nebo bliknutí kontrolky. Počet signálů porovnejte s návodem k přesnému modelu. Jestliže čerpadlo běží bez konce nebo voda uniká, uzavřete přívod vody a myčku dále nepoužívejte. Zmizí-li hlášení po odstavení, není tím potvrzeno odstranění příčiny. Při kontaktu se servisem uveďte i případné pěnění nebo poškozené těsnění, které jste pozorovali bez demontáže.</p><p><a href=\"https://support.electrolux.cz/support-articles/article/mycka-zobrazuje-chybovou-zpravu-i30-stale-se-vypousti\">Electrolux: signalizace i30 a ochrana proti vyplavení</a>.</p>"
+  ]
+]){
+  if(!allowed.has(url.origin+'/'+name))continue;
+  const file=resolve(dest,name),old=await readFile(file,'utf8');
+  if(old.includes('id="'+id+'"')||old.split('</main>').length!==2)continue;
+  await writeFile(file,old.replace('</main>','<section class="soft" id="'+id+'"><div class="wrap">'+body+'</div></section></main>'));
+  december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
