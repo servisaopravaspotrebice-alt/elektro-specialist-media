@@ -962,6 +962,271 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+// bosch-water-door-heat-guides: verified manufacturer guidance, 2026-12-25.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const guides=[
+  {
+    "file": "pracka-bosch-e16.html",
+    "title": "Pračka Bosch E16/F16: dvířka nejdou zavřít",
+    "heading": "Pračka Bosch E16/F16: dvířka nejdou zavřít",
+    "description": "Chyba E16 nebo F16 u pračky Bosch: co zkontrolovat u dvířek a kdy objednat servis.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-e16-nebo-f16",
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze",
+    "intro": "U modelů Bosch s kódem E16 nebo F16 pračka vyhodnotila dvířka jako otevřená. Pokud se program nespustí ani po správném zavření, nemusí to znamenat, že je vadný samotný zámek.",
+    "sections": [
+      [
+        "Dvířka nedocvaknou, nebo program nezačne?",
+        "Při vypnuté pračce se podívejte, zda mezi těsněním a dvířky nezůstal rukáv nebo drobný kus prádla. Pokud je buben přeplněný, část náplně vyjměte. Dvířka zavřete běžným způsobem bez nárazu; nepoužívejte sílu ani nástroje."
+      ],
+      [
+        "Zavřená dvířka, ale stále E16",
+        "Poznamenejte si, zda je slyšet obvyklé cvaknutí, jestli se objeví symbol zámku a zda se chyba objeví ihned po stisku Start. Pokud dvířka zůstala zamčená po předchozím praní, řiďte se návodem k modelu a neotvírejte je násilím; uvnitř může být horká voda."
+      ],
+      [
+        "Kdy objednat opravu",
+        "Opakované hlášení i při prázdném bubnu vyžaduje kontrolu mechanického zavírání a elektrického blokování podle modelu. Poškozený pant nebo protikus zámku může mít jiný projev než porucha snímání. Zámek nikdy nepřemosťujte. Pro objednání připravte E-Nr a popis chování dvířek."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-electrolux-e40.html",
+        "Podobný příznak u praček Electrolux"
+      ],
+      [
+        "pracka-bosch-e17.html",
+        "E17 – problém s napouštěním"
+      ]
+    ]
+  },
+  {
+    "file": "pracka-bosch-e20.html",
+    "title": "Pračka Bosch E20/F20: neočekávaný ohřev",
+    "heading": "Pračka Bosch E20/F20: neočekávaný ohřev",
+    "description": "Co znamená neočekávaný ohřev E20/F20 a proč se liší od chyby E19 u praček Bosch.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-e20-nebo-f20",
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze",
+    "intro": "Bosch u příslušných praček popisuje E20/F20 jako neočekávané zahřívání. Na rozdíl od E19 nejde jednoduše o nedostatečný ohřev. Příčinu nelze určit jen z displeje.",
+    "sections": [
+      [
+        "Prádlo je nezvykle teplé",
+        "Pokud je pračka neobvykle horká, je cítit spálenina nebo je vidět pára mimo běžný průběh programu, spotřebič nepoužívejte. Neotvírejte zamčená dvířka násilím a neprovádějte zkušební praní."
+      ],
+      [
+        "Kdy má smysl postup z návodu",
+        "Výrobce u tohoto kódu uvádí vypnutí a opětovné zapnutí. Pokud nejsou žádné nebezpečné příznaky, postupujte podle návodu přesného modelu. Vrátí-li se hlášení, další pokusy o reset nepomohou určit příčinu; objednejte servis."
+      ],
+      [
+        "Co rozlišuje servis",
+        "Technik musí podle konstrukce pračky rozlišit skutečně neočekávaný ohřev od nesprávného měření teploty nebo řízení. Sdělte E-Nr, zvolenou teplotu a kdy se program zastavil. Nepokoušejte se zjišťovat teplotu vody otevřením spotřebiče."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-bosch-e19.html",
+        "E19/F19 – nedokončený ohřev"
+      ],
+      [
+        "pracka-neohriva-vodu.html",
+        "Pračka neohřívá vodu"
+      ]
+    ]
+  },
+  {
+    "file": "pracka-bosch-e25.html",
+    "title": "Pračka Bosch E25/F25: snímání zakalenosti vody",
+    "heading": "Pračka Bosch E25/F25: snímání zakalenosti vody",
+    "description": "Rozdíl mezi E25 pračky Bosch a E25 myčky. Co znamená senzor zakalenosti a kdy volat servis.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-e25-nebo-f25",
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze",
+    "intro": "U praček Bosch, které tento kód používají, výrobce spojuje E25/F25 se snímačem zakalenosti vody. U myčky Bosch má E25 jiný význam; návody nelze zaměňovat.",
+    "sections": [
+      [
+        "K čemu slouží snímání zakalenosti",
+        "U vybavených modelů pomáhá snímání stavu prací vody při řízení programu. Zobrazený kód ale není potvrzením, že stačí vyměnit jeden díl. Přesné provedení se liší podle modelu."
+      ],
+      [
+        "Je to jen špinavé prádlo?",
+        "Samotná špinavá náplň není dostatečné vysvětlení závady snímače. Bosch doporučuje odborný servis. Nezkoušejte snímač hledat, čistit chemikáliemi nebo rozebírat pračku."
+      ],
+      [
+        "Co sdělit při objednání",
+        "Připravte E-Nr a uveďte, zda se chyba objevila při praní či máchání, zda se cyklus přerušil a zda zůstala voda. Servis podle modelu ověří snímač a jeho související obvody. Pokud se zároveň projeví únik vody nebo elektrická závada, spotřebič nechte vypnutý."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-bosch-e25.html",
+        "E25 u myčky Bosch"
+      ],
+      [
+        "pracka-bosch-e28.html",
+        "E28 – snímání průtoku"
+      ]
+    ]
+  },
+  {
+    "file": "pracka-bosch-e26.html",
+    "title": "Pračka Bosch E26/F26 a F27: snímání tlaku vody",
+    "heading": "Pračka Bosch E26/F26 a F27: snímání tlaku vody",
+    "description": "Chyby E26/F26 nebo F27 u praček Bosch souvisejí se snímáním tlaku. Jak popsat závadu servisu.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-e26-nebo-f26",
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze",
+    "intro": "U příslušných praček Bosch souvisí E26/F26 s analogovým snímačem tlaku; výrobce uvádí poruchu snímače tlaku také u F27. Tyto údaje je nutné ověřit podle modelu. Výrobce doporučuje odbornou opravu.",
+    "sections": [
+      [
+        "Jak se liší snímání hladiny a napouštění",
+        "Pračka potřebuje informaci o množství vody v nádobě, aby mohla řídit jednotlivé fáze. Porucha této informace může narušit průběh cyklu. Chyba E17 naopak označuje problém s napouštěním v určeném čase; ani jeden kód sám o sobě neurčuje náhradní díl."
+      ],
+      [
+        "Proč pračku raději odstavit",
+        "Nezkoušejte další praní, pokud je hladina vody zjevně neobvyklá nebo se napouštění nezastavuje. Spotřebič vypněte a zavřete přívod, je-li to bezpečné. Nezasahujte do tlakového snímače ani jeho hadičky."
+      ],
+      [
+        "Informace pro technika",
+        "Uveďte přesný kód, E-Nr, zda pračka napustila vodu, v jaké fázi skončila a zda zůstala voda v bubnu. To pomůže připravit diagnostiku systému měření hladiny bez zbytečného objednávání dílů."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-bosch-e17.html",
+        "E17 – napouštění"
+      ],
+      [
+        "pracka-bosch-e28.html",
+        "E28 – průtok vody"
+      ]
+    ]
+  },
+  {
+    "file": "pracka-bosch-e28.html",
+    "title": "Pračka Bosch E28/F28: snímač průtoku vody",
+    "heading": "Pračka Bosch E28/F28: snímač průtoku vody",
+    "description": "E28 nebo F28 na pračce Bosch: jak odlišit snímání průtoku od obyčejně pomalého napouštění.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-e28-nebo-f28",
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze",
+    "intro": "Bosch u modelů s E28/F28 uvádí závadu snímače průtoku. Snímač průtoku není totéž co přívodní ventil ani snímač hladiny. Výrobce doporučuje odborný servis.",
+    "sections": [
+      [
+        "Voda přitéká, ale pračka hlásí chybu",
+        "I když je slyšet proudění vody, nemusí mít řídicí systém správnou informaci o průtoku. Opačně slabý přítok nemusí znamenat poruchu snímače. Kód E28 si nezaměňujte s E17, který se týká doby napouštění."
+      ],
+      [
+        "Co můžete bezpečně zjistit",
+        "Bez demontáže popište, zda chyba vznikla po stěhování či instalaci, zda voda začala přitékat a po jaké části programu se pračka zastavila. U vypnuté pračky lze pohledem ověřit viditelnou část přívodní hadice. Nezkoušejte měřit nebo obcházet snímač."
+      ],
+      [
+        "Příprava opravy",
+        "Zapište E-Nr včetně koncového indexu a přesné znění chyby. Technik určí, zda se problém týká snímání, přívodu nebo souvisejícího řízení. Při neobvyklém napouštění či úniku vody přívod bezpečně uzavřete a pračku nepoužívejte."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-bosch-e17.html",
+        "E17 – napouštění"
+      ],
+      [
+        "pracka-bosch-e26.html",
+        "E26 – snímání tlaku"
+      ]
+    ]
+  },
+  {
+    "file": "mycka-bosch-e12.html",
+    "title": "Myčka Bosch E12: vodní kámen na ohřevu",
+    "heading": "Myčka Bosch E12: vodní kámen na ohřevu",
+    "description": "E12 u myčky Bosch: kdy je vhodné odvápnění, jak souvisí tvrdost vody a kdy je nutný servis.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e12",
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze",
+    "intro": "U myček Bosch s hlášením E12 výrobce upozorňuje na usazeniny vodního kamene na topném tělese a doporučuje odvápnění vhodným prostředkem. Tento postup není určen pro všechny poruchy ohřevu.",
+    "sections": [
+      [
+        "Jak zvolit bezpečný prostředek",
+        "Podle návodu ke konkrétní myčce zvolte přípravek určený pro odvápnění myček a dodržte jeho návod. Nemíchejte různé čisticí prostředky. Pokud spotřebič teče, zapáchá po spálenině nebo vyhazuje jistič, čisticí program nespouštějte."
+      ],
+      [
+        "Tvrdost vody a regenerační sůl",
+        "Zkontrolujte podle návodu nastavení tvrdosti vody a indikátor soli. Tvrdost se může po přestěhování změnit. Sůl patří do zásobníku k tomu určeného, nikoli do dávkovače mycího prostředku. Změkčování pomáhá omezit vznik dalších usazenin."
+      ],
+      [
+        "Kdy už odvápnění nestačí",
+        "Pokud se E12 vrací i po správně provedené údržbě nebo myčka přestává dokončovat programy, neprovádějte opakované pokusy bez diagnostiky. Uveďte model, použité prostředky a výsledek odvápnění. E09 je jiné hlášení, u něhož Bosch doporučuje odbornou opravu bez domácího zásahu."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-bosch-e09.html",
+        "E09 – postup při poruše"
+      ],
+      [
+        "mycka-bosch-e19.html",
+        "E19 – dávkovač nebo vnitřní ventil"
+      ]
+    ]
+  },
+  {
+    "file": "mycka-bosch-e14.html",
+    "title": "Myčka Bosch E14, E16 nebo E17: problém s napouštěním",
+    "heading": "Myčka Bosch E14, E16 nebo E17: problém s napouštěním",
+    "description": "E14, E16 a E17 u myčky Bosch: přívod vody, bezpečné kontroly a modelové rozdíly.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e14",
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze",
+    "intro": "Bosch ve své obecné podpoře spojuje E14, E16 a E17 u myček s poruchou napouštění nebo přívodu vody. Význam a doporučený postup vždy ověřte v návodu přesného modelu, protože se mohou lišit.",
+    "sections": [
+      [
+        "Chyba po instalaci nebo změně kuchyně",
+        "Při vypnutém spotřebiči ověřte, zda je přívodní ventil v obvyklé otevřené poloze a viditelná hadice není přiskřípnutá. Vestavnou myčku kvůli tomu sami nevysouvejte. Pokud je připojení nepřístupné, nechte kontrolu technikovi."
+      ],
+      [
+        "Myčka napouští neobvykle nebo teče",
+        "Při přetékání, úniku nebo podezření na aktivaci ochrany vypněte spotřebič a bezpečně zavřete přívod vody. Nezkoušejte další cyklus. E14 může být v návodu konkrétního modelu popsáno odlišně; v takovém případě se řiďte návodem, nikoli obecným seznamem chyb."
+      ],
+      [
+        "Co říct při objednání",
+        "Uveďte celé E-Nr, přesný kód a zda voda začala přitékat, jestli se závada objevila po instalaci nebo při běžném provozu. Opakovanou závadu řešte odborně; příčina může být v přívodu či řízení napouštění a není vhodné objednávat díly jen podle kódu."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-bosch-e15.html",
+        "E15 – ochrana proti úniku"
+      ],
+      [
+        "mycka-bosch-e24.html",
+        "E24 – vypouštění"
+      ]
+    ]
+  }
+];
+ const e=escapeHtml;
+ for(const g of guides){
+  const canonical=url.origin+'/'+g.file;
+  if(locs.includes(canonical))continue;
+  const schema={'@context':'https://schema.org','@graph':[
+   {'@type':'TechArticle','@id':canonical+'#article',headline:g.heading,description:g.description,inLanguage:'cs',datePublished:'2026-12-25',dateModified:'2026-12-25',mainEntityOfPage:canonical,publisher:{'@type':'Organization','@id':url.origin+'/#organization',name:'Elektro Specialist s.r.o.',url:url.origin+'/'},citation:g.source},
+   {'@type':'BreadcrumbList',itemListElement:[['Elektro Specialist','/'],['Chybové kódy','/chybove-kody-spotrebicu.html'],[g.title,'/'+g.file]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:url.origin+path}))}
+  ]};
+  const html='<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+e(g.title)+' | Elektro Specialist</title><meta name="description" content="'+e(g.description)+'"><link rel="canonical" href="'+canonical+'"><meta property="og:type" content="article"><meta property="og:locale" content="cs_CZ"><meta property="og:title" content="'+e(g.heading)+'"><meta property="og:description" content="'+e(g.description)+'"><meta property="og:url" content="'+canonical+'"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header class="top"><div class="wrap"><a href="/">Elektro Specialist</a> · <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> · <a href="tel:+420770644383">770 644 383</a></div></header><main><article><section><div class="wrap"><nav aria-label="Drobečková navigace"><a href="/">Úvod</a> / <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> / '+e(g.title)+'</nav><h1>'+e(g.heading)+'</h1><p>'+e(g.intro)+'</p><p>25. 12. 2026 · Elektro Specialist s.r.o.</p>'+g.sections.map(([h,p])=>'<h2>'+e(h)+'</h2><p>'+e(p)+'</p>').join('')+'<h2>Objednání a cena opravy</h2><p>Výjezd technika je zdarma v Praze a Středočeském kraji. Diagnostiku samostatně neúčtujeme při odsouhlasené a provedené opravě. Při odmítnutí může být diagnostika zpoplatněna podle předem sjednaných podmínek. Rozsah práce a cenu dílů potvrdíme před opravou. <a href="/podminky-servisu.html">Podmínky servisu</a>.</p><p><a href="/#callback">Poptat opravu</a> · <a href="tel:+420770644383">+420 770 644 383</a>. Jsme nezávislý servis.</p><h2>Zdroje a související informace</h2><ul><li><a href="'+e(g.source)+'">Oficiální pokyny Bosch k tomuto kódu</a></li>'+ (g.file==='pracka-bosch-e26.html'?'<li><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-f27">Bosch: F27</a></li>':g.file==='mycka-bosch-e14.html'?'<li><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e16-e17">Bosch: E16 a E17</a></li>':'')+'<li><a href="https://www.bosch-home.com/cz/cs/find-manuals">Vyhledat návod podle modelu</a></li>'+g.related.map(([f,l])=>'<li><a href="/'+e(f)+'">'+e(l)+'</a></li>').join('')+'<li><a href="/'+g.category+'">'+e(g.categoryLabel)+'</a></li></ul></div></section></article></main></body></html>';
+  await writeFile(resolve(dest,g.file),html);
+  locs.push(canonical); december25EditorialPages.add(g.file);
+ }
+ const updates=[["chybove-kody-spotrebicu.html","bosch-dvirka-voda-ohrev","<h2>Další chybové kódy Bosch: dvířka, voda a ohřev</h2><ul><li><a href=\"/pracka-bosch-e16.html\">Pračka Bosch E16/F16: dvířka nejdou zavřít</a></li><li><a href=\"/pracka-bosch-e20.html\">Pračka Bosch E20/F20: neočekávaný ohřev</a></li><li><a href=\"/pracka-bosch-e25.html\">Pračka Bosch E25/F25: snímání zakalenosti vody</a></li><li><a href=\"/pracka-bosch-e26.html\">Pračka Bosch E26/F26 a F27: snímání tlaku vody</a></li><li><a href=\"/pracka-bosch-e28.html\">Pračka Bosch E28/F28: snímač průtoku vody</a></li><li><a href=\"/mycka-bosch-e12.html\">Myčka Bosch E12: vodní kámen na ohřevu</a></li><li><a href=\"/mycka-bosch-e14.html\">Myčka Bosch E14, E16 nebo E17: problém s napouštěním</a></li></ul>"]];
+ for(const [name,id,body] of updates){
+  if(!locs.includes(url.origin+'/'+name))continue;
+  const file=resolve(dest,name),old=await readFile(file,'utf8');
+  if(old.includes('id="'+id+'"')||old.split('</main>').length!==2)continue;
+  await writeFile(file,old.replace('</main>','<section class="soft" id="'+id+'"><div class="wrap">'+body+'</div></section></main>'));
+  december25EditorialPages.add(name);
+ }
+}
+
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
