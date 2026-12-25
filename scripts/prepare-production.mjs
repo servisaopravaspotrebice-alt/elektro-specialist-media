@@ -1946,6 +1946,37 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+
+/* Connect existing price guides to verified diagnostics; keep tariff and order flow unchanged. */
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const groups=[
+ ['cena-opravy-mycek.html','Únik vody nemusí znamenat vadné dveřní těsnění. U ochrany proti úniku vody je nejdříve nutné určit místo netěsnosti.',[
+ ['mycka-bosch-e15.html','Bosch a Siemens: chyba E15']]],
+ ['cena-opravy-susicek.html','U sušičky může čištění podle návodu odstranit příčinu bez výměny dílu. Hlášení odvodu kondenzátu má jiné možné příčiny než zanesený filtr.',[
+ ['susicka-electrolux-e20.html','Electrolux E20/C2 – odvod kondenzátu'],['susicka-bosch-e01.html','Bosch E01/E02 – filtr vláken']]],
+ ['cena-opravy-trub.html','Zobrazená chyba může pomoci odlišit potíže s ovládáním od přehřátí; sama o sobě neurčuje cenu opravy.',[
+ ['trouba-bosch-e011.html','Bosch E011 – ovládací panel'],['trouba-bosch-e115.html','Bosch E115 – přehřátí a dvířka'],['trouba-bosch-e0532.html','Bosch E0532/E05-32']]],
+ ['cena-opravy-indukcnich-desek.html','Přehřátí, chyba napájení a závada elektroniky mohou mít odlišné příčiny. Před poptávkou si poznamenejte celý kód a model desky.',[
+ ['indukce-electrolux-e4.html','Electrolux E4 – přehřátí'],['indukce-electrolux-e8.html','Electrolux E8/E822 – napájení nebo komunikace'],['indukce-electrolux-e9.html','Electrolux E9 – ovládací elektronika']]]
+ ];
+ for(const [name,intro,guides] of groups){
+  if(!locs.includes(url.origin+'/'+name))continue;
+  const file=resolve(dest,name),old=await readFile(file,'utf8'),anchor='<h2>Co ovlivňuje cenu</h2>';
+  if(old.split(anchor).length!==2||old.includes('id="price-diagnosis-links-dec25"'))continue;
+  const available=guides.filter(([href])=>locs.includes(url.origin+'/'+href)&&!old.includes('href="/'+href+'"'));
+  if(!available.length)continue;
+  const section='<section id="price-diagnosis-links-dec25"><h2>Co znamená chybový kód před objednáním opravy?</h2><p>'+escapeHtml(intro)+'</p><ul>'+available.map(([href,label])=>'<li><a href="/'+href+'">'+escapeHtml(label)+'</a></li>').join('')+'</ul></section>';
+  await writeFile(file,old.replace(anchor,section+anchor));december25EditorialPages.add(name);
+ }
+ for(const name of ['cena-opravy-pracky.html','cena-opravy-mycek.html','cena-opravy-susicek.html','cena-opravy-trub.html','cena-opravy-indukcnich-desek.html','podminky-servisu.html']){
+  if(!locs.includes(url.origin+'/'+name))continue;
+  const file=resolve(dest,name),old=await readFile(file,'utf8');
+  let updated=old.replaceAll('Přesný termín výjezdu potvrdíme podle adresy a dostupnosti technika. Při sjednání termínu ověříme adresu a dostupnost servisu v dané oblasti.','Přesný termín výjezdu potvrdíme podle adresy a dostupnosti technika.');
+  if(name==='cena-opravy-pracky.html')updated=updated.replace('<a href="https://www.bosch-home.com/cz/servis/podpora/chyby-mycky-nadobi-prehled">Bosch – myčky</a>, ','');
+  if(updated!==old){await writeFile(file,updated);december25EditorialPages.add(name);}
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
