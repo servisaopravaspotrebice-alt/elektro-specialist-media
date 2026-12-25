@@ -1902,7 +1902,7 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
 /* Align dedicated price guides with the already-published service price catalogue. */
 if(production&&url.origin==='https://elektrospecialist.cz'){
  const pricingGuides=[
-  ['mycek','myčky nádobí','Pokud myčka nevypouští, může být příčina v odtoku, nikoli v oběhovém čerpadle. U úniku vody záleží na místě netěsnosti. Při hlášení E15 spotřebič nepoužívejte a uzavřete přívod vody, pokud je bezpečně přístupný. Doložené částky za jednotlivé zakázky níže nejsou paušální ceník.'],
+  ['mycek','myčky nádobí','Pokud myčka nevypouští, může být příčina v odtoku, nikoli v oběhovém čerpadle. U úniku vody záleží na místě netěsnosti. U myček Bosch značí E15 nebo F15 aktivovanou ochranu proti úniku vody. Spotřebič vypněte a uzavřete přívod vody, pokud je bezpečně přístupný. U jiné značky ověřte kód podle návodu. Doložené částky za jednotlivé zakázky níže nejsou paušální ceník.'],
   ['susicek','sušičky prádla','U sušičky s tepelným čerpadlem se dlouhé sušení posuzuje jinak než u modelu s elektrickým ohřívačem. Pro odhad nám řekněte, zda se buben otáčí, prádlo se zahřívá a kondenzát odtéká. Náklady na zásah do chladivového okruhu je nutné posoudit samostatně.'],
   ['trub','elektrické trouby','Jestliže nefunguje pouze jeden režim pečení, popište který. Cena opravy topného tělesa neplatí automaticky pro každý případ bez ohřevu. U přehřívání nebo vybavování jističe troubu nepoužívejte.'],
   ['indukcnich-desek','indukční desky','Když nehřeje jedna zóna, příčinou nemusí být cívka. Pokud se deska vypíná nebo současně nefunguje několik zón, může být nutné posoudit napájení či elektroniku. Při prasklém skle, jiskření nebo vybavování jističe desku nepoužívejte.']
@@ -1918,6 +1918,31 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   const addition='<section id="cenik-podle-zavady-25-prosince"><h2>Orientační ceny opravy '+escapeHtml(label)+'</h2>'+conditions+'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption>Výchozí ceny podle zveřejněného servisního ceníku</caption><thead><tr><th scope="col">Servisní úkon</th><th scope="col">Možný příznak</th><th scope="col">Cena od</th></tr></thead><tbody>'+rows+'</tbody></table></div><p>'+escapeHtml(explanation)+'</p><p>Přesnou cenu včetně potřebných dílů, práce a příslušných daní potvrdíme před opravou. <a href="/'+service+'#servisni-cenik-2026">Ceník a informace o servisu</a> · <a href="/podminky-servisu.html">Podmínky diagnostiky a opravy</a>.</p></section>';
   const updated=old.replace(anchor,addition+anchor);
   await writeFile(path,updated);december25EditorialPages.add(name);
+ }
+}
+
+
+/* Answer the price question before generic service conditions, using the existing catalogue. */
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const answers=[
+ ['cena-opravy-pracky.html','Výměna zámku dvířek nebo hnacího řemenu pračky začíná podle ceníku na 1 090 Kč, odpadní čerpadlo na 1 140 Kč.','Cena opravy pračky v Praze: zámek nebo řemen od 1 090 Kč, čerpadlo od 1 140 Kč. Výjezd zdarma, diagnostika zdarma při provedené opravě.'],
+ ['cena-opravy-mycek.html','Čištění filtrů a trysek myčky začíná podle ceníku na 990 Kč, topné těleso na 1 090 Kč a oběhové čerpadlo na 2 790 Kč.','Cena opravy myčky: čištění filtrů od 990 Kč, topné těleso od 1 090 Kč. Výjezd zdarma, diagnostika zdarma při provedené opravě.'],
+ ['cena-opravy-susicek.html','Čidlo vlhkosti nebo čerpadlo kondenzátu sušičky začíná podle ceníku na 1 090 Kč, čištění tepelného čerpadla na 1 390 Kč.','Cena opravy sušičky: čidlo vlhkosti nebo čerpadlo kondenzátu od 1 090 Kč. Výjezd zdarma, diagnostika zdarma při provedené opravě.'],
+ ['cena-opravy-trub.html','Oprava topného tělesa trouby začíná podle ceníku na 1 070 Kč, ventilátor horkovzduchu na 1 190 Kč a termostat na 1 790 Kč.','Cena opravy trouby: topné těleso od 1 070 Kč, ventilátor od 1 190 Kč. Výjezd zdarma, diagnostika zdarma při provedené opravě.'],
+ ['cena-opravy-indukcnich-desek.html','Oprava indukční cívky začíná podle ceníku na 1 890 Kč, silový modul na 2 790 Kč.','Cena opravy indukce: oprava cívky od 1 890 Kč, silový modul od 2 790 Kč. Výjezd zdarma, diagnostika zdarma při provedené opravě.']
+ ];
+ for(const [name,answer,description] of answers){
+  if(!locs.includes(url.origin+'/'+name))continue;
+  const file=resolve(dest,name),old=await readFile(file,'utf8');
+  const h1=/<h1\b[^>]*>[\s\S]*?<\/h1>/gi;
+  if((old.match(h1)||[]).length!==1||old.includes('id="price-answer-dec25"'))continue;
+  let updated=old.replace(h1,m=>m+'<p id="price-answer-dec25">'+escapeHtml(answer)+' Jde o výchozí částky za jednotlivé úkony, nikoli pevnou cenu každé opravy. Konečnou cenu práce a dílů potvrdíme po diagnostice před opravou.</p>');
+  updated=updated.replace(/(<meta\s+name=["']description["']\s+content=["'])[^"']*(["'])/i,(_,p,q)=>p+escapeHtml(description)+q).replace(/(<meta\s+property=["']og:description["']\s+content=["'])[^"']*(["'])/i,(_,p,q)=>p+escapeHtml(description)+q);
+  if(name==='cena-opravy-mycek.html'){
+   const sentence='U jiné značky ověřte kód podle návodu.';
+   if(updated.includes(sentence)&&!updated.includes('https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e15'))updated=updated.replace(sentence,sentence+' <a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e15">Vysvětlení E15/F15 od výrobce Bosch</a>.');
+  }
+  await writeFile(file,updated);december25EditorialPages.add(name);
  }
 }
 
