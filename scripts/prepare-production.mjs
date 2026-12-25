@@ -857,6 +857,111 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+// bosch-e19-distinct-appliances: model-specific manufacturer guidance, 2026-12-25.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const guides=[
+  {
+    "file": "pracka-bosch-e19.html",
+    "title": "Pračka Bosch E19/F19: chyba ohřevu vody",
+    "heading": "Pračka Bosch hlásí E19 nebo F19: problém s ohřevem",
+    "description": "Pračka Bosch hlásí E19 nebo F19? Zjistěte, jak odlišit závadu ohřevu od běžného průběhu praní a co připravit pro technika.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-pracky-e19-nebo-f19",
+    "category": "servis-pracek-praha.html",
+    "categoryLabel": "Servis praček v Praze",
+    "intro": "U praček Bosch, pro které výrobce uvádí kód E19 nebo F19, nebyl ohřev dokončen v požadovaném čase. Bosch doporučuje odborný servis. Samotné hlášení neříká, který díl je vadný.",
+    "sections": [
+      [
+        "Proč nestačí sáhnout na dvířka?",
+        "U úsporných programů se teplota vody v průběhu praní mění. Chladné sklo ani délka cyklu proto samy o sobě závadu nepotvrzují. Pokud pračka skutečně zobrazila E19, zapište nastavený program a teplotu a fázi, ve které se zastavila."
+      ],
+      [
+        "Co udělat, když se program přeruší",
+        "Ukončete používání spotřebiče a řiďte se návodem k modelu. Neotevírejte násilím zamčená dvířka, nesahejte do elektrické části a nezkoušejte měřit topení. Pokud je cítit spálenina, vidíte únik vody nebo vypadává jistič, další program nespouštějte."
+      ],
+      [
+        "Co zjišťuje technik",
+        "Podle konstrukce pračky musí servis odlišit poruchu ohřevu od chybného snímání teploty, napájení či řízení. Je užitečné vědět, zda se chyba objevila na každém programu, nebo jen při konkrétní teplotě. Náhradní díl se vybírá až podle výsledku diagnostiky a přesného E-Nr."
+      ]
+    ],
+    "related": [
+      [
+        "pracka-neohriva-vodu.html",
+        "Další příčiny, proč pračka neohřívá vodu"
+      ],
+      [
+        "pracka-bosch-e17.html",
+        "E17/F17 – napouštění vody"
+      ],
+      [
+        "mycka-bosch-e19.html",
+        "E19/F19 u myčky má jiný význam"
+      ]
+    ]
+  },
+  {
+    "file": "mycka-bosch-e19.html",
+    "title": "Myčka Bosch E19/F19: dávkovač nebo vnitřní ventil",
+    "heading": "Myčka Bosch hlásí E19 nebo F19: co znamená chyba",
+    "description": "Myčka Bosch E19/F19 může souviset s dávkovačem nebo vnitřním ventilem. Bezpečný postup a údaje potřebné pro odborný servis.",
+    "source": "https://www.bosch-home.com/cz/servis/podpora/chyba-e19-f19",
+    "category": "servis-mycek-praha.html",
+    "categoryLabel": "Servis myček v Praze",
+    "intro": "U myček Bosch s tímto kódem upozorňuje E19 nebo F19 podle výrobce na problém s dávkovačem či vnitřním ventilem. Doporučením je vypnout myčku, uzavřít přívod vody a zajistit odbornou opravu.",
+    "sections": [
+      [
+        "Je problém v tabletě, nebo uvnitř myčky?",
+        "Nedostatečně rozpuštěná tableta může mít různé příčiny. Kód E19 sám neurčuje, zda je vadný konkrétní dávkovač, nebo ventil. Nekupujte součástku jen podle čísla na displeji. U vestavných myček se nesnažte dostat k vnitřním dílům vysouváním spotřebiče."
+      ],
+      [
+        "Co si poznamenat před odstavením",
+        "Zaznamenejte, zda se hlášení objevilo hned po zapnutí, při mytí, nebo při jiném kroku programu. Uveďte, zda zůstala voda nebo mycí prostředek, a jestli jste zaznamenali neobvyklý zvuk. Pokud lze bezpečně vyfotit štítek, pošlete celé E-Nr včetně číslic za lomítkem. Kód si ověřte v návodu."
+      ],
+      [
+        "Kdy myčku znovu nepouštět",
+        "Myčku ponechte vypnutou, přívod vody uzavřený, pokud je bezpečně přístupný. Při úniku vody se nedotýkejte mokré elektrické zásuvky. Nezkoušejte odstraňovat chybu opakovaným resetem ani rozebíráním dávkovače. Servis podle modelu ověří příčinu a dostupnost dílu."
+      ]
+    ],
+    "related": [
+      [
+        "mycka-bosch-e24.html",
+        "E24 – problém s vypouštěním"
+      ],
+      [
+        "mycka-bosch-e15.html",
+        "E15 – ochrana proti úniku vody"
+      ],
+      [
+        "pracka-bosch-e19.html",
+        "E19/F19 u pračky znamená problém s ohřevem"
+      ]
+    ]
+  }
+];
+ const e=escapeHtml;
+ for(const g of guides){
+  const canonical=url.origin+'/'+g.file;
+  if(locs.includes(canonical))continue;
+  const schema={'@context':'https://schema.org','@graph':[
+   {'@type':'TechArticle','@id':canonical+'#article',headline:g.heading,description:g.description,inLanguage:'cs',datePublished:'2026-12-25',dateModified:'2026-12-25',mainEntityOfPage:canonical,publisher:{'@type':'Organization','@id':url.origin+'/#organization',name:'Elektro Specialist s.r.o.',url:url.origin+'/'},citation:g.source},
+   {'@type':'BreadcrumbList',itemListElement:[['Elektro Specialist','/'],['Chybové kódy','/chybove-kody-spotrebicu.html'],[g.title,'/'+g.file]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:url.origin+path}))}
+  ]};
+  const html='<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>'+e(g.title)+' | Elektro Specialist</title><meta name="description" content="'+e(g.description)+'"><link rel="canonical" href="'+canonical+'"><meta property="og:type" content="article"><meta property="og:locale" content="cs_CZ"><meta property="og:title" content="'+e(g.heading)+'"><meta property="og:description" content="'+e(g.description)+'"><meta property="og:url" content="'+canonical+'"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head><body><header class="top"><div class="wrap"><a href="/">Elektro Specialist</a> · <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> · <a href="tel:+420770644383">770 644 383</a></div></header><main><article><section><div class="wrap"><nav aria-label="Drobečková navigace"><a href="/">Úvod</a> / <a href="/chybove-kody-spotrebicu.html">Chybové kódy</a> / '+e(g.title)+'</nav><h1>'+e(g.heading)+'</h1><p>'+e(g.intro)+'</p><p>25. 12. 2026 · Elektro Specialist s.r.o.</p>'+g.sections.map(([h,p])=>'<h2>'+e(h)+'</h2><p>'+e(p)+'</p>').join('')+'<h2>Objednání a cena opravy</h2><p>Výjezd technika je zdarma v Praze a Středočeském kraji. Diagnostiku samostatně neúčtujeme při odsouhlasené a provedené opravě. Při odmítnutí může být diagnostika zpoplatněna podle předem sjednaných podmínek. Rozsah práce a cenu dílů potvrdíme před opravou. <a href="/podminky-servisu.html">Podmínky servisu</a>.</p><p><a href="/#callback">Poptat opravu</a> · <a href="tel:+420770644383">+420 770 644 383</a>. Jsme nezávislý servis.</p><h2>Zdroje a související informace</h2><ul><li><a href="'+e(g.source)+'">Oficiální pokyny Bosch k E19/F19</a></li><li><a href="https://www.bosch-home.com/cz/cs/find-manuals">Vyhledat návod podle modelu</a></li>'+g.related.map(([f,l])=>'<li><a href="/'+e(f)+'">'+e(l)+'</a></li>').join('')+'<li><a href="/'+g.category+'">'+e(g.categoryLabel)+'</a></li></ul></div></section></article></main></body></html>';
+  await writeFile(resolve(dest,g.file),html);
+  locs.push(canonical); december25EditorialPages.add(g.file);
+ }
+ const updates=[
+ ['chybove-kody-spotrebicu.html','bosch-e19-rozdil','<h2>Stejný kód E19/F19 u pračky a myčky Bosch</h2><p><a href="/pracka-bosch-e19.html">Pračka Bosch E19/F19</a> upozorňuje na problém s ohřevem. <a href="/mycka-bosch-e19.html">Myčka Bosch E19/F19</a> může hlásit závadu dávkovače nebo vnitřního ventilu. Nezaměňujte návody pro různé spotřebiče.</p>'],
+ ['pracka-neohriva-vodu.html','bosch-e19-ohrev','<h2>Pračka Bosch hlásí E19 nebo F19?</h2><p>U příslušných modelů jde o překročení doby ohřevu. <a href="/pracka-bosch-e19.html">Přečtěte si vysvětlení kódu E19 a doporučený postup před návštěvou technika.</a></p>']
+ ];
+ for(const [name,id,body] of updates){
+  if(!locs.includes(url.origin+'/'+name))continue;
+  const file=resolve(dest,name),old=await readFile(file,'utf8');
+  if(old.includes('id="'+id+'"')||old.split('</main>').length!==2)continue;
+  await writeFile(file,old.replace('</main>','<section class="soft" id="'+id+'"><div class="wrap">'+body+'</div></section></main>'));
+  december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
