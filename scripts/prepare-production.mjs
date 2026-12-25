@@ -764,6 +764,62 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+// Manufacturer-specific installation and symptom guidance, 2026-12-25.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const allowed=new Set(locs);
+ const additions=[
+  [
+    "pracka-lg-ie.html",
+    "lg-ie-samovolny-odtok",
+    "Napouští pračka vodu a zároveň ji ztrácí?",
+    "U praček LG s předním plněním může IE vzniknout i tehdy, když voda přitéká, ale samovolně odtéká. Výrobce uvádí příliš nízko vedenou vypouštěcí hadici nebo její konec ponořený ve vodě. Pokud se závada objevila po přestěhování či instalaci, řekněte to technikovi. Zapojení ověřte podle instalačního návodu svého modelu; těžký spotřebič sami neposouvejte.",
+    "https://www.lg.com/cz/podpora/produktova-podpora/odstrante-problemy/help-library/cs-CT52007099-20155609956748/",
+    "https://www.lg.com/sk/podpora/rady-tipy-navody/CT20214044-20154403820026"
+  ],
+  [
+    "pracka-lg-ue.html",
+    "lg-ue-jeden-kus",
+    "Proč se UE ukáže při praní jedné těžké věci?",
+    "Jedna nasáklá předložka nebo shluk povlečení může při odstřeďování zatížit buben nerovnoměrně. U příslušných praček LG s předním plněním se UE může objevit také při příliš malé náplni nebo nevhodném ustavení spotřebiče. Po zastavení a bezpečném odemčení upravte náplň podle návodu. Pokud se UE vrací i s běžnou náplní, uveďte, zda se pračka nadměrně třese nebo vydává kovové zvuky; technik posoudí i mechanický stav.",
+    "https://www.lg.com/cz/podpora/produktova-podpora/odstrante-problemy/help-library/cs-CT52007099-20155610158540/",
+    "https://www.lg.com/cz/podpora"
+  ],
+  [
+    "pracka-electrolux-e20.html",
+    "electrolux-e20-po-instalaci",
+    "E20 nebo C2 po připojení nové pračky",
+    "Pokud potíže začaly až po instalaci, může být příčina mimo samotnou pračku. Výrobce uvádí výšku odtoku a hloubku zasunutí hadice do odpadní trubky; konkrétní rozměry ověřte podle instalačního návodu svého modelu. Jestliže voda odtéká i během napouštění nebo je odpad společný s dřezem, popište to při objednání. Při neprůchodném odtoku nemusí být nutná výměna čerpadla.",
+    "https://support.electrolux.cz/support-articles/article/pracka-zobrazuje-chybovou-zpravu-e20-nebo-c2-2x-zapipa-2x-zablika",
+    ""
+  ],
+  [
+    "pracka-electrolux-e40.html",
+    "electrolux-e40-ctyri-signaly",
+    "Pračka čtyřikrát pípne a program se nerozběhne",
+    "U praček Electrolux popsaných výrobcem může čtveřice zvukových nebo světelných signálů odpovídat E40 i bez číselného displeje. Při vypnuté pračce a odemčených dvířkách zkontrolujte, zda prádlo nepřekáží v těsnění. U modelu s mechanickou dětskou pojistkou ověřte její polohu v návodu. Jestliže dvířka nedrží nebo se hlášení vrací, pračku nepoužívejte a neobcházejte bezpečnostní zámek.",
+    "https://support.electrolux.cz/support-articles/article/pracka-zobrazuje-chybovou-zpravu-e40-nebo-4x-zapipa--4x-zablika",
+    ""
+  ],
+  [
+    "pracka-lg-oe.html",
+    "lg-oe-predni-plneni",
+    "Co znamená OE u pračky s předním plněním?",
+    "LG ve své poradně pro pračky s předním plněním popisuje OE jako problém s odtokem vody z pracího cyklu; mezi příčinami uvádí zalomenou odtokovou hadici a zanesený filtr. Pokud je v bubnu voda, dvířka neotevírejte násilím. Způsob nouzového vypuštění se liší podle modelu. Uvedený případ s mincí ukazuje, proč je vhodné nejprve ověřit překážku a až potom rozhodovat o výměně čerpadla.",
+    "https://www.lg.com/us/support/help-library/oe-error-code-front-load-washer-CT10000010-1337714738535",
+    ""
+  ]
+];
+ for(const [name,id,heading,body,source,previousSource] of additions){
+   if(!allowed.has(url.origin+'/'+name))continue;
+   const file=resolve(dest,name),old=await readFile(file,'utf8');
+   if(old.includes('id="'+id+'"')||old.split('</main>').length!==2)continue;
+   const next=old.replace('</main>','<section class="soft" id="'+id+'"><div class="wrap"><h2>'+escapeHtml(heading)+'</h2><p>'+escapeHtml(body)+'</p><p><a href="'+escapeHtml(source)+'">Oficiální pokyny výrobce</a></p></div></section></main>');
+   const revised=previousSource?next.replace('href="'+previousSource+'"','href="'+source+'"'):next;
+   await writeFile(file,revised);
+   december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
