@@ -713,6 +713,24 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  await revise('chybove-kody-spotrebicu.html',h=>insert(h,'overeni-modelu-bosch','<h2>Jak ověřit, že vysvětlení chyby platí pro váš model?</h2><p>U spotřebičů Bosch opište celé označení E-Nr. včetně číslic za lomítkem. Hledejte typový štítek v okolí dvířek podle druhu spotřebiče. Pokud není bezpečně přístupný, neodsunujte vestavnou myčku ani nesundávejte kryty. Podle označení najdete správný návod a předejdete záměně kódů pračky a myčky.</p><p><a href="https://www.bosch-home.com/cz/servis/vyhledavac-typovych-stitku">Kde najít typový štítek (Bosch)</a> · <a href="https://www.bosch-home.com/cz/cs/find-manuals">Vyhledat návod podle modelu (Bosch)</a></p>'));
 }
 
+// Manufacturer-backed distinctions for E15, E23 and oven heating symptoms, 2026-12-25.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const allowed=new Set(locs);
+ const additions=[
+ ['mycka-bosch-e15.html','bosch-e15-f15-vyrobce','<h2>Platí stejný postup i při kódu F15?</h2><p>Bosch uvádí u příslušných myček E15 i F15 jako aktivaci ochrany proti vodě. Ani suchá podlaha nevylučuje vodu uvnitř spotřebiče. Pokud je to bezpečné, vypněte myčku a uzavřete přívod vody. Nezkoušejte obnovit provoz nakláněním nebo vysoušením spotřebiče. Technikovi sdělte, zda čerpadlo běželo i po přerušení programu.</p><p><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e15">Doporučený postup výrobce Bosch při E15 a F15</a>.</p>'],
+ ['mycka-bosch-e24.html','bosch-mycka-e23-vyrobce','<h2>Co když se střídají E24 a E23?</h2><p>U příslušných myček Bosch může E24 nebo F24 znamenat překážku v odtoku. E23 podle výrobce upozorňuje na poruchu vypouštěcího čerpadla, kterou má řešit technik. Stejné označení E23 u pračky Bosch má jiný význam. Pokud se kódy střídají, zapište jejich pořadí a informaci, zda voda zůstává nad filtrem. Neobjednávejte díl pouze podle kódu: o výměně rozhodne diagnostika.</p><p><a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e24">Bosch E24/F24</a> · <a href="https://www.bosch-home.com/cz/servis/podpora/chyba-mycky-nadobi-e23">Bosch E23 u myčky</a>.</p>'],
+ ['trouba-nehreje.html','bosch-trouba-rezimy-ohrevu','<h2>Trouba Bosch peče nerovnoměrně nebo nedosahuje teploty?</h2><p>Pro technika je důležité rozlišit tři projevy: trouba nehřeje vůbec, nedohřívá v jednom režimu, nebo peče nerovnoměrně. Napište, které režimy jste používali před vznikem závady a zda displej ukazoval chybu. Pokud máte pochybnosti o nastavení, ověřte zvolenou funkci v návodu k modelu. Jestliže trouba jiskří, zapáchá spáleninou nebo vybavuje jistič, další zkoušku neprovádějte.</p><p>Bosch doporučuje technickou závadu ohřevu svěřit odbornému servisu. <a href="https://www.bosch-home.com/cz/servis/podpora/pecici-trouba-prestala-hrat">Informace výrobce k poruchám ohřevu trouby</a>.</p>']
+ ];
+ for(const [name,id,body] of additions){
+   if(!allowed.has(url.origin+'/'+name))continue;
+   const file=resolve(dest,name),old=await readFile(file,'utf8');
+   if(old.includes('id="'+id+'"')||old.split('</main>').length!==2)continue;
+   const next=old.replace('</main>','<section class="soft" id="'+id+'"><div class="wrap">'+body+'</div></section></main>');
+   await writeFile(file,next);
+   december25EditorialPages.add(name);
+ }
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
