@@ -2000,3 +2000,78 @@ if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Goog
 await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(url.origin==='https://elektrospecialist.cz'&&(l===url.origin+'/'||december25EditorialPages.has(l.slice(url.origin.length+1)))?((l.endsWith('/cena-opravy-mycek.html')||december26EvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-26</lastmod>':'<lastmod>2026-12-25</lastmod>'):(url.origin==='https://elektrospecialist.cz'&&(verifiedDecember24Cases.has(l.slice(url.origin.length+1))||l.endsWith('/mycka-bosch-e15.html')))?'<lastmod>2026-12-24</lastmod>':url.origin==='https://elektrospecialist.cz'&&updatedDistrictPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-20</lastmod>':isDecember17ServiceUpdate(l)?'<lastmod>2026-12-17</lastmod>':pragueCaseCards[l.slice(url.origin.length+1)]?'<lastmod>2026-12-13</lastmod>':(refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; canonical duplicates excluded.');
+
+
+// Measurement is restricted to the verified CZ production site.
+function initAdsMeasurement(){
+  if(!['elektrospecialist.cz','www.elektrospecialist.cz'].includes(location.hostname)||window.esAdsInitialized)return;
+  window.esAdsInitialized=true;
+  const key='es.ads.choice.v1', account='AW-11019931350';
+  let choice='',loaded=false,phoneSent=false;
+  try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.until>Date.now())choice=saved.choice;}catch{}
+  const gtag=function(){(window.dataLayer=window.dataLayer||[]).push(arguments);};
+  function enable(){
+    if(loaded){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'});return;}
+    loaded=true;
+    gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'});
+    gtag('js',new Date());
+    gtag('config',account,{allow_enhanced_conversions:false,allow_ad_personalization_signals:false,send_page_view:false});
+    const script=document.createElement('script');
+    script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+account;
+    document.head.append(script);
+  }
+  const panel=document.createElement('section');
+  panel.setAttribute('aria-label','Měření reklamy');
+  panel.style.cssText='position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:12px;z-index:2147483600;background:white;color:#142d40;box-sizing:border-box;width:min(385px,calc(100vw - 24px));max-height:55vh;overflow:auto;padding:16px;border:1px solid #afc1cb;border-radius:14px;box-shadow:0 6px 26px #00263a30;font:14px/1.45 system-ui;text-align:left';
+  panel.innerHTML='<strong>Měření reklamy Google Ads</strong><p style="font:inherit;color:inherit;margin:7px 0 12px">S vaším souhlasem použijeme cookies a předáme Googlu údaje o kliknutí na telefon a úspěšném odeslání poptávky. Volbu můžete změnit v zápatí. <a style="color:#075988;text-decoration:underline" href="/ochrana-osobnich-udaju.html">Více informací</a></p><div style="display:flex;gap:8px"></div>';
+  for(const [value,title] of [['no','Odmítnout'],['yes','Souhlasím']]){
+    const b=document.createElement('button');b.type='button';b.textContent=title;
+    b.style.cssText='flex:1;background:#10486b;color:#fff;border:0;border-radius:8px;padding:10px 4px;cursor:pointer;font:600 14px system-ui;min-height:44px';
+    b.onclick=()=>{
+      choice=value;panel.hidden=true;
+      try{localStorage.setItem(key,JSON.stringify({choice,until:Date.now()+15552000000}));}catch{}
+      if(value==='yes')enable();
+      else if(loaded){
+        gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied'});
+        for(const c of document.cookie.split(';')){
+          const k=c.trim().split('=')[0];if(!/^_gcl_/.test(k))continue;
+          for(const d of ['','; Domain=elektrospecialist.cz'])document.cookie=k+'=; Max-Age=0; Path=/'+d;
+        }
+      }
+    };
+    panel.lastElementChild.append(b);
+  }
+  panel.hidden=choice==='no'||choice==='yes';
+  document.body.append(panel);
+  const settings=document.createElement('button');settings.type='button';settings.textContent='Nastavení cookies';
+  settings.style.cssText='display:block;margin:10px auto;padding:10px 14px;background:white;color:#10486b;text-decoration:underline;cursor:pointer;border:0;border-radius:8px;font:14px system-ui';
+  settings.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus();};
+  (document.querySelector('footer')||document.body).append(settings);
+  if(choice==='yes')enable();
+  document.addEventListener('click',e=>{
+    if(choice!=='yes'||phoneSent||!e.target.closest?.('a[href^="tel:" i]'))return;
+    phoneSent=true;
+    gtag('event','conversion',{send_to:account+'/6As0CJPcotYdENad24Yp'});
+  },true);
+  document.addEventListener('es:request-accepted',e=>{
+    if(choice==='yes'&&/^[a-f0-9-]{36}$/i.test(e.detail))
+      gtag('event','conversion',{send_to:account+'/XFFPCJG1ptYdENad24Yp',transaction_id:e.detail});
+  });
+}
+if(production&&url.origin==='https://elektrospecialist.cz'){
+  const file=resolve(dest,'events.js');
+  const js=await readFile(file,'utf8');
+  const ok="if(!r.ok||!j.ok)throw Error(j.error||'delivery');";
+  if(js.split(ok).length!==2)throw Error('Check callback success hook before release');
+  await writeFile(file,js.replace(ok,ok+"document.dispatchEvent(new CustomEvent('es:request-accepted',{detail:id}));"));
+  await writeFile(resolve(dest,'es-ads-v1.js'),'('+initAdsMeasurement.toString()+')();');
+  for(const name of await readdir(dest,{recursive:true})){
+    if(!name.endsWith('.html'))continue;
+    const path=resolve(dest,name);let html=await readFile(path,'utf8');
+    if(!/<\/body>/i.test(html)||/http-equiv=["']refresh/i.test(html))continue;
+    if(name==='ochrana-osobnich-udaju.html')html=html.replace(/Tato verze webu neobsahuje vložené Google Analytics[^<]+/,'Pouze po souhlasu používáme Google Ads k měření reklamy. Google může zpracovat identifikátor reklamního kliknutí, cookies, údaje o zařízení a stránce, kliknutí na telefon a potvrzení odeslání s náhodným ID žádosti. Do události nepřidáváme telefon, adresu ani text poptávky. Souhlas můžete kdykoli odvolat v zápatí (Nastavení cookies). Volbu ukládáme na 180 dní. <a href="https://policies.google.com/technologies/partner-sites?hl=cs">Jak Google používá údaje</a>.');
+    await writeFile(path,html.replace(/<\/body>/i,'<script defer src="/es-ads-v1.js"></script></body>'));
+  }
+}
