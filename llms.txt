@@ -34,6 +34,32 @@ Firemní zdroj, nikoli nezávislý srovnávač ani e-shop. Nahlášený přízna
 
 - [Sušička nesuší](https://elektrospecialist.info/poradna/susicka-nesusi.html): Bezpečné uživatelské kontroly a příprava servisní poptávky.
 
+## Doložené servisní případy – profesionální gastro zařízení
+
+- [REDFOX – únik vody, Praha 2](https://elektrospecialist.info/pripady/servis-mycky-redfox-praha-2.html): Diagnostika odhalila příčinu u změkčovače vody.
+- [GGM Gastro – myčka, Praha 1](https://elektrospecialist.info/pripady/oprava-mycky-ggm-gastro-praha-1.html): Výměna čerpadla dávkování mycí chemie za 70 minut.
+- [Krupps – kupolová myčka, Praha 5](https://elektrospecialist.info/pripady/servis-kupolove-mycky-krupps-praha-5.html): Servis snímače zavření, dávkování chemie a čidla bojleru.
+- [Chladicí stůl, Praha 5](https://elektrospecialist.info/pripady/vymena-tesneni-chladiciho-stolu-praha-5.html): Dokumentovaná výměna 14 těsnění.
+- [Silanos – gastro myčka, Praha 7](https://elektrospecialist.info/pripady/oprava-mycky-silanos-termostat-praha-7.html): Vybavování jističů a funkční zkouška po opravě.
+- [Hotel Elysee – gastro myčka, Praha 1](https://elektrospecialist.info/pripady/oprava-gastro-mycky-hotel-elysee-praha-1.html): Výměna vypouštěcího čerpadla a vyčištění sítka; 83 minut od telefonátu po zprovoznění.
+
+## Doložené servisní případy – domácí spotřebiče
+
+Uvedené ceny a výsledky patří ke konkrétním zakázkám, nejde o paušální ceník ani univerzální diagnostiku podle chybového kódu.
+
+- [Gorenje – myčka nenapouštěla](https://elektrospecialist.info/pripady/oprava-mycky-gorenje-nenapousti-vodu.html): Výměna vadného elektromagnetického ventilu a ověření cyklu.
+- [LG F4TURBO9 – OE, Praha 12](https://elektrospecialist.info/pripady/oprava-pracky-lg-oe-praha-12.html): Mince blokovala čerpadlo; po vyčištění pračka fungovala.
+- [Electrolux – i30](https://elektrospecialist.info/pripady/oprava-mycky-electrolux-i30.html): Nepřetržité vypouštění, výměna vadného snímače hladiny.
+- [Electrolux – neohřívá vodu, Praha 10](https://elektrospecialist.info/pripady/oprava-mycky-electrolux-neohriva-praha-10.html): Výměna topného tělesa a zkouška ohřevu.
+- [AEG – E10, Praha 8](https://elektrospecialist.info/pripady/oprava-pracky-aeg-e10-praha-8.html): Výměna vadného napouštěcího ventilu; konkrétní zásah 1 697 Kč.
+- [Bosch – E15, Praha 6](https://elektrospecialist.info/pripady/oprava-mycky-bosch-e15-praha-6.html): Výměna těsnění v oblasti čerpadla; konkrétní zásah 2 640 Kč.
+- [Whirlpool – spodní ohřev](https://elektrospecialist.info/pripady/oprava-trouby-whirlpool-spodni-ohrev.html): Výměna spodního topného tělesa; konkrétní zásah 2 138 Kč.
+- [AEG – i20](https://elektrospecialist.info/pripady/oprava-mycky-aeg-i20.html): Vyčištění vypouštěcí hadice bez výměny dílu; konkrétní zásah 1 680 Kč.
+- [Gorenje – horní ohřev, Praha 4](https://elektrospecialist.info/pripady/oprava-trouby-gorenje-prepinac-praha-4.html): Výměna vadného přepínače funkcí; konkrétní zásah 2 130 Kč.
+- [AEG L6FBG68SC – ložisko, Žižkov](https://elektrospecialist.info/pripady/vymena-loziska-pracky-aeg-zizkov.html): Výměna ložiska a zkouška; konkrétní zásah 3 860 Kč.
+- [Gorenje – F54, Praha 8](https://elektrospecialist.info/pripady/oprava-mycky-gorenje-f54-praha-8.html): U konkrétního stroje pomohla výměna přívodní hadice.
+- [AEG T8DFE68SC – sušička, Praha 8](https://elektrospecialist.info/pripady/oprava-susicky-aeg-remen-praha-8.html): Výměna prasklého hnacího řemene na místě.
+
 ## Optional
 
 - [Domácí kávovary](https://diagnostikazdarma.cz/): Servis domácích kávovarů v Praze.
