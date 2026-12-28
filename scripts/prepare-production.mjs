@@ -2093,6 +2093,36 @@ function initAdsMeasurement(){
       gtag('event','conversion',{send_to:account+'/XFFPCJG1ptYdENad24Yp',transaction_id:e.detail});
   });
 }
+
+function mountConsultationBar(){
+ if(document.getElementById('es-call'))return;
+ const tel='tel:+420770644383';
+ const number='770 644 383';
+ const style=document.createElement('style');
+ style.textContent=`
+ body .bottom:has(a[href^="tel:"]){position:static!important;inset:auto!important;box-shadow:none}
+ #es-call *{pointer-events:none}
+ #es-call span{color:white;line-height:1.2}
+ #es-call{position:fixed;width:auto;max-width:none;inset:auto 0 0;z-index:2147483500;display:flex;align-items:center;justify-content:center;gap:15px;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:linear-gradient(110deg,#a2092a,#ce143b 55%,#af092b);color:white;box-shadow:0 -3px 14px #0003;cursor:pointer;text-decoration:none;font:600 15px/1.2 system-ui,sans-serif;letter-spacing:normal;text-align:left;border:0;border-radius:0}
+ #es-call:focus-visible{outline:3px solid white;outline-offset:-5px}
+ #es-call:active{filter:brightness(.86)}
+ #es-call b{display:block;color:white;font:800 clamp(22px,6.6vw,26px)/1.13 system-ui,sans-serif;letter-spacing:.035em}
+ #es-call i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:white;color:#bc0e32}
+ #es-call svg{width:26px;height:26px;animation:es-ring 1.65s ease-in-out infinite}
+ @keyframes es-ring{0%,34%,100%{transform:rotate(0)}6%,18%,30%{transform:rotate(-16deg)}12%,24%{transform:rotate(15deg)}}
+ @media(prefers-reduced-motion:reduce){#es-call svg{animation:none}}
+ @media print{#es-call,#es-call-space{display:none}}
+ html{scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ `;
+ const a=document.createElement('a'),space=document.createElement('div');
+ a.id='es-call';a.href=tel;
+ a.innerHTML='<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.2.4 2.4.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.6a1 1 0 0 1-.25 1z"/><path d="M14 3a7 7 0 0 1 7 7m-7-3a3 3 0 0 1 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>Bezplatná konzultace<b></b></span>';
+ a.querySelector('b').textContent=number;
+ space.id='es-call-space';space.setAttribute('aria-hidden','true');
+ document.head.append(style);document.body.append(space,a);
+ const resize=()=>space.style.height=a.offsetHeight+'px';
+ resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(a);
+}
 if(production&&url.origin==='https://elektrospecialist.cz'){
   const file=resolve(dest,'events.js');
   const js=await readFile(file,'utf8');
@@ -2100,11 +2130,12 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   if(js.split(ok).length!==2)throw Error('Check callback success hook before release');
   await writeFile(file,js.replace(ok,ok+"document.dispatchEvent(new CustomEvent('es:request-accepted',{detail:id}));"));
   await writeFile(resolve(dest,'es-ads-v1.js'),'('+initAdsMeasurement.toString()+')();');
+  await writeFile(resolve(dest,'es-call-v1.js'),'('+mountConsultationBar.toString()+')();');
   for(const name of await readdir(dest,{recursive:true})){
     if(!name.endsWith('.html'))continue;
     const path=resolve(dest,name);let html=await readFile(path,'utf8');
     if(!/<\/body>/i.test(html)||/http-equiv=["']refresh/i.test(html))continue;
     if(name==='ochrana-osobnich-udaju.html')html=html.replace(/Tato verze webu neobsahuje vložené Google Analytics[^<]+/,'Pouze po souhlasu používáme Google Ads k měření reklamy. Google může zpracovat identifikátor reklamního kliknutí, cookies, údaje o zařízení a stránce, kliknutí na telefon a potvrzení odeslání s náhodným ID žádosti. Do události nepřidáváme telefon, adresu ani text poptávky. Souhlas můžete kdykoli odvolat v zápatí (Nastavení cookies). Volbu ukládáme na 180 dní. <a href="https://policies.google.com/technologies/partner-sites?hl=cs">Jak Google používá údaje</a>.');
-    await writeFile(path,html.replace(/<\/body>/i,'<script defer src="/es-ads-v1.js"></script></body>'));
+    await writeFile(path,html.replace(/<\/body>/i,'<script defer src="/es-ads-v1.js"></script><script defer src="/es-call-v1.js"></script></body>'));
   }
 }
