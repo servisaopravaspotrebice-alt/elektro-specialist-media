@@ -2121,10 +2121,114 @@ if(production && url.origin==='https://elektrospecialist.cz'){
  console.log('CZ discovery: '+cities+' city services, '+guides+' troubleshooting pages');
 }
 
+// Prague service navigation and documented jobs. Use the same price source as the full price table.
+const pragueUpdated=new Set();
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const root=url.origin+'/', portfolioPath=resolve(dest,'realizace.html');
+ let portfolio=await readFile(portfolioPath,'utf8');
+ const cases=[
+ {k:'pracek',label:'Opravy praček',object:'pračky',price:'pracky',part:0,
+ title:'Oprava pračky v Praze | Servis praček u vás doma',
+ desc:'Opravy praček v Praze a okolí. Pračka nevypouští vodu, teče nebo neodstřeďuje? Porovnejte ceny oprav v Libni a na Lhotce. Výjezd zdarma, tel. 770 644 383.',
+ intro:'Opravujeme pračky u vás doma v Praze a okolí. Při objednání uveďte značku a model. Pokud se program zastavil, pomůže nám vědět, zda v bubnu zůstala voda.',
+ question:'Kolik stojí oprava pračky v Praze?',
+ answer:'U pračky Candy v Libni stála výměna vypouštěcího čerpadla 1 460 Kč. Dalších 800 Kč připadlo na nasazení pružiny manžety dvířek. Na Lhotce byl důvodem návštěvy hluk při odstřeďování a technik měnil ložiska. Při objednání proto popište i zvuk pračky a fázi programu, ve které se objevil.',
+ routes:[['pracka-nevypousti-vodu','V bubnu zůstala voda'],['pracka-neodstreduje','Prádlo je mokré, buben bez vody'],['pracka-hluci','Hluk při odstřeďování'],['pracka-bosch-e18','Bosch hlásí E18'],['pracka-tece','Únik vody']],
+ jobs:[['candy-odtok-liben-praha-8','Candy, Praha 8 – Libeň','Čerpadlo a pružina manžety','2 260'],['aeg-pracka-loziska-praha-4-lhotka','AEG, Praha 4 – Lhotka','Výměna ložisek bubnu','2 450']]},
+ {k:'mycek',label:'Servis myček nádobí',object:'myčky',price:'mycek',part:4,
+ title:'Oprava myčky v Praze | Servis myček nádobí u vás doma',
+ desc:'Myčka nemyje, nedokončí program nebo nevypouští vodu? Servis myček v Praze a okolí. Dvě opravy Bosch v Praze 8 včetně cen. Objednání na 770 644 383.',
+ intro:'Servis vestavných i volně stojících myček v Praze a okolí. Při objednání rozlište, zda program skončil se špinavým nádobím, nebo se přerušil a v myčce zůstala voda.',
+ question:'Myčka nevypouští vodu. Musí se vyměnit čerpadlo?',
+ answer:'Ne vždy. U jedné myčky Bosch v Praze 8 našel technik ve vypouštěcím čerpadle sklo a čerpadlo vyměnil. U druhé myčky v Kobylisích se navíc zastavoval program a problikával displej. Dvířka se špatně dovírala a pomohla výměna zámku.',
+ routes:[['mycka-nemyje-nadobi','Myčka nemyje nádobí'],['mycka-nevypousti-vodu','Voda na dně myčky'],['mycka-neohriva-vodu','Studené nádobí po mytí'],['mycka-bosch-e24','Bosch E24'],['mycka-bosch-e15','Bosch E15']],
+ jobs:[['bosch-mycka-e24-e23-sklo-praha-8','Bosch E24 a E23, Praha 8','Výměna vypouštěcího čerpadla','2 860'],['bosch-mycka-zamek-dvirek-kobylisy','Bosch, Praha 8 – Kobylisy','Výměna zámku dvířek','1 860']]},
+ {k:'susicek',label:'Opravy sušiček prádla',object:'sušičky',price:'susicek',part:0,
+ title:'Oprava sušičky prádla v Praze | Elektro Specialist',
+ desc:'Sušička běží dlouho, ale prádlo zůstává vlhké? Servis sušiček v Praze a okolí. Ceny, ukázky oprav Beko a Bosch a objednání technika.',
+ intro:'Opravujeme sušičky prádla v Praze a okolí. Napište, zda prádlo zůstává vlhké po celém cyklu, nebo se sušička vypne už po několika minutách.',
+ question:'Proč se liší cena dvou oprav sušiček?',
+ answer:'V Praze 6 bylo třeba objednat konkrétní těsnění bubnu Beko. U sušičky Bosch v Praze 3 technik kontroloval funkci řídicího modulu. Pro výběr správného dílu pomůže úplné označení modelu, pro posouzení chyby zase přesné hlášení displeje.',
+ routes:[['susicka-nesusi','Prádlo zůstává vlhké'],['susicka-netoci-bubnem','Buben se netočí'],['susicka-hlasi-plnou-nadrzku','Hlášení plné nádržky']],
+ jobs:[['beko-susicka-tesneni-praha-6','Beko, Praha 6','Výměna předního těsnění bubnu','2 245'],['bosch-susicka-modul-praha-3','Bosch, Praha 3','Zásah u řídicího modulu a kontrola','1 716']]},
+ {k:'trub',label:'Opravy elektrických trub',object:'trouby',price:'trub',part:0,
+ title:'Oprava elektrické trouby v Praze | Elektro Specialist',
+ desc:'Trouba nehřeje nebo nepeče rovnoměrně? Servis elektrických trub v Praze. Porovnejte opravy na Černém Mostě a v Záběhlicích a domluvte si výjezd.',
+ intro:'Opravujeme elektrické trouby v Praze a okolí. Při objednání popište, který režim při posledním pečení nefungoval a zda se rozsvítil displej.',
+ question:'Trouba nehřeje. Je vždy vadné topné těleso?',
+ answer:'U trouby Zanussi na Černém Mostě selhal jen horkovzduch. Technik vyměnil kruhové topné těleso. V Záběhlicích trouba Amica také nehřála, příčinou byl ale poškozený přepínač funkcí.',
+ routes:[['trouba-nehreje','Trouba nehřeje'],['trouba-pece-nerovnomerne','Nerovnoměrné pečení'],['servis-trouby-bosch-praha','Pozáruční servis trouby Bosch']],
+ jobs:[['zanussi-trouba-horkovzduch-praha-14','Zanussi, Praha 14 – Černý Most','Těleso horkovzduchu','2 350'],['amica-trouba-praha-10','Amica, Praha 10 – Záběhlice','Přepínač funkcí','2 800']]},
+ {k:'indukcnich-desek',label:'Opravy indukčních desek',object:'indukční desky',price:'indukcnich-desek',part:0,
+ title:'Oprava indukční desky v Praze | Elektro Specialist',
+ desc:'Indukční deska nerozpozná nádobí, vypíná se nebo nehřeje jedna zóna? Popište závadu a kód na displeji. Servis v Praze a okolí, tel. 770 644 383.',
+ intro:'Servis indukčních varných desek v Praze a okolí. Pro první posouzení uveďte značku, model, zobrazený kód a které varné zóny přestaly fungovat.',
+ question:'Jak popsat závadu indukční desky pro odhad ceny?',
+ answer:'Pokud displej funguje, ale deska nepozná nádobí, uveďte, zda se to stalo s jedním hrncem nebo s více kusy. Při výpadku celé levé či pravé strany popište přesně dotčené zóny. Samotný počet nefunkčních zón nestačí k rozhodnutí o výměně modulu.',
+ routes:[['indukce-nerozpozna-nadobi','Deska nerozpozná nádobí'],['indukce-nehreje','Zóna nehřeje'],['indukce-nereaguje-dotyk','Ovládání nereaguje'],['indukce-se-vypina','Deska se vypíná']],jobs:[]}
+ ];
+ const amount=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')+' Kč';
+ const save=async(name,h)=>{await writeFile(resolve(dest,name),h);pragueUpdated.add(name)};
+ const known=new Set(locs);
+ const widgetStyle='<style>.es-path{margin:12px 0;font-size:1rem;line-height:1.55}.es-path a,.es-find a{text-decoration:underline;text-underline-offset:3px}.es-find{scroll-margin-top:135px}.es-find .es-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.es-find .es-links a{display:flex;align-items:center;padding:9px 13px;min-height:44px;box-sizing:border-box;border:1px solid currentColor;border-radius:10px;font-weight:600}.es-find .es-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.es-find .es-jobs p{border-left:3px solid #c31330;padding:5px 14px;margin:0}.es-find .es-jobs strong{white-space:nowrap}</style>';
+ for(const c of cases){
+  const name='servis-'+c.k+'-praha.html',price='cena-opravy-'+c.price+'.html',address=root+name;
+  if(!known.has(address)||!known.has(root+price))throw Error('Missing Prague canonical '+name);
+  let h=await readFile(resolve(dest,name),'utf8');
+  const prices=servicePriceGroups[c.k][1],[part,from]=prices[c.part];
+  const cards=c.jobs.map(([id,city,job,total])=>{
+   const jobHtml=portfolio.split('id="'+id+'"')[1]?.split('</article>')[0];
+   if(!jobHtml||!jobHtml.replace(/&nbsp;|\s/g,'').includes(total.replace(/ /g,'')+'Kč'))throw Error('Review job price '+id);
+   if(!jobHtml.includes(name))portfolio=portfolio.replace('id="'+id+'"'+jobHtml+'</article>',()=> 'id="'+id+'"'+jobHtml+'<p><a href="/'+name+'">'+c.label+' v Praze</a></p></article>');
+   return '<p><a href="/realizace.html#'+id+'">'+city+'</a><br>'+job+' · <strong>'+total.replace(' ',' ')+' Kč</strong></p>';
+  }).join('');
+  const routes=c.routes.filter(([slug])=>known.has(root+slug+'.html')).map(([slug,label])=>'<a href="/'+slug+'.html">'+label+'</a>').join('');
+  const serviceLinks='<div class="es-links">'+routes+'</div>';
+  const jobBlock=cards?'<div class="es-jobs">'+cards+'</div><p>Částky platily pro uvedené zakázky. Cenu vaší opravy potvrdíme po diagnostice.</p>':'<p>'+prices.map(([label,n])=>label+' od '+amount(n)).join(' · ')+'. Přesnou cenu potvrdíme podle modelu a výsledku diagnostiky.</p>';
+  const washerExample=h.match(/<h3>Skutečný zásah: LG OE[^<]*<\/h3><p>[\s\S]*?<\/p>/)?.[0]||'';
+  const section='<section class="soft es-find" id="vyber-zavady"><div class="wrap"'+(c.k==='pracek'?' id="pracka-rychla-orientace-dec28"':'')+'><h2 id="es-souvisejici">Jak se závada projevuje?</h2>'+serviceLinks+'<h2>'+c.question+'</h2><p>'+c.answer+'</p>'+jobBlock+washerExample+'<p><a href="/'+price+'">Jak se počítá cena opravy '+c.object+'</a> · <a href="#kontakt">Domluvit výjezd technika</a></p></div></section>';
+  const quick='<p class="es-path"><a href="#vyber-zavady">Vybrat závadu</a> · <a href="/'+price+'">'+part+' od '+amount(from)+'</a></p>';
+  h=h.replace(/<title>[^<]*<\/title>/i,'<title>'+c.title+'</title>').replace(/<meta\b[^>]*name=["']description["'][^>]*>/i,'<meta name="description" content="'+c.desc+'">')
+   .replace(/<p class="lead conversion-question">[^<]*<\/p>/,'')
+   .replace(/<p class="conversion-copy">[^<]*<\/p>/,'<p class="conversion-copy">'+c.intro+'</p>')
+   .replace(/<\/h1>/i,'</h1>'+quick)
+   .replace(/<section class="soft" id="pracka-rychla-orientace-dec28">[\s\S]*?<\/section>/,'')
+   .replace(/<section class="soft" id="es-souvisejici">[\s\S]*?<\/section>/,'');
+  const placement=/<section\b[^>]*id="kontakt"[^>]*>[\s\S]*?<\/section>/i;
+  if(placement.test(h))h=h.replace(placement,m=>m+section);
+  else h=h.replace(/<\/section>/i,m=>m+section);
+  h=h.replace(/<meta\b[^>]*(?:property|name)="(?:og|twitter):(title|description)"[^>]*>/gi,(m,k)=>m.replace(/content="[^"]*"/,'content="'+(k==='title'?c.title:c.desc)+'"'));
+  if((h.match(/<h1\b/gi)||[]).length!==1||!h.includes('href="#vyber-zavady"')||!h.includes(c.intro)||!h.includes(c.desc))throw Error('Check Prague page copy '+name);
+  const graph=[{'@type':'WebPage','@id':address+'#webpage',url:address,name:c.title,description:c.desc,inLanguage:'cs',isPartOf:{'@id':root+'#website'},mainEntity:{'@id':address+'#service'},publisher:{'@id':root+'#organization'}}];
+  if(!h.includes('"BreadcrumbList"'))graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Elektro Specialist',item:root},{'@type':'ListItem',position:2,name:c.label+' v Praze',item:address}]});
+  h=h.replace('</head>',widgetStyle+'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script></head>');
+  if(!h.includes('id="kontakt"')||!h.includes('id="vyber-zavady"')||!h.includes('"@id":"'+address+'#service"')||!h.includes('tel:+420770644383')||!h.includes('index,follow')||!h.includes('href="'+address+'"'))throw Error('Prague page audit '+name);
+  await save(name,h);
+ }
+ if(portfolio!==await readFile(portfolioPath,'utf8'))await save('realizace.html',portfolio);
+ // A short comparison next to the relevant troubleshooting article, with direct booking links.
+ const answers=[
+ ['pracka-bosch-e18',0,'Kolik může stát řešení problému s odtokem?','U hlášení E18 nelze z kódu určit, zda bude třeba nové čerpadlo. Před objednáním si poznamenejte celé E-Nr. včetně číslic za lomítkem a zda po posledním programu zůstala v bubnu voda. V ceníku praček je částka za čerpadlo, nikoli pevná cena za hlášení E18.'],
+ ['mycka-nemyje-nadobi',1,'Kdy má smysl objednat servis myčky v Praze?','Pokud se po běžném čištění podle návodu opakovaně vrací špinavé nádobí, při objednání uveďte, ve kterém koši zůstávají nečistoty. Nerozpuštěná tableta a voda na dně po přerušeném programu jsou dvě různé informace pro technika.'],
+ ['susicka-nesusi',2,'Co pomůže při objednání opravy sušičky?','Uveďte, jak dlouho poslední cyklus běžel a zda se prádlo zahřálo. Rozlište také, jestli sušička skončila bez chyby, nebo zobrazila hlášení o nádržce.'],
+ ['trouba-prehriva-se',3,'Co popsat při objednání servisu trouby?','Z posledního pečení si poznamenejte nastavenou teplotu, režim a dobu, po které se problém projevil. Kvůli popisu závady troubu znovu nezapínejte.'],
+ ['indukce-nerozpozna-nadobi',4,'Co uvést při objednání opravy indukce?','Technikovi pomůže, zda se stejnou nádobou dříve fungovaly všechny zóny. Pokud už máte fotografii chybového hlášení, opište z ní kód včetně číslic.']
+ ];
+ for(const [slug,i,q,answer] of answers){
+  const n=slug+'.html',c=cases[i],file=resolve(dest,n);
+  if(!known.has(root+n))continue;
+  const h=await readFile(file,'utf8');
+  const block='<section class="soft" id="objednani-praha"><div class="wrap"><h2>'+q+'</h2><p>'+answer+'</p><p><a href="/servis-'+c.k+'-praha.html#kontakt">Objednat opravu '+c.object+' v Praze</a> · <a href="/cena-opravy-'+c.price+'.html">Orientační ceny</a></p></div></section>';
+  const updated=h.includes('id="es-souvisejici"')?h.replace(/<section class="soft" id="es-souvisejici">/,block+'<section class="soft" id="es-souvisejici">'):h.replace('</main>',block+'</main>');
+  if(updated!==h)await save(n,updated);
+ }
+ console.log('Prague service pages validated: '+[...pragueUpdated].join(', '));
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
-await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(url.origin==='https://elektrospecialist.cz'&&december28EditorialPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-28</lastmod>':url.origin==='https://elektrospecialist.cz'&&december27EditorialPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-27</lastmod>':url.origin==='https://elektrospecialist.cz'&&(l===url.origin+'/'||december25EditorialPages.has(l.slice(url.origin.length+1)))?((l.endsWith('/cena-opravy-mycek.html')||december26EvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-26</lastmod>':'<lastmod>2026-12-25</lastmod>'):(url.origin==='https://elektrospecialist.cz'&&(verifiedDecember24Cases.has(l.slice(url.origin.length+1))||l.endsWith('/mycka-bosch-e15.html')))?'<lastmod>2026-12-24</lastmod>':url.origin==='https://elektrospecialist.cz'&&updatedDistrictPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-20</lastmod>':isDecember17ServiceUpdate(l)?'<lastmod>2026-12-17</lastmod>':pragueCaseCards[l.slice(url.origin.length+1)]?'<lastmod>2026-12-13</lastmod>':(refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+await writeFile(resolve(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'<url><loc>'+xml(l)+'</loc>'+(pragueUpdated.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-29</lastmod>':url.origin==='https://elektrospecialist.cz'&&december28EditorialPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-28</lastmod>':url.origin==='https://elektrospecialist.cz'&&december27EditorialPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-27</lastmod>':url.origin==='https://elektrospecialist.cz'&&(l===url.origin+'/'||december25EditorialPages.has(l.slice(url.origin.length+1)))?((l.endsWith('/cena-opravy-mycek.html')||december26EvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-26</lastmod>':'<lastmod>2026-12-25</lastmod>'):(url.origin==='https://elektrospecialist.cz'&&(verifiedDecember24Cases.has(l.slice(url.origin.length+1))||l.endsWith('/mycka-bosch-e15.html')))?'<lastmod>2026-12-24</lastmod>':url.origin==='https://elektrospecialist.cz'&&updatedDistrictPages.has(l.slice(url.origin.length+1))?'<lastmod>2026-12-20</lastmod>':isDecember17ServiceUpdate(l)?'<lastmod>2026-12-17</lastmod>':pragueCaseCards[l.slice(url.origin.length+1)]?'<lastmod>2026-12-13</lastmod>':(refreshedDecember12.has(l.slice(url.origin.length+1))||priorityEvidencePages.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-12</lastmod>':(updatedSymptomGuides.has(l.slice(url.origin.length+1))||serviceCaseGuides.has(l.slice(url.origin.length+1)))?'<lastmod>2026-12-10</lastmod>':(l===url.origin+'/'||l.endsWith('/mycka-bosch-e15.html')||l.endsWith('/pracka-bosch-e18.html')||["cena-opravy-pracky.html","pracka-nevypousti-vodu.html","pracka-neodstreduje.html","pracka-tece.html","pracka-neohriva-vodu.html","pracka-hluci.html","pracka-nejde-zapnout.html","pracka-nenapousti-vodu.html","pracka-hlasi-chybu.html"].some(f=>l.endsWith('/'+f)))?'<lastmod>2026-12-05</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 }else{await rm(resolve(dest,'sitemap.xml'),{force:true});}
 console.log('Production build: '+locs.length+' indexable pages; canonical duplicates excluded.');
 
