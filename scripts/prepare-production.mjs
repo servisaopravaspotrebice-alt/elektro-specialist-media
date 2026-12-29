@@ -2255,6 +2255,89 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  console.log('Prague service pages validated: '+[...pragueUpdated].join(', '));
 }
 
+// Final public contact controls and district routes, after local forms and canonical selection.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const local=[
+ ['Staré Město','Nelze otevřít dvířka? Uveďte, zda program skončil a zda za sklem vidíte vodu.','U vestavné myčky pomůže údaj o šířce a fotografie ovládání na hraně dvířek.'],
+ ['Vinohrady','Pokud se praní protahuje, napište, na kolika minutách se zastavil odpočet.','Rozlišujte zbytky jídla v jednom koši a povlak na nádobí v celé myčce.'],
+ ['Žižkov','Když se pračka při ždímání posouvá, uveďte, zda byla nedávno přestěhována.','Při problému s dvířky popište, zda drhnou o sokl linky, nebo nezapadne zámek.'],
+ ['Krč','U úniku vody pomůže informace, zda se objevil u zásuvky na prášek, dvířek nebo pod pračkou.','Pokud po mytí zůstává tableta v dávkovači, uveďte, zda se víčko otevřelo.'],
+ ['Smíchov','U pračky pod pracovní deskou popište, zda je krytá nábytkovými dvířky.','Při potížích s odtokem napište, jestli zároveň špatně odtéká voda z dřezu.'],
+ ['Dejvice','Jestliže se buben netočil, pomůže vědět, zda se pračka předtím napustila.','Uveďte, zda se hlášení objevilo hned po zapnutí, nebo až během mytí.'],
+ ['Holešovice','U problému se zavíráním popište, zda jsou dvířka svěšená, nebo se po zavření nezamknou.','Při špatném sušení rozlište mokré plastové nádoby a mokré sklo i porcelán.'],
+ ['Libeň','Pokud se praní zastavilo s vodou v bubnu, uveďte poslední hlášení a případný zvuk čerpadla.','U přerušovaného programu pomůže vědět, zda zhasl celý displej, nebo začaly blikat kontrolky.'],
+ ['Prosek','U pračky ve sloupci se sušičkou uveďte typ mezikusu, pokud ho znáte. Spotřebiče nechte na místě.','Když myčka nenapouští, popište první zvuk po spuštění a symbol, který se pak objevil.'],
+ ['Vršovice','Zůstává prádlo mokré? Rozlište vodu stojící v bubnu a nedokončené odstřeďování bez vody.','U studeného nádobí napište, zda se program dokončil a jaký režim byl zvolen.'],
+ ['Chodov','Pokud se pračka zastavuje při máchání, uveďte, zda hlavní praní doběhlo bez potíží.','U myčky se skrytým ovládáním popište i případnou změnu světelné signalizace na podlaze.'],
+ ['Modřany','U pračky s automatickým dávkováním napište, zda zůstává plná nádržka na gel, nebo na aviváž.','Při hlášení o hladině vody opište celý kód včetně písmen a uveďte, zda na dně zůstala voda.'],
+ ['Stodůlky','U kombinované pračky popište, zda bylo prádlo mokré už po odstředění, nebo až po sušicím cyklu.','Pokud se myčka sama zastavila, uveďte zbývající čas a zda vydala zvukový signál.'],
+ ['Černý Most','U chyby vypouštění napište, jestli před ní pračka opakovaně zkoušela odstředit.','Pokud zůstává špinavé nádobí nahoře, popište i stav nádobí ve spodním koši.'],
+ ['Hostivař','U nefunkčního displeje je důležité, zda pračka ještě reagovala na volič programu.','Pokud se myčka po zavření nespustila, napište, zda přijala volbu programu.'],
+ ['Radotín','U pračky v technické místnosti uveďte, zda odpad vede do sifonu nebo do samostatné trubky.','U úniku vody popište místo, kde se voda poprvé objevila, a fázi mytí. Myčku znovu nezapínejte.'],
+ ['Řepy','Při kovovém hluku sdělte, zda byl slyšet i při pomalém otáčení během praní. Pračku znovu nespouštějte.','Pokud se ozývá klepání, uveďte, zda začalo při mytí, nebo při odčerpávání vody.'],
+ ['Letňany','U pračky s horním plněním rozlište potíže s vnějším víkem a dvířky samotného bubnu.','K identifikaci vestavné myčky pomůže fotografie celého štítku včetně výrobního čísla.'],
+ ['Kbely','U poruchy ohřevu uveďte název programu, teplotu a případný kód na displeji.','Pokud se nerozpustila tableta, upřesněte, zda zůstala v zásobníku, nebo ležela na dně.'],
+ ['Horní Počernice','Když pračka nenapouští, napište, zda bylo po spuštění slyšet zamknutí dvířek.','K označení modelu připojte informaci, jestli se chyba opakuje u všech používaných programů.'],
+ ['Újezd nad Lesy','Při potížích s aviváží napište, zda v přihrádce zůstává samotná aviváž, nebo voda.','U dlouhého mytí pomůže název programu a údaj, o kolik se cyklus oproti obvyklé době prodloužil.'],
+ ['Uhříněves','Pokud ovládání nereaguje, popište rozsvícené symboly včetně případné ikony klíče.','Když myčka hlásí závadu bez číselného kódu, uveďte počet bliknutí mezi dvěma pauzami.']
+ ];
+ const name=d=>'opravy-spotrebicu-praha-'+d+'.html';
+ const css='<style id="es-contact-style">.catalog-heading h1{text-wrap:balance}body .catalog-heading .btn.dark-outline,body .hero .btn.dark-outline,body .buttons a.btn[href^="tel:"],body .buttons a.btn[href^="https://wa.me/"]{background:#242126!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #d598a5!important;white-space:nowrap;min-height:46px;padding:10px 14px;box-sizing:border-box;flex:0 1 auto}body .buttons a.btn[href^="https://wa.me/"]{background:#096249!important;border-color:#78cdb3!important}body .buttons a.btn:is(:hover,:active,:focus-visible){filter:brightness(1.15);outline:2px solid currentColor;outline-offset:2px}body .buttons{flex-wrap:wrap}.es-local{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:18px auto}.es-local article{border-inline-start:3px solid #ac1734;padding:0 16px}.es-local h3{margin:0}.es-local a,.es-more a{text-decoration:underline;text-underline-offset:3px}.es-more li{margin-block:10px}.es-areas{display:flex;flex-wrap:wrap;gap:8px}.es-areas a{padding:10px 12px;border:1px solid currentColor;border-radius:8px}#oprava-v-okoli,#servis-obvod{scroll-margin-top:135px}@media(max-width:520px){body .catalog-heading .buttons,body .buttons.es-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}body .buttons.es-pair>.btn:not([href^="tel:"]):not([href^="https://wa.me/"]){grid-column:1/-1;grid-row:1}body .buttons.es-pair a.btn{font-size:15px;padding-inline:5px;min-width:0}}</style>';
+ const tel='<a class="btn dark-outline" href="tel:+420770644383">770 644 383</a>',wa='<a class="btn dark-outline" href="https://wa.me/420770644383">WhatsApp</a>';
+ const routes=[['pracka','Oprava pračky','pracky','Ceník praček'],['mycka','Oprava myčky','mycek','Ceník myček'],['susicka','Sušičky','susicek','Prádlo zůstává vlhké','susicka-nesusi'],['trouba','Trouby','trub','Nerovnoměrné pečení','trouba-pece-nerovnomerne'],['indukce','Indukční desky','indukcnich-desek','Deska nerozpozná nádobí','indukce-nerozpozna-nadobi']];
+ const indexed=new Set(locs);
+ let pages=0,areas=0;
+ for(const f of await readdir(dest,{recursive:true})){
+  if(!f.endsWith('.html')||/(^|\/)(admin|login|test|preview|private)([./-]|$)/i.test(f))continue;
+  const path=resolve(dest,f);let h=await readFile(path,'utf8');
+  if(!/<\/head>/i.test(h)||!/<\/body>/i.test(h)||/http-equiv=["']refresh/i.test(h))continue;
+  const district=f.match(/^opravy-spotrebicu-praha-(\d+)\.html$/);
+  if(district){
+   const d=Number(district[1]),[area,wash,dish]=local[d-1];
+   const title='Opravy praček a myček Praha '+d+' | '+area+' a okolí';
+   const intro=h.match(/Lokality: ([^<"]+)/)?.[1];
+   const desc='Servis praček a myček u vás doma v Praze '+d+' ('+area+' a okolí). Ceny oprav, objednání technika a konzultace na čísle 770 644 383.';
+   const book=key=>'/'+f+'?spotrebic='+key+'#request';
+   const cards=routes.slice(0,2).map(([key,label,price,link],i)=>'<article><h3>'+label+'</h3><p>'+(i?dish:wash)+'</p><p><a href="'+book(key)+'">Objednat '+(i?'opravu myčky':'opravu pračky')+'</a> · <a href="/cena-opravy-'+price+'.html">'+link+'</a></p></article>').join('');
+   const extra=routes.slice(2).map(([key,label,price,link,slug])=>'<li><a href="'+book(key)+'">'+label+'</a> · <a href="/cena-opravy-'+price+'.html">Ceník</a>'+(indexed.has(url.origin+'/'+slug+'.html')?' · <a href="/'+slug+'.html">'+link+'</a>':'')+'</li>').join('');
+   const block='<h2 id="servis-obvod">Servis praček a myček – Praha '+d+'</h2><div class="es-local">'+cards+'</div><details class="es-more"><summary>Sušičky, trouby a indukční desky v Praze '+d+'</summary><ul>'+extra+'</ul></details>';
+   h=h.replace(/<title>[^<]*<\/title>/,'<title>'+title+'</title>').replace(/<meta (?:name="description"|property="og:description") content="[^"]*"/g,m=>m.replace(/content="[^"]*"/,'content="'+desc+'"')).replace(/<meta property="og:title" content="[^"]*"/,'<meta property="og:title" content="'+title+'"')
+    .replace(/<h1>Servis domácích spotřebičů Praha \d+<\/h1>/,'<h1>Opravy praček a myček Praha '+d+'</h1>')
+    .replace(/<p class="intro">Poptávka opravy domácích spotřebičů[^<]*<\/p>/,()=>'<p class="intro">Opravujeme také sušičky, trouby a indukční desky.'+(intro?' Lokality: '+intro:'')+'</p>')
+    .replace(/<h2>Objednání výjezdu – Praha /,block+'<h2>Objednání výjezdu – Praha ')
+    .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(m,j)=>{const a=JSON.parse(j),page=a['@graph']?.find(p=>p['@type']==='WebPage');if(!page)return m;page.name=title;page.description=desc;return '<script type="application/ld+json">'+JSON.stringify(a).replace(/</g,'\\u003c')+'</script>'});
+   if(!h.includes('id="servis-obvod"')||!h.includes('id="request"')||!indexed.has(url.origin+'/'+f))throw Error('District form or indexing missing '+f);
+   areas++;pragueUpdated.add(f);
+  }
+  if(/^servis-(pracek|mycek|susicek|trub|indukcnich-desek)-praha\.html$/.test(f)){
+   const selection='<p><a href="/servis-praha-obvody.html#volba-obvodu">Vybrat výjezd podle adresy v Praze 1–22</a></p>';
+   h=h.replace('<h2 id="es-souvisejici">Jak se závada projevuje?</h2>',m=>m+selection);
+  }
+  if(f==='servis-praha-obvody.html'){
+   h=h.replace(/<h2>Kde v Praze opravujeme\?<\/h2>/,'<h2 id="volba-obvodu">Vyberte oblast výjezdu</h2><nav class="es-areas" aria-label="Servis v Praze podle obvodu">'+local.map(([a],i)=>'<a href="/'+name(i+1)+'">Praha '+(i+1)+' · '+a+'</a>').join('')+'</nav><h2>Kde v Praze opravujeme?</h2>');
+   pragueUpdated.add(f);
+  }
+  h=h.replace('</head>',css+'</head>');
+  let paired=false;
+  h=h.replace(/<div class="buttons(?: [^"]*)?">((?:(?!<div\b)[\s\S])*?)<\/div>/gi,(m,inside)=>{
+   
+   if(!inside.includes('tel:+420770644383')&&!inside.includes('wa.me/420770644383'))return m;
+   paired=true;
+   let b=inside.replace(/<a\b[^>]*href="tel:\+420770644383"[^>]*>[^<]*<\/a>/i,t=>t.replace(/>[^<]*<\/a>/,'>770 644 383</a>'));
+   if(!b.includes('tel:+420770644383'))b+=tel;
+   if(!b.includes('wa.me/420770644383'))b+=wa;
+   return m.slice(0,m.indexOf('>')+1).replace('class="buttons','class="buttons es-pair')+b+'</div>';
+  });
+  if(!paired){
+   const row='<div class="buttons es-pair">'+tel+wa+'</div>';
+   h=/<\/h1>/i.test(h)?h.replace(/<\/h1>/i,m=>m+row):h.replace(/<\/body>/i,'<div class="wrap">'+row+'</div></body>');
+  }
+  if(!h.includes('href="https://wa.me/420770644383"')||!h.includes('href="tel:+420770644383"'))throw Error('Missing contact '+f);
+  await writeFile(path,h);pages++;
+ }
+ console.log('Verified public contacts: '+pages+' pages, '+areas+' Prague districts');
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
