@@ -2408,6 +2408,16 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  console.log('Verified public contacts: '+pages+' pages, '+areas+' Prague districts');
 }
 
+// Homepage: connect actual documented repairs to the relevant service and booking.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const p=resolve(dest,'index.html'), h=await readFile(p,'utf8'), portfolio=await readFile(resolve(dest,'realizace.html'),'utf8');
+ const old="<p>Podívejte se na příklady oprav domácích spotřebičů, které zde postupně zveřejňujeme.</p>", replacement="<p>Porovnejte skutečné servisní zásahy v Praze podle příznaku, nikoli jen podle značky. U každé zakázky najdete její konkrétní průběh a cenu; nejde o paušální ceník.</p><ul><li><a href=\"/realizace.html#candy-odtok-liben-praha-8\">Pračka Candy v Libni</a>: výměna vypouštěcího čerpadla a nasazení pružiny manžety, celkem 2 260 Kč. <a href=\"/servis-pracek-praha.html\">Opravy praček v Praze</a>.</li><li><a href=\"/realizace.html#bosch-mycka-zamek-dvirek-kobylisy\">Myčka Bosch v Kobylisích</a>: výměna zámku dvířek za 1 860 Kč. <a href=\"/servis-mycek-praha.html\">Servis myček v Praze</a>.</li><li><a href=\"/realizace.html#beko-susicka-tesneni-praha-6\">Sušička Beko v Praze 6</a>: výměna předního těsnění bubnu za 2 245 Kč. <a href=\"/servis-susicek-praha.html\">Servis sušiček v Praze</a>.</li><li><a href=\"/realizace.html#amica-trouba-praha-10\">Trouba Amica v Záběhlicích</a>: výměna přepínače funkcí za 2 800 Kč. <a href=\"/servis-trub-praha.html\">Servis elektrických trub v Praze</a>.</li></ul><p>Při <a href=\"/#callback\">objednání opravy</a> uveďte model, příznak a adresu; <a href=\"/servis-praha-obvody.html#volba-obvodu\">vyberte oblast Praha 1–22</a>.</p>";
+ const ids=['candy-odtok-liben-praha-8','bosch-mycka-zamek-dvirek-kobylisy','beko-susicka-tesneni-praha-6','amica-trouba-praha-10'];
+ if(h.split(old).length===2&&ids.every(id=>portfolio.includes('id="'+id+'"'))&&h.includes('id="callback"')&&['servis-pracek-praha.html','servis-mycek-praha.html','servis-susicek-praha.html','servis-trub-praha.html','servis-praha-obvody.html','realizace.html'].every(f=>locs.includes(url.origin+'/'+f))){
+  await writeFile(p,h.replace(old,replacement));pragueUpdated.add('');
+ }else console.warn('Homepage case links not changed: verify anchor, evidence and indexable targets');
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
