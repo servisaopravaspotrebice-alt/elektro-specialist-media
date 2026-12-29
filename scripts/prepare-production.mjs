@@ -2306,6 +2306,21 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
     .replace(/<p class="intro">Poptávka opravy domácích spotřebičů[^<]*<\/p>/,()=>'<p class="intro">Opravujeme také sušičky, trouby a indukční desky.'+(intro?' Lokality: '+intro:'')+'</p>')
     .replace(/<h2>Objednání výjezdu – Praha /,block+'<h2>Objednání výjezdu – Praha ')
     .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(m,j)=>{const a=JSON.parse(j),page=a['@graph']?.find(p=>p['@type']==='WebPage');if(!page)return m;page.name=title;page.description=desc;return '<script type="application/ld+json">'+JSON.stringify(a).replace(/</g,'\\u003c')+'</script>'});
+   const visits={
+    9:'Prosek, Střížkov nebo Vysočany? U domů s více vstupy nám kromě čísla domu napište, ze které ulice je přístup k vašemu vchodu.',
+    13:'V Nových Butovicích a na Lužinách doplňte ke jménu na zvonku i číslo vchodu. U sestavy pračky se sušičkou uveďte, který spotřebič potřebuje opravu.',
+    17:'Uveďte, zda je adresa v Řepích nebo ve Zličíně. Pokud jde o byt bez výtahu, připište patro a zda je potřeba přístup ke spotřebiči zezadu.',
+    18:'Při objednání v Letňanech a Čakovicích uveďte ulici i číslo domu. Pokud se do domu vstupuje přes vrátnici, napište, kdo technika převezme.',
+    19:'Pro výjezd do Kbel, Vinoře nebo Satalic doplňte přesnou část obce. U více budov na jednom pozemku upřesněte, ve které je spotřebič.',
+    21:'V Újezdu nad Lesy, Klánovicích, Kolodějích a Běchovicích uveďte vedle ulice i název lokality. Pokud je přístup z jiné ulice, připište ji do poznámky.'
+   };
+   if(visits[d]){
+    h=h.replace('<div class="es-local">','<p>'+visits[d]+'</p><div class="es-local">');
+    if(!indexed.has(url.origin+'/'+f)&&h.includes('rel="canonical" href="'+url.origin+'/'+f+'"')&&h.includes('id="servis-obvod"')){
+     h=h.replace('<meta name="robots" content="noindex,follow">','<meta name="robots" content="index,follow">');
+     indexed.add(url.origin+'/'+f);locs.push(url.origin+'/'+f);
+    }
+   }
    if(!h.includes('id="servis-obvod"')||!h.includes('id="request"')||!indexed.has(url.origin+'/'+f))throw Error('District form or indexing missing '+f);
    areas++;pragueUpdated.add(f);
   }
