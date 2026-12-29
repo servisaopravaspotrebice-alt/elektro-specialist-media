@@ -2156,16 +2156,16 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  desc:'Trouba nehřeje nebo nepeče rovnoměrně? Servis elektrických trub v Praze. Porovnejte opravy na Černém Mostě a v Záběhlicích a domluvte si výjezd.',
  intro:'Opravujeme elektrické trouby v Praze a okolí. Při objednání popište, který režim při posledním pečení nefungoval a zda se rozsvítil displej.',
  question:'Trouba nehřeje. Je vždy vadné topné těleso?',
- answer:'U trouby Zanussi na Černém Mostě selhal jen horkovzduch. Technik vyměnil kruhové topné těleso. V Záběhlicích trouba Amica také nehřála, příčinou byl ale poškozený přepínač funkcí.',
- routes:[['trouba-nehreje','Trouba nehřeje'],['trouba-pece-nerovnomerne','Nerovnoměrné pečení'],['servis-trouby-bosch-praha','Pozáruční servis trouby Bosch']],
+ answer:'U trouby Zanussi na Černém Mostě (<a href="/opravy-spotrebicu-praha-14.html">Praha 14</a>) selhal jen horkovzduch. Technik vyměnil kruhové topné těleso. V Záběhlicích (<a href="/opravy-spotrebicu-praha-10.html">Praha 10</a>) trouba Amica také nehřála, příčinou byl ale poškozený přepínač funkcí. U další doložené opravy Gorenje v <a href="/opravy-spotrebicu-praha-4.html">Praze 4</a> nefungoval horní ohřev, přesto bylo těleso v pořádku. Výměna přepínače stála 2 130 Kč za konkrétní zásah. <a href="https://elektrospecialist.info/pripady/oprava-trouby-gorenje-prepinac-praha-4.html">Fotografie a průběh opravy Gorenje</a>.',
+ routes:[['trouba-nehreje','Trouba nehřeje'],['trouba-pece-nerovnomerne','Nerovnoměrné pečení'],['trouba-vyhazuje-jistic','Trouba vyhazuje jistič'],['trouba-nefunguje-ventilator','Ventilátor nefunguje'],['servis-trouby-bosch-praha','Pozáruční servis trouby Bosch']],
  jobs:[['zanussi-trouba-horkovzduch-praha-14','Zanussi, Praha 14 – Černý Most','Těleso horkovzduchu','2 350'],['amica-trouba-praha-10','Amica, Praha 10 – Záběhlice','Přepínač funkcí','2 800']]},
  {k:'indukcnich-desek',label:'Opravy indukčních desek',object:'indukční desky',price:'indukcnich-desek',part:0,
  title:'Oprava indukční desky v Praze | Elektro Specialist',
  desc:'Indukční deska nerozpozná nádobí, vypíná se nebo nehřeje jedna zóna? Popište závadu a kód na displeji. Servis v Praze a okolí, tel. 770 644 383.',
  intro:'Servis indukčních varných desek v Praze a okolí. Pro první posouzení uveďte značku, model, zobrazený kód a které varné zóny přestaly fungovat.',
  question:'Jak popsat závadu indukční desky pro odhad ceny?',
- answer:'Pokud displej funguje, ale deska nepozná nádobí, uveďte, zda se to stalo s jedním hrncem nebo s více kusy. Při výpadku celé levé či pravé strany popište přesně dotčené zóny. Samotný počet nefunkčních zón nestačí k rozhodnutí o výměně modulu.',
- routes:[['indukce-nerozpozna-nadobi','Deska nerozpozná nádobí'],['indukce-nehreje','Zóna nehřeje'],['indukce-nereaguje-dotyk','Ovládání nereaguje'],['indukce-se-vypina','Deska se vypíná']],jobs:[]}
+ answer:'Pokud displej funguje, ale deska nepozná nádobí, uveďte, zda se to stalo s jedním hrncem nebo s více kusy. Při výpadku celé levé či pravé strany popište přesně dotčené zóny. Samotný počet nefunkčních zón nestačí k rozhodnutí o výměně modulu. U příslušných modelů Electrolux pomůže rozlišit E4 (tepelná ochrana), E8/E822 (napájení či komunikace) a E9 (ovládací elektronika). Význam ověřte podle PNC; kód sám neurčuje vadný díl. Pokud závada vznikla po nové montáži, uveďte to při objednání. Do pevného připojení nezasahujte.',
+ routes:[['indukce-nerozpozna-nadobi','Deska nerozpozná nádobí'],['indukce-nehreje','Zóna nehřeje'],['indukce-nereaguje-dotyk','Ovládání nereaguje'],['indukce-se-vypina','Deska se vypíná'],['indukce-electrolux-e4','Electrolux E4 – tepelná ochrana'],['indukce-electrolux-e8','Electrolux E8/E822 – napájení či komunikace'],['indukce-electrolux-e9','Electrolux E9 – ovládání']],jobs:[]}
  ];
  const amount=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')+' Kč';
  const save=async(name,h)=>{await writeFile(resolve(dest,name),h);pragueUpdated.add(name)};
