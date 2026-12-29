@@ -2131,7 +2131,7 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  title:'Oprava pračky v Praze | Servis praček u vás doma',
  desc:'Opravy praček v Praze a okolí. Pračka nevypouští vodu, teče nebo neodstřeďuje? Porovnejte ceny oprav v Libni a na Lhotce. Výjezd zdarma, tel. 770 644 383.',
  intro:'Opravujeme pračky u vás doma v Praze a okolí. Při objednání uveďte značku a model. Pokud se program zastavil, pomůže nám vědět, zda v bubnu zůstala voda.',
- question:'Kolik stojí oprava pračky v Praze?',
+ question:'Skutečné ceny oprav praček Candy a AEG v Praze 8 a 4?',
  answer:'U pračky Candy v Libni stála výměna vypouštěcího čerpadla 1 460 Kč. Dalších 800 Kč připadlo na nasazení pružiny manžety dvířek. Na Lhotce byl důvodem návštěvy hluk při odstřeďování a technik měnil ložiska. Při objednání proto popište i zvuk pračky a fázi programu, ve které se objevil.',
  routes:[['pracka-nevypousti-vodu','V bubnu zůstala voda'],['pracka-neodstreduje','Prádlo je mokré, buben bez vody'],['pracka-hluci','Hluk při odstřeďování'],['pracka-bosch-e18','Bosch hlásí E18'],['pracka-tece','Únik vody']],
  jobs:[['candy-odtok-liben-praha-8','Candy, Praha 8 – Libeň','Čerpadlo a pružina manžety','2 260'],['aeg-pracka-loziska-praha-4-lhotka','AEG, Praha 4 – Lhotka','Výměna ložisek bubnu','2 450']]},
@@ -2327,6 +2327,11 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
    pragueUpdated.add(f);
   }
   // Match source references to the appliance and connect the existing dryer guides.
+  if(f==='servis-pracek-praha.html'){
+   const before=h;
+   h=h.replace('<a href="https://www.bosch-home.com/cz/servis/podpora/chyby-mycky-nadobi-prehled">Bosch – myčky</a>, ','');
+   if(h!==before)pragueUpdated.add(f);
+  }
   if(f==='servis-mycek-praha.html'){
    const before=h;
    h=h.replace(/<p>Podklady: <a href="https:\/\/www\.bosch-home\.com\/cz\/servis\/podpora\/chyby-mycky-nadobi-prehled">Bosch – myčky<\/a>,[\s\S]*?<\/p>/,'<p>Podklady výrobce: <a href="https://www.bosch-home.com/cz/servis/podpora/chyby-mycky-nadobi-prehled">Bosch – chybové kódy myček</a> · <a href="https://support.electrolux.cz/support-articles/article/chybova-hlaseni-zobrazovana-myckami-nadobi-electrolux">Electrolux – chybová hlášení myček</a>.</p>');
