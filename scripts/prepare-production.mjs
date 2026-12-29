@@ -2205,6 +2205,36 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   if(!h.includes('id="kontakt"')||!h.includes('id="vyber-zavady"')||!h.includes('"@id":"'+address+'#service"')||!h.includes('tel:+420770644383')||!h.includes('index,follow')||!h.includes('href="'+address+'"'))throw Error('Prague page audit '+name);
   await save(name,h);
  }
+ // Connect district-specific evidence to the corresponding Prague service.
+ const districtVisits=[
+ [2,0,'Vinohrady','aeg-pracka-topne-teleso-cisteni-vinohrady','Pračka nevypouští vodu? Uveďte, zda se zastavila už při praní, nebo až při máchání.','pracka-nevypousti-vodu','Voda v bubnu'],
+ [3,0,'Žižkov','aeg-pracka-zizkov','Při hlášení hluku rozlište souvislé hučení při vysokých otáčkách a jednotlivé rázy při rozběhu bubnu.','pracka-hluci','Hluk pračky'],
+ [4,0,'Lhotka','aeg-pracka-loziska-praha-4-lhotka','Na Lhotce se pračka AEG ozývala při odstřeďování. Výměna ložisek bubnu u tohoto modelu stála 2 450 Kč.','pracka-hluci','Hluk při odstřeďování'],
+ [6,1,'Praha 6','bosch-mycka-e15-praha-6','U myčky Bosch s hlášením E15 nám pomůže celé označení E-Nr. včetně čísla za lomítkem a informace, zda bylo slyšet nepřetržité čerpání.','mycka-bosch-e15','Hlášení E15'],
+ [7,0,'Praha 7','pracka-praha-7','Ulomená část háčku zůstala v zámku. Technik ji vyjmul a vyměnil jen háček. Původní zámek mohl zůstat na místě.',null,null],
+ [8,0,'Libeň','candy-odtok-liben-praha-8','V Libni stála výměna vypouštěcího čerpadla pračky Candy 1 460 Kč a nasazení pružiny manžety dalších 800 Kč. Celkem zákazník zaplatil 2 260 Kč.','pracka-nevypousti-vodu','Problém s odtokem'],
+ [11,1,'Chodov','indesit-mycka-chyba-13-programator-chodov','U myčky Indesit opište označení modelu a upřesněte, zda se před chybou 13 ozvalo napouštění vody, nebo se pouze rozsvítil displej.',null,null],
+ [12,1,'Belárie','ikea-mycka-i44-cidlo-praha-12','V Belárii hlásila myčka IKEA chybu i44. Technik opravil snímač hladiny vody. Cena této zakázky byla 2 540 Kč.',null,null],
+ [20,1,'Horní Počernice','bosch-mycka-e19-ventil-praha-20','V objednávce rozlišujte kódy E19 a E24. U myčky v Horních Počernicích šlo o ventil, zatímco u jiné myčky Bosch s E24 v Praze 8 technik našel sklo v čerpadle.','mycka-bosch-e19','Hlášení E19']
+ ];
+ for(const [d,i,area,id,copy,guide,guideLabel] of districtVisits){
+  const n='opravy-spotrebicu-praha-'+d+'.html',c=cases[i],path=resolve(dest,n);
+  if(!known.has(root+n)||!portfolio.includes('id="'+id+'"'))continue;
+  const h=await readFile(path,'utf8'), service='/servis-'+c.k+'-praha.html';
+  const heading=(i?'Opravy myček':'Opravy praček')+' – '+area;
+  const title=(i?'Opravy myček a dalších spotřebičů':'Opravy praček a dalších spotřebičů')+' | Praha '+d+(area.startsWith('Praha')?'':' – '+area);
+  const desc=heading+'. '+copy;
+  const links=['<a href="'+service+'#kontakt">Objednat opravu '+c.object+'</a>','<a href="/cena-opravy-'+c.price+'.html">Ceník oprav '+(i?'myček':'praček')+'</a>'];
+  if(guide&&known.has(root+guide+'.html'))links.push('<a href="/'+guide+'.html">'+guideLabel+'</a>');
+  if(!h.includes('realizace.html#'+id))links.push('<a href="/realizace.html#'+id+'">Záznam zakázky</a>');
+  const block='<h2 id="oprava-v-okoli">'+heading+'</h2><p>'+copy+'</p><p>'+links.join(' · ')+'</p>';
+  const updated=h.replace(/<title>[^<]*<\/title>/,'<title>'+title+'</title>').replace(/<meta (?:name="description"|property="og:description") content="[^"]*"/g,m=>m.replace(/content="[^"]*"/,'content="'+desc+'"')).replace(/<meta property="og:title" content="[^"]*"/,'<meta property="og:title" content="'+title+'"').replace('<h2>Opravované spotřebiče a orientační ceny</h2>',block+'<h2>Opravované spotřebiče a orientační ceny</h2>');
+  if(!updated.includes('id="oprava-v-okoli"'))continue;
+  await save(n,updated);
+  const start=portfolio.indexOf('id="'+id+'"'),end=portfolio.indexOf('</article>',start);
+  if(end>start&&!portfolio.slice(start,end).includes(n))portfolio=portfolio.slice(0,end)+'<p><a href="/'+n+'#oprava-v-okoli">Výjezd technika – Praha '+d+'</a></p>'+portfolio.slice(end);
+ }
+
  if(portfolio!==await readFile(portfolioPath,'utf8'))await save('realizace.html',portfolio);
  // A short comparison next to the relevant troubleshooting article, with direct booking links.
  const answers=[
