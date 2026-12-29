@@ -2282,15 +2282,39 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  ['Uhříněves','Pokud ovládání nereaguje, popište rozsvícené symboly včetně případné ikony klíče.','Když myčka hlásí závadu bez číselného kódu, uveďte počet bliknutí mezi dvěma pauzami.']
  ];
  const name=d=>'opravy-spotrebicu-praha-'+d+'.html';
- const css='<style id="es-contact-style">.catalog-heading h1{text-wrap:balance}body .catalog-heading .btn.dark-outline,body .hero .btn.dark-outline,body .buttons a.btn[href^="tel:"],body .buttons a.btn[href^="https://wa.me/"]{background:#242126!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #d598a5!important;white-space:nowrap;min-height:46px;padding:10px 14px;box-sizing:border-box;flex:0 1 auto}body .buttons a.btn[href^="https://wa.me/"]{background:#096249!important;border-color:#78cdb3!important}body .buttons a.btn:is(:hover,:active,:focus-visible){filter:brightness(1.15);outline:2px solid currentColor;outline-offset:2px}body .buttons{flex-wrap:wrap}.es-local{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:18px auto}.es-local article{border-inline-start:3px solid #ac1734;padding:0 16px}.es-local h3{margin:0}.es-local a,.es-more a{text-decoration:underline;text-underline-offset:3px}.es-more li{margin-block:10px}.es-areas{display:flex;flex-wrap:wrap;gap:8px}.es-areas a{padding:10px 12px;border:1px solid currentColor;border-radius:8px}#oprava-v-okoli,#servis-obvod{scroll-margin-top:135px}@media(max-width:520px){body .catalog-heading .buttons,body .buttons.es-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}body .buttons.es-pair>.btn:not([href^="tel:"]):not([href^="https://wa.me/"]){grid-column:1/-1;grid-row:1}body .buttons.es-pair a.btn{font-size:15px;padding-inline:5px;min-width:0}}</style>';
+ const css='<style id="es-contact-style">.catalog-heading h1{text-wrap:balance}body .catalog-heading .btn.dark-outline,body .hero .btn.dark-outline,body .buttons a.btn[href^="tel:"],body .buttons a.btn[href^="https://wa.me/"]{background:#242126!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #d598a5!important;white-space:nowrap;min-height:46px;padding:10px 14px;box-sizing:border-box;flex:0 1 auto}body .buttons a.btn[href^="https://wa.me/"]{background:#096249!important;border-color:#78cdb3!important}body .buttons a.btn:is(:hover,:active,:focus-visible){filter:brightness(1.15);outline:2px solid currentColor;outline-offset:2px}body .buttons{flex-wrap:wrap}.es-local{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:18px auto}.es-local article{border-inline-start:3px solid #ac1734;padding:0 16px}.es-local h3{margin:0}.es-local a,.es-more a{text-decoration:underline;text-underline-offset:3px}.es-more li{margin-block:10px}.es-areas{display:flex;flex-wrap:wrap;gap:8px}.es-areas a{padding:10px 12px;border:1px solid currentColor;border-radius:8px}.es-local article,#oprava-v-okoli,#servis-obvod{scroll-margin-top:135px}@media(max-width:520px){body .catalog-heading .buttons,body .buttons.es-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}body .buttons.es-pair>.btn:not([href^="tel:"]):not([href^="https://wa.me/"]){grid-column:1/-1;grid-row:1}body .buttons.es-pair a.btn{font-size:15px;padding-inline:5px;min-width:0}}</style>';
  const tel='<a class="btn dark-outline" href="tel:+420770644383">770 644 383</a>',wa='<a class="btn dark-outline" href="https://wa.me/420770644383">WhatsApp</a>';
  const routes=[['pracka','Oprava pračky','pracky','Ceník praček'],['mycka','Oprava myčky','mycek','Ceník myček'],['susicka','Sušičky','susicek','Prádlo zůstává vlhké','susicka-nesusi'],['trouba','Trouby','trub','Nerovnoměrné pečení','trouba-pece-nerovnomerne'],['indukce','Indukční desky','indukcnich-desek','Deska nerozpozná nádobí','indukce-nerozpozna-nadobi']];
  const indexed=new Set(locs);
+ // Each issue links to its own explanation. Prices come from the live service tariff.
+ const problems=[
+ ['pracka-nevypousti-vodu','Voda v bubnu',0],['pracka-neodstreduje','Mokré prádlo',null],['pracka-hluci','Hluk při ždímání',2],['pracka-tece','Únik vody z pračky',null],['pracka-nejde-zapnout','Pračka se nespustí',null],['pracka-nenapousti-vodu','Problém s napouštěním',null],['pracka-neohriva-vodu','Studené praní',1],['pracka-hlasi-chybu','Chybové hlášení pračky',null],
+ ['mycka-nemyje-nadobi','Špinavé nádobí',4],['mycka-nevypousti-vodu','Voda na dně',null],['mycka-neohriva-vodu','Myčka nehřeje',1],['mycka-nedokonci-program','Přerušené mytí',null],['mycka-tece','Únik vody z myčky',null],['mycka-bosch-e15','Bosch E15',null],['mycka-bosch-e19','Bosch E19',null],['mycka-nenapousti-vodu','Myčka nenapouští',2]
+ ];
+ const pairs=[[0,11],[7,8],[2,11],[3,8],[0,9],[1,13],[4,10],[0,11],[2,15],[1,10],[5,11],[5,9],[1,11],[0,8],[4,11],[0,12],[2,9],[4,11],[6,8],[5,14],[5,11],[7,11]];
+ const tip=(d,i)=>{
+  const [slug,label,j]=problems[pairs[d-1][i]],k=i?'mycek':'pracek';
+  const guide=indexed.has(url.origin+'/'+slug+'.html')?'<a href="/'+slug+'.html">'+label+'</a>':'<a href="/servis-'+k+'-praha.html#vyber-zavady">Vybrat závadu</a>';
+  const price=j===null?null:servicePriceGroups[k][1][j];
+  return '<p class="es-issue">'+guide+(price?'<br>Orientačně: '+price[0].toLowerCase()+' od '+price[1].toLocaleString('cs-CZ')+' Kč. Rozsah opravy potvrdíme po diagnostice.':'')+'</p>';
+ };
+ const serviceHelp={
+ 'servis-pracek-praha.html':'<h2>Kdy pračka potřebuje opravu odtoku a kdy pohonu?</h2><p>Pokud je v bubnu voda, popište nejdřív <a href="/pracka-nevypousti-vodu.html">problém s vypouštěním</a>. Pokud je buben prázdný a prádlo zůstalo mokré, je důležité, zda se buben otáčel při praní a zda se rozběhl při <a href="/pracka-neodstreduje.html">odstřeďování</a>.</p><p>U pračky LG v Praze 12 s hlášením <a href="/pracka-lg-oe.html">OE</a> blokovala čerpadlo mince. U pračky v <a href="/opravy-spotrebicu-praha-7.html#oprava-v-okoli">Praze 7</a> naopak stačilo vyměnit háček dvířek a původní zámek zůstal na místě.</p>',
+ 'servis-mycek-praha.html':'<h2>Oprava myčky Bosch nebo Siemens v Praze</h2><p>Uveďte celý údaj E-Nr. včetně číslic za lomítkem a přesný kód z displeje. U myčky Bosch v <a href="/opravy-spotrebicu-praha-6.html#oprava-v-okoli">Praze 6</a> znamenalo hlášení E15 zásah kvůli netěsnosti. V <a href="/opravy-spotrebicu-praha-20.html#oprava-v-okoli">Horních Počernicích</a> u myčky Bosch s E19 technik měnil ventil. Cenu proto nelze určit jen podle značky.</p><p>Pokud <a href="/mycka-nemyje-nadobi.html">myčka špatně myje</a> a program doběhne, napište, zda zbytky jídla zůstávají jen v jednom koši. Když se program zastaví s vodou na dně, popište <a href="/mycka-nevypousti-vodu.html">odtok vody</a>.</p>',
+ 'mycka-nemyje-nadobi.html':'<h2>Kolik stojí oprava myčky, která špatně myje?</h2><p>V pražském <a href="/cena-opravy-mycek.html">ceníku oprav myček</a> začíná čištění filtrů a trysek na 990 Kč. Pokud technik zjistí závadu oběhového čerpadla, jeho výměna začíná na 2 790 Kč. Jde o dvě různé možnosti, ceny se automaticky nesčítají.</p><p>Oběhové čerpadlo zajišťuje proudění vody při mytí. Vypouštěcí čerpadlo odvádí použitou vodu. Pro volbu dalšího postupu je proto důležité, zda po skončení programu zůstala v myčce voda.</p>'
+ };
+
  let pages=0,areas=0;
  for(const f of await readdir(dest,{recursive:true})){
   if(!f.endsWith('.html')||/(^|\/)(admin|login|test|preview|private)([./-]|$)/i.test(f))continue;
   const path=resolve(dest,f);let h=await readFile(path,'utf8');
   if(!/<\/head>/i.test(h)||!/<\/body>/i.test(h)||/http-equiv=["']refresh/i.test(h))continue;
+  if(typeof serviceHelp[f]==='string'){
+   const content='<section id="rozhodnuti-o-oprave"><div class="wrap article">'+serviceHelp[f]+'</div></section>';
+   const before=f==='mycka-nemyje-nadobi.html'?'<section class="soft" id="objednani-praha">':'<section class="soft es-find" id="vyber-zavady">';
+   h=h.includes(before)?h.replace(before,content+before):h.replace('</main>',content+'</main>');
+   pragueUpdated.add(f);
+  }
   const district=f.match(/^opravy-spotrebicu-praha-(\d+)\.html$/);
   if(district){
    const d=Number(district[1]),[area,wash,dish]=local[d-1];
@@ -2298,7 +2322,7 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
    const intro=h.match(/Lokality: ([^<"]+)/)?.[1];
    const desc='Servis praček a myček u vás doma v Praze '+d+' ('+area+' a okolí). Ceny oprav, objednání technika a konzultace na čísle 770 644 383.';
    const book=key=>'/'+f+'?spotrebic='+key+'#request';
-   const cards=routes.slice(0,2).map(([key,label,price,link],i)=>'<article><h3>'+label+'</h3><p>'+(i?dish:wash)+'</p><p><a href="'+book(key)+'">Objednat '+(i?'opravu myčky':'opravu pračky')+'</a> · <a href="/cena-opravy-'+price+'.html">'+link+'</a></p></article>').join('');
+   const cards=routes.slice(0,2).map(([key,label,price,link],i)=>'<article id=\"'+key+'-servis\"><h3>'+label+' v Praze '+d+'</h3><p>'+(i?dish:wash)+'</p>'+tip(d,i)+'<p><a href="'+book(key)+'">Objednat '+(i?'opravu myčky':'opravu pračky')+'</a> · <a href="/cena-opravy-'+price+'.html">'+link+'</a></p></article>').join('');
    const extra=routes.slice(2).map(([key,label,price,link,slug])=>'<li><a href="'+book(key)+'">'+label+'</a> · <a href="/cena-opravy-'+price+'.html">Ceník</a>'+(indexed.has(url.origin+'/'+slug+'.html')?' · <a href="/'+slug+'.html">'+link+'</a>':'')+'</li>').join('');
    const block='<h2 id="servis-obvod">Servis praček a myček – Praha '+d+'</h2><div class="es-local">'+cards+'</div><details class="es-more"><summary>Sušičky, trouby a indukční desky v Praze '+d+'</summary><ul>'+extra+'</ul></details>';
    h=h.replace(/<title>[^<]*<\/title>/,'<title>'+title+'</title>').replace(/<meta (?:name="description"|property="og:description") content="[^"]*"/g,m=>m.replace(/content="[^"]*"/,'content="'+desc+'"')).replace(/<meta property="og:title" content="[^"]*"/,'<meta property="og:title" content="'+title+'"')
@@ -2326,7 +2350,11 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   }
   if(/^servis-(pracek|mycek|susicek|trub|indukcnich-desek)-praha\.html$/.test(f)){
    const selection='<p><a href="/servis-praha-obvody.html#volba-obvodu">Vybrat výjezd podle adresy v Praze 1–22</a></p>';
-   h=h.replace('<h2 id="es-souvisejici">Jak se závada projevuje?</h2>',m=>m+selection);
+   if(/^servis-(pracek|mycek)-/.test(f)){
+    const kind=f.startsWith('servis-pracek')?'pracka':'mycka';
+    const picker='<details class="es-more"><summary>Vybrat pražský obvod pro opravu '+(kind==='pracka'?'pračky':'myčky')+'</summary><nav class="es-areas" aria-label="Oblasti výjezdu">'+local.map(([a],i)=>'<a href="/'+name(i+1)+'#'+kind+'-servis">Praha '+(i+1)+' · '+a+'</a>').join('')+'</nav></details>';
+    h=h.replace('<h2 id="es-souvisejici">Jak se závada projevuje?</h2>',m=>m+picker);
+   }else h=h.replace('<h2 id="es-souvisejici">Jak se závada projevuje?</h2>',m=>m+selection);
   }
   if(f==='servis-praha-obvody.html'){
    h=h.replace(/<h2>Kde v Praze opravujeme\?<\/h2>/,'<h2 id="volba-obvodu">Vyberte oblast výjezdu</h2><nav class="es-areas" aria-label="Servis v Praze podle obvodu">'+local.map(([a],i)=>'<a href="/'+name(i+1)+'">Praha '+(i+1)+' · '+a+'</a>').join('')+'</nav><h2>Kde v Praze opravujeme?</h2>');
