@@ -2148,8 +2148,8 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  desc:'Sušička běží dlouho, ale prádlo zůstává vlhké? Servis sušiček v Praze a okolí. Ceny, ukázky oprav Beko a Bosch a objednání technika.',
  intro:'Opravujeme sušičky prádla v Praze a okolí. Napište, zda prádlo zůstává vlhké po celém cyklu, nebo se sušička vypne už po několika minutách.',
  question:'Proč se liší cena dvou oprav sušiček?',
- answer:'V Praze 6 bylo třeba objednat konkrétní těsnění bubnu Beko. U sušičky Bosch v Praze 3 technik kontroloval funkci řídicího modulu. Pro výběr správného dílu pomůže úplné označení modelu, pro posouzení chyby zase přesné hlášení displeje.',
- routes:[['susicka-nesusi','Prádlo zůstává vlhké'],['susicka-netoci-bubnem','Buben se netočí'],['susicka-hlasi-plnou-nadrzku','Hlášení plné nádržky']],
+ answer:'V <a href="/opravy-spotrebicu-praha-6.html">Praze 6</a> bylo třeba objednat konkrétní těsnění bubnu Beko (díl 2963330). U sušičky Bosch v <a href="/opravy-spotrebicu-praha-3.html">Praze 3</a> technik kontroloval funkci řídicího modulu. Pro výběr správného dílu pomůže úplné označení modelu, pro posouzení chyby zase přesné hlášení displeje.',
+ routes:[['susicka-nesusi','Prádlo zůstává vlhké'],['susicka-netoci-bubnem','Buben se netočí'],['susicka-hlasi-plnou-nadrzku','Hlášení plné nádržky'],['susicka-electrolux-e20','Electrolux E20 nebo C2'],['susicka-bosch-e01','Bosch E01 nebo E02']],
  jobs:[['beko-susicka-tesneni-praha-6','Beko, Praha 6','Výměna předního těsnění bubnu','2 245'],['bosch-susicka-modul-praha-3','Bosch, Praha 3','Zásah u řídicího modulu a kontrola','1 716']]},
  {k:'trub',label:'Opravy elektrických trub',object:'trouby',price:'trub',part:0,
  title:'Oprava elektrické trouby v Praze | Elektro Specialist',
@@ -2316,6 +2316,22 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
    const before=f==='mycka-nemyje-nadobi.html'?'<section class="soft" id="objednani-praha">':'<section class="soft es-find" id="vyber-zavady">';
    h=h.includes(before)?h.replace(before,content+before):h.replace('</main>',content+'</main>');
    pragueUpdated.add(f);
+  }
+  // Match source references to the appliance and connect the existing dryer guides.
+  if(f==='servis-mycek-praha.html'){
+   const before=h;
+   h=h.replace(/<p>Podklady: <a href="https:\/\/www\.bosch-home\.com\/cz\/servis\/podpora\/chyby-mycky-nadobi-prehled">Bosch – myčky<\/a>,[\s\S]*?<\/p>/,'<p>Podklady výrobce: <a href="https://www.bosch-home.com/cz/servis/podpora/chyby-mycky-nadobi-prehled">Bosch – chybové kódy myček</a> · <a href="https://support.electrolux.cz/support-articles/article/chybova-hlaseni-zobrazovana-myckami-nadobi-electrolux">Electrolux – chybová hlášení myček</a>.</p>');
+   if(h!==before)pragueUpdated.add(f);
+  }
+  if(f==='susicka-hlasi-plnou-nadrzku.html'){
+   const before=h;
+   h=h.replace('Ověříme odvod kondenzátu, čerpadlo a snímání hladiny. Uveďte, zda se voda vůbec dostává do nádržky.','Ověříme odvod kondenzátu, čerpadlo a snímání hladiny. Uveďte, zda se voda vůbec dostává do nádržky, jestli je používán přímý odtok a v jaké fázi sušení se kontrolka rozsvítila. U příslušných modelů Electrolux si přečtěte <a href="/susicka-electrolux-e20.html">význam hlášení E20 nebo C2</a>. Samotná kontrolka neprokazuje vadné čerpadlo. Při úniku vody sušičku znovu nepoužívejte.');
+   if(h!==before)pragueUpdated.add(f);
+  }
+  if(f==='susicka-nesusi.html'){
+   const before=h;
+   h=h.replace('Prověříme proudění vzduchu, teplotní průběh a čidla. Uveďte, zda je sušička s tepelným čerpadlem.','Prověříme proudění vzduchu, teplotní průběh a čidla. Uveďte, zda je sušička s tepelným čerpadlem. Pokud se cyklus ukončí předčasně, poznamenejte si jeho poslední zobrazený čas. Jestliže prádlo zůstává mokré a současně svítí <a href="/susicka-hlasi-plnou-nadrzku.html">kontrolka nádržky</a>, sdělte oba příznaky. U modelů Bosch s příslušnými kódy pomůže rozlišit <a href="/susicka-bosch-e01.html">E01 nebo E02</a> od závady ohřevu.');
+   if(h!==before)pragueUpdated.add(f);
   }
   const district=f.match(/^opravy-spotrebicu-praha-(\d+)\.html$/);
   if(district){
