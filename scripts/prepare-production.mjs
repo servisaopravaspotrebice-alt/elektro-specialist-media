@@ -2473,6 +2473,18 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }else console.warn('Homepage washer card: skipped, verify source or indexed targets');
 }
 
+// December 30: link the existing dishwasher card to specific, indexable symptom guides.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const p=resolve(dest,'index.html'),h=await readFile(p,'utf8');
+ const targets=['mycka-nemyje-nadobi.html','mycka-nevypousti-vodu.html','mycka-tece.html'];
+ const old="<p>Myčka nedokončuje program, zanechává špinavé nádobí, nevypouští vodu nebo teče?</p>";
+ if(h.split(old).length===2&&targets.every(n=>locs.includes(url.origin+'/'+n))){
+  for(const n of targets)await readFile(resolve(dest,n),'utf8');
+  await writeFile(p,h.replace(old,"<p>Myčka nedokončuje program, <a href=\"/mycka-nemyje-nadobi.html\">špatně myje nádobí</a>, <a href=\"/mycka-nevypousti-vodu.html\">nevypouští vodu</a> nebo <a href=\"/mycka-tece.html\">teče</a>? Při objednání uveďte, ve které fázi programu závada nastává.</p>"));december30EditorialPages.add('');
+  console.log('Homepage dishwasher card: linked symptom guides');
+ }else console.warn('Homepage dishwasher card: skipped, verify source or indexed targets');
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
