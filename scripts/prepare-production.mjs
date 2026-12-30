@@ -2485,6 +2485,47 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }else console.warn('Homepage dishwasher card: skipped, verify source or indexed targets');
 }
 
+// December 30: link generated symptom guides only after production indexability is established.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const p=resolve(dest,'index.html');let h=await readFile(p,'utf8');
+ const cards=[
+  [
+    "<p>Sušička nesuší, zastavuje se, hlučí nebo ukazuje plnou nádržku?</p>",
+    "<p>Sušička <a href=\"/susicka-nesusi.html\">nesuší</a>, <a href=\"/susicka-netoci-bubnem.html\">netočí bubnem</a>, hlučí nebo <a href=\"/susicka-hlasi-plnou-nadrzku.html\">hlásí plnou nádržku</a>? Při objednání uveďte, zda se cyklus zastaví předčasně, nebo doběhne s vlhkým prádlem.</p>",
+    [
+      "susicka-nesusi.html",
+      "susicka-netoci-bubnem.html",
+      "susicka-hlasi-plnou-nadrzku.html"
+    ]
+  ],
+  [
+    "<p>Trouba nepeče rovnoměrně, nedosahuje teploty, nejde zapnout nebo nefunguje ventilátor?</p>",
+    "<p>Trouba <a href=\"/trouba-pece-nerovnomerne.html\">peče nerovnoměrně</a>, <a href=\"/trouba-nehreje.html\">nehřeje</a>, nejde zapnout nebo <a href=\"/trouba-nefunguje-ventilator.html\">nefunguje horkovzduch</a>? Uveďte, který režim ohřevu selhává.</p>",
+    [
+      "trouba-pece-nerovnomerne.html",
+      "trouba-nehreje.html",
+      "trouba-nefunguje-ventilator.html"
+    ]
+  ],
+  [
+    "<p>Indukční deska nerozpoznává nádobí, nefunguje varná zóna, vypíná se nebo hlásí chybu?</p>",
+    "<p>Indukční deska <a href=\"/indukce-nerozpozna-nadobi.html\">nerozpoznává nádobí</a>, <a href=\"/indukce-nehreje.html\">neohřívá</a> nebo <a href=\"/indukce-se-vypina.html\">se sama vypíná</a>? Při objednání upřesněte, zda potíže postihují jednu zónu, nebo celou desku.</p>",
+    [
+      "indukce-nerozpozna-nadobi.html",
+      "indukce-nehreje.html",
+      "indukce-se-vypina.html"
+    ]
+  ]
+];
+ let changed=0;
+ for(const [old,replacement,targets] of cards){
+  if(h.split(old).length!==2||!targets.every(n=>locs.includes(url.origin+'/'+n))){console.warn('Homepage additional symptom card skipped: '+targets[0]);continue;}
+  for(const n of targets)await readFile(resolve(dest,n),'utf8');
+  h=h.replace(old,replacement);changed++;
+ }
+ if(changed){await writeFile(p,h);december30EditorialPages.add('');console.log('Homepage additional symptom cards: '+changed);}
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
