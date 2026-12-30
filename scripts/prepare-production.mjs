@@ -2448,6 +2448,18 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
 }
 
+// December 30: remove duplicate washer guide navigation from the general service homepage.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const p=resolve(dest,'index.html'),h=await readFile(p,'utf8');
+ const block=/<section\b[^>]*id="prakticke-rady"[^>]*>[\s\S]*?<\/section>/g;
+ const matches=[...h.matchAll(block)];
+ const targets=['poradna.html','cena-opravy-pracky.html','chybove-kody-spotrebicu.html','podminky-servisu.html','kontakt-firma.html'];
+ if(matches.length===1&&matches[0][0].includes('Praktické rady k poruchám praček')&&h.includes('id="poruchy-spotrebicu"')&&h.includes('id="callback"')&&targets.every(f=>locs.includes(url.origin+'/'+f))){
+  const section='<section class="soft" id="prakticke-rady"><div class="wrap"><h2>Jak vybrat správnou servisní radu</h2><p>Stejný příznak může mít u různých spotřebičů jinou příčinu: voda v pračce po praní, voda v myčce po mytí a plná nádržka sušičky vyžadují odlišné posouzení. Začněte výběrem typu spotřebiče v <a href="#poruchy-spotrebicu">přehledu závad níže</a>. Zapište si, při které fázi programu potíže vznikají, a případný kód opište přesně, včetně písmen. Podle těchto údajů lze lépe připravit servisní návštěvu.</p><p><a href="/poradna.html">Poradna pro domácí spotřebiče</a> · <a href="/chybove-kody-spotrebicu.html">Chybové kódy podle značky</a> · <a href="/cena-opravy-pracky.html">Cena opravy pračky</a> · <a href="/podminky-servisu.html">Podmínky diagnostiky a opravy</a> · <a href="/kontakt-firma.html">Kontakt na servis</a> · <a href="#callback">Poptat opravu</a></p></div></section>';
+  await writeFile(p,h.replace(block,section));december30EditorialPages.add('');
+ }else console.warn('December 30: homepage guide deduplication skipped: verify existing sections and targets');
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
