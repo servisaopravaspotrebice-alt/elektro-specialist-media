@@ -2679,3 +2679,54 @@ if(production && url.origin==='https://elektrospecialist.cz'){
  if(!checked.has('podminky-servisu.html'))throw Error('Missing terms');
  console.log('ES pricing audit '+JSON.stringify({checked:checked.size,sitemap:locs.length,redirects,counts,examples:Object.fromEntries(Object.entries(risks).map(([k,v])=>[k,v.slice(0,4)]))}));
 }
+
+// Final customer-facing pricing pass, after all regional pages and FAQ markup.
+if(production && url.origin==='https://elektrospecialist.cz'){
+ const free='Výjezd technika je zdarma. Diagnostika v rámci opravy je zdarma.';
+ const cap='V případě, že se oprava ekonomicky nevyplatí nebo se zákazník rozhodne opravu neprovést, činí konečná cena diagnostiky maximálně 1 500 Kč, a to i u vestavných spotřebičů. Konkrétní cena závisí na značce a typu spotřebiče.';
+ const summary='Při odmítnutí nebo nerentabilitě opravy stojí diagnostika maximálně 1 500 Kč včetně vestavných spotřebičů.';
+ const block='<div class="es-diagnostic-terms" style="box-sizing:border-box;max-width:70rem;margin:16px auto;padding:14px 18px;background:#f1f7fc;color:#16344d;border-left:4px solid #146899;border-radius:6px;font-size:16px;line-height:1.55;text-align:left"><strong style="color:inherit;font-size:inherit">'+free+'</strong><br>'+cap+'</div>';
+ const clientPath=resolve(dest,'events.js');
+ const client=(await readFile(clientPath,'utf8'))
+  .replaceAll('Při odmítnutí opravy může být diagnostika zpoplatněna; její cenu sdělíme před objednáním. Výjezd je zdarma.',summary+' Konkrétní cenu sdělíme před objednáním.')
+  .replaceAll('Před sjednáním diagnostiky má zákazník obdržet informaci o případném poplatku za diagnostiku při odmítnutí opravy.',summary);
+ if(/zpoplatněna/i.test(client))throw Error('Stale dynamic diagnosis copy');
+ await writeFile(clientPath,client);
+ const checked=new Set(), risks={}, counts={};let redirects=0;
+ function note(key,name){(risks[key]??=[]).push(name)}
+ for(const name of await readdir(dest,{recursive:true})){
+  if(!/\.html?$/i.test(name))continue;
+  const path=resolve(dest,name);let h=await readFile(path,'utf8');
+  if(/http-equiv=["']?refresh/i.test(h)){redirects++;continue}
+  if(!/<\/body>/i.test(h)){note('fragment',name);continue}
+  h=h.replace(/<p class="offer-conditions">Při odmítnutí opravy může být diagnostika zpoplatněna; její cenu sdělíme před objednáním\. Výjezd je zdarma\. /i,block+'<p class="offer-conditions">')
+   .replace(/(Diagnostika při odmítnutí opravy<\/t[dh]><td>)[^<]+/gi,'$1Maximálně 1 500 Kč i u vestavných spotřebičů')
+   .replace(/Před sjednáním diagnostiky má zákazník obdržet informaci o případném poplatku za diagnostiku při odmítnutí opravy\./g,'Konkrétní cenu diagnostiky sdělíme před objednáním.')
+   .replace(/Případný poplatek při odmítnutí opravy sdělíme před objednáním\./gi,summary)
+   .replace(/(?:Při odmítnutí(?: opravy)?|Pokud opravu odmítnete,|Pokud se pro opravu nerozhodnete,) (?:může být (?:diagnostika )?zpoplatněna|mohou být účtovány předem sjednané náklady na diagnostiku)[^.<"]{0,110}\./gi,summary)
+   .replace(/; Při odmítnutí nebo nerentabilitě/g,'. Při odmítnutí nebo nerentabilitě');
+  if(name==='podminky-servisu.html')h=h.replace(/(<h2>Výjezd zdarma a diagnostika zdarma při opravě<\/h2>)<p>[^<]+<\/p>/,'$1'+block);
+  if(!h.includes(block)){
+   const anchor=[/<p class="offer-conditions">/i,/<\/main>/i,/<footer\b/i,/<\/body>/i].find(re=>re.test(h));
+   h=h.replace(anchor,m=>block+m);
+  }
+  if(!h.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').includes('17707943')){
+   h=h.replace(block,block.replace('</div>','<br><a style="color:#124f80" href="/kontakt-firma.html">Elektro Specialist s.r.o. · IČO 17707943</a></div>'));
+  }
+  h=h.replace(/(src=["']\/?events\.js)(["'])/g,'$1?v=20261231$2');
+  await writeFile(path,h);
+  const saved=await readFile(path,'utf8');
+  const visible=saved.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|\s+/g,' ').replace(/ +/g,' ');
+  if(!visible.includes(free)||!visible.includes(cap))throw Error('Missing diagnostic terms '+name);
+  if(/(?:diagnostik\w*|odmítnutí)[^.!?]{0,72}(?<!\d)(?<!\d )(?:890|850)\s*Kč/i.test(visible))throw Error('Review old diagnostic fee '+name);
+  for(const [key,re] of Object.entries({oldWording:/zpoplatněna|poplatek při odmítnutí|případném poplatku za diagnostiku/i,alwaysOpen:/24\s*\/\s*7|nonstop/i,distance:/1[,.]4\s*km/i,identity:/17707943/,brand:/autorizovan|oficiální servis/i})){
+   if(re.test(visible)){counts[key]=(counts[key]||0)+1;if(key!=='identity'&&key!=='brand')note(key,name)}
+   else if(key==='identity')note('missingId',name);
+  }
+  for(const m of saved.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi))JSON.parse(m[1]);
+  checked.add(name);
+ }
+ for(const loc of locs)if(!checked.has(loc.slice(url.origin.length+1)||'index.html'))throw Error('Missing sitemap page '+loc);
+ if(!checked.has('podminky-servisu.html'))throw Error('Missing terms');
+ console.log('ES pricing audit '+JSON.stringify({checked:checked.size,sitemap:locs.length,redirects,counts,examples:Object.fromEntries(Object.entries(risks).map(([k,v])=>[k,v.slice(0,4)]))}));
+}
