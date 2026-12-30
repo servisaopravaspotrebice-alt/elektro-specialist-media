@@ -32,11 +32,12 @@ const imageType=b=>b.length>=12&&b[0]===255&&b[1]===216&&b[2]===255?'image/jpeg'
 setInterval(()=>{const n=Date.now();for(const [k,v] of hits)if(n-v.start>600000)hits.delete(k);for(const [k,v] of done)if(n-v.at>3600000)done.delete(k);},60000).unref();
 const server=http.createServer(async(req,res)=>{
  const origin=req.headers.origin||'';
- if(origins.has(origin)){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');}
+ const soused=(req.url||'').split('?')[0]==='/request' && ['https://techniksoused.online','https://www.techniksoused.online','https://techniksoused-online.twinklingbluff2.chatgpt.site'].includes(origin);
+ if(origins.has(origin)||soused){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');}
  const path=(req.url||'').split('?')[0];
  if(await cms(req,res,path))return;
  if(req.method==='GET'&&path==='/health')return send(res,200,{ok:true,configured:configured()&&numberConfigured()});
- if(!origins.has(origin))return send(res,403,{ok:false,error:'origin'});
+ if(!soused&&!origins.has(origin))return send(res,403,{ok:false,error:'origin'});
  if(req.method==='OPTIONS')return send(res,204,{});
  if(req.method!=='POST'||path!=='/request')return send(res,404,{ok:false});
  if(!configured()||!numberConfigured())return send(res,503,{ok:false,error:'unavailable'});
@@ -60,7 +61,7 @@ const server=http.createServer(async(req,res)=>{
  if(receipt.status==='pending')return send(res,409,{ok:false,error:'pending'});
  if(receipt.status!=='claimed')return send(res,503,{ok:false,error:'unavailable'});
  const dial=dialNumber(phone);
- const msg=mode==='callback'?['📞 Poptávka '+number+' – Zpětné zavolání','Úkol: zavolat zpět.','','Telefon: '+dial].join('\n'):['🔧 Poptávka '+number+' – Elektro Specialist','Spotřebič: '+type,'Značka: '+(brand||'neuvedena'),'Model: '+(model||'neuveden'),'Závada: '+problem,'Preferovaný termín: '+(visit||'co nejdříve'),'Úkol: zavolat zpět a sdělit orientační cenu.','','Město / adresa: '+area,'Telefon: '+dial].join('\n');
+ const msg=mode==='callback'?['📞 Poptávka '+number+' – Zpětné zavolání','Úkol: zavolat zpět.','','Telefon: '+dial].join('\n'):['🔧 Poptávka '+number+(soused?' – Technik Soused · 19131828':' – Elektro Specialist'),'Spotřebič: '+type,'Značka: '+(brand||'neuvedena'),'Model: '+(model||'neuveden'),'Závada: '+problem,'Preferovaný termín: '+(visit||'co nejdříve'),'Úkol: zavolat zpět a sdělit orientační cenu.','','Město / adresa: '+area,'Telefon: '+dial].join('\n');
  done.set(id,{pending:true,at:now,number});
  try{const body=new FormData();body.set('chat_id',process.env.TELEGRAM_CHAT_ID);if(buf){body.set('document',new Blob([buf],{type:mime}),'model.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[mime]));body.set('caption',msg);body.set('caption_entities',JSON.stringify(phoneEntity(msg,dial)));await sendOrderTelegram(body,'sendDocument','caption_entities');}else{body.set('text',msg);body.set('entities',JSON.stringify(phoneEntity(msg,dial)));await sendOrderTelegram(body,'sendMessage','entities');}}catch(e){done.delete(id);if(/^http_4\d\d$/.test(e?.message||''))try{await orderNumber(id,'release',lease);}catch{}return send(res,502,{ok:false,error:'delivery'});}
  done.set(id,{pending:false,at:Date.now(),number});
