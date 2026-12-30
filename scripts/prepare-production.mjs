@@ -2460,6 +2460,19 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }else console.warn('December 30: homepage guide deduplication skipped: verify existing sections and targets');
 }
 
+// December 30: fill the missing washer symptom summary and make the service area explicit.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const p=resolve(dest,'index.html'),h=await readFile(p,'utf8');
+ const targets=['servis-pracek-praha.html','servis-pracek-stredocesky-kraj.html','pracka-nevypousti-vodu.html','pracka-neodstreduje.html','pracka-hluci.html'];
+ const old=/<h3><a href="\/?servis-pracek-praha\.html">Pračky<\/a><\/h3>\s*<p><a href="\/?servis-pracek-stredocesky-kraj\.html">Středočeský kraj<\/a><\/p>/g;
+ if([...h.matchAll(old)].length===1&&targets.every(n=>locs.includes(url.origin+'/'+n))){
+  for(const n of targets)await readFile(resolve(dest,n),'utf8');
+  const next=h.replace(old,'<h3><a href="/servis-pracek-praha.html">Pračky</a></h3><p>Pračka nedokončí praní, <a href="/pracka-nevypousti-vodu.html">nevypouští vodu</a>, <a href="/pracka-neodstreduje.html">neodstřeďuje</a> nebo při ždímání <a href="/pracka-hluci.html">nezvykle hlučí</a>?</p><p><a href="/servis-pracek-praha.html">Praha</a> · <a href="/servis-pracek-stredocesky-kraj.html">Středočeský kraj</a></p>');
+  await writeFile(p,next);december30EditorialPages.add('');
+  console.log('Homepage washer card: verified links and symptom summary added');
+ }else console.warn('Homepage washer card: skipped, verify source or indexed targets');
+}
+
 // Actual local service updates: city forms, service-area clarification and visit windows.
 const isDecember17ServiceUpdate = loc => url.origin==='https://elektrospecialist.cz' && /^(?:\/|\/mesto-.+-servis-(?:pracek|mycek|susicek|trub|indukcnich-desek)\.html|\/servis-(?:spotrebicu-brno|mesta|praha-obvody|(?:pracek|mycek|susicek|trub|indukcnich-desek)-(?:praha|stredocesky-kraj))\.html|\/opravy-spotrebicu-praha-\d+\.html)$/.test(new URL(loc).pathname);
 if(production){await writeFile(resolve(dest,'robots.txt'),['*','Googlebot','Googlebot-Image','Google-Extended','Bingbot','SeznamBot','OAI-SearchBot','GPTBot','PerplexityBot'].map(a=>'User-agent: '+a+'\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /private/\nDisallow: /login\n').join('\n')+'\nSitemap: '+url.origin+'/sitemap.xml\n');
