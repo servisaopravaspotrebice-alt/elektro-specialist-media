@@ -2687,5 +2687,21 @@ if(production && url.origin==='https://elektrospecialist.cz'){
  }
  for(const loc of locs)if(!checked.has(loc.slice(url.origin.length+1)||'index.html'))throw Error('Missing sitemap page '+loc);
  if(!checked.has('podminky-servisu.html'))throw Error('Missing terms');
+ // The published diagnostic-terms revision changed the visible content of every
+ // verified indexable page (production deploy 74294194, 31 Dec 2026 Prague time).
+ // Use that fixed revision date, never the build date; retain newer lastmod values.
+ const sitemapPath=resolve(dest,'sitemap.xml');
+ const sitemapBefore=await readFile(sitemapPath,'utf8');
+ const termsRevision='2026-12-31';
+ let dated=0;
+ const sitemapAfter=sitemapBefore.replace(/<url><loc>([^<]+)<\/loc>(?:<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>)?<\/url>/g,(_,loc,oldDate)=>{
+  dated++;
+  const date=oldDate&&oldDate>termsRevision?oldDate:termsRevision;
+  return '<url><loc>'+loc+'</loc><lastmod>'+date+'</lastmod></url>';
+ });
+ if(dated!==locs.length)throw Error('Unexpected sitemap URL count for revision dates: '+dated);
+ await writeFile(sitemapPath,sitemapAfter);
+ console.log('SEO sitemap: '+dated+' verified indexable pages dated to actual diagnostic-terms revision; newer dates retained.');
+
  console.log('ES pricing audit '+JSON.stringify({checked:checked.size,sitemap:locs.length,redirects,counts,examples:Object.fromEntries(Object.entries(risks).map(([k,v])=>[k,v.slice(0,4)]))}));
 }
