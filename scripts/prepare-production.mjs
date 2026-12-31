@@ -2705,3 +2705,21 @@ if(production && url.origin==='https://elektrospecialist.cz'){
 
  console.log('ES pricing audit '+JSON.stringify({checked:checked.size,sitemap:locs.length,redirects,counts,examples:Object.fromEntries(Object.entries(risks).map(([k,v])=>[k,v.slice(0,4)]))}));
 }
+
+
+// December 31: connect the washer area guide to the existing district directory.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const name='servis-pracek-praha-oblasti.html',p=resolve(dest,name);
+ const h=await readFile(p,'utf8');
+ const targets=['servis-praha-obvody.html','servis-pracek-praha.html','pracka-nevypousti-vodu.html','pracka-neodstreduje.html'];
+ const old='<h2>Co je potřeba pro domluvu</h2>';
+ if(!h.includes('id="vyber-prazske-oblasti"')&&h.split(old).length===2&&[name,...targets].every(n=>locs.includes(url.origin+'/'+n))){
+  const directory=await readFile(resolve(dest,targets[0]),'utf8');
+  const booking=await readFile(resolve(dest,targets[1]),'utf8');
+  if(directory.includes('id="volba-obvodu"')&&booking.includes('id="kontakt"')){
+   const extra='<h2 id="vyber-prazske-oblasti">Jak najít servis praček pro vaši adresu v Praze 1–22</h2><p>Číslo obvodu nemusí odpovídat číslu poštovní adresy. Pokud si nejste jistí, využijte <a href="/servis-praha-obvody.html#volba-obvodu">přehled pražských obvodů 1–22</a> a při poptávce napište ulici a městskou část. Přehled neoznačuje samostatné provozovny ani negarantuje dostupnost technika.</p><p>Při výběru závady rozlišujte, zda <a href="/pracka-nevypousti-vodu.html">v bubnu zůstává voda</a>, nebo je buben prázdný a <a href="/pracka-neodstreduje.html">pračka neodstřeďuje</a>. Zapište případný chybový kód a model. S těmito údaji můžete <a href="/servis-pracek-praha.html#kontakt">poptat opravu pračky v Praze</a>.</p>';
+   await writeFile(p,h.replace(old,extra+old));
+   console.log('Washer area guide: verified district directory, symptom and booking links added.');
+  }
+ }
+}
