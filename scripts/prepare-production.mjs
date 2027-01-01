@@ -2755,3 +2755,29 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
  console.log('January 1 editorial evidence pages: '+JSON.stringify(changed));
 }
+
+
+
+// 1 January 2027: model-specific service guidance supported by published repair evidence.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const entries=[
+  {name:'servis-pracek-aeg-electrolux.html',id:'aeg-electrolux-prani-machani-20270101',targets:['pracka-electrolux-e10.html','pracka-nenapousti-vodu.html','opravy-spotrebicu-praha-8.html','servis-pracek-praha.html'],booking:'servis-pracek-praha.html',section:'<section class="soft" id="aeg-electrolux-prani-machani-20270101"><div class="wrap"><h2>AEG a Electrolux: pračka pere, ale nedokončí máchání</h2><p>Pro servis je podstatné, zda pračka vodu napouští při hlavním praní, nebo ji nedokáže doplnit až při máchání. U doložené opravy pračky AEG v Praze 8 technik zjistil nefunkční jeden ze tří napouštěcích ventilů. Výměna obnovila funkci; práce trvala 90 minut. Podívejte se na <a href="https://elektrospecialist.info/pripady/oprava-pracky-aeg-e10-praha-8.html">fotodokumentaci a cenu této konkrétní opravy</a>.</p><h3>Jaké údaje poslat s chybou E10?</h3><p>Vedle celého PNC uveďte, ve které fázi program skončil a zda voda v bubnu zůstala. Hlášení E10 samo o sobě neurčuje vadný díl. Více informací najdete v poradně <a href="/pracka-electrolux-e10.html">Electrolux E10 a C1</a> nebo <a href="/pracka-nenapousti-vodu.html">pračka nenapouští vodu</a>. <a href="/opravy-spotrebicu-praha-8.html">Servis na adrese v Praze 8</a> · <a href="/servis-pracek-praha.html#kontakt">Poptat opravu pračky</a>.</p></div></section>'},
+  {name:'servis-mycek-aeg-electrolux.html',id:'aeg-electrolux-odtok-20270101',targets:['mycka-electrolux-i20.html','mycka-nevypousti-vodu.html','servis-mycek-praha.html'],booking:'servis-mycek-aeg-electrolux.html',section:'<section class="soft" id="aeg-electrolux-odtok-20270101"><div class="wrap"><h2>Myčka AEG nebo Electrolux hlásí i20: proč není vždy nutné měnit čerpadlo</h2><p>U doloženého případu myčky AEG s vodou na dně a kódem i20 technik zjistil neprůchodnou vypouštěcí hadici. Po vyčištění hadice ověřil správné napouštění i vypouštění. Zásah trval 70 minut, bez výměny náhradních dílů. <a href="https://elektrospecialist.info/pripady/oprava-mycky-aeg-i20.html">Průběh opravy, cena konkrétní zakázky a fotografie</a>.</p><h3>Co odlišuje poruchu odtoku od poruchy mytí?</h3><p>Při poptávce napište, zda po ukončení programu zůstala voda nad filtrem, nebo je vana prázdná a nádobí špinavé. Připravte PNC a přesné hlášení. Bez demontáže zkontrolujte pouze části přístupné podle návodu. Kód není důkazem vadného čerpadla. Další informace: <a href="/mycka-electrolux-i20.html">chyba i20</a>, <a href="/mycka-nevypousti-vodu.html">problémy s vypouštěním</a> a <a href="/servis-mycek-praha.html">servis myček v Praze</a>. <a href="#kontakt">Poptat opravu myčky AEG nebo Electrolux</a>.</p></div></section>'}
+ ];
+ const sitemapPath=resolve(dest,'sitemap.xml');
+ let sitemap=await readFile(sitemapPath,'utf8');
+ for(const item of entries){
+  if(![item.name,...item.targets].every(n=>locs.includes(url.origin+'/'+n))){console.log('Skip noncanonical editorial target '+item.name);continue;}
+  const path=resolve(dest,item.name),h=await readFile(path,'utf8');
+  if(h.includes('id="'+item.id+'"'))continue;
+  if(h.split('</main>').length!==2||!/id=["']kontakt["']/.test(await readFile(resolve(dest,item.booking),'utf8'))){console.log('Skip missing main or booking anchor '+item.name);continue;}
+  const start='<url><loc>'+xml(url.origin+'/'+item.name)+'</loc>';
+  const old=start+'<lastmod>2026-12-31</lastmod></url>';
+  const updated=start+'<lastmod>2027-01-01</lastmod></url>';
+  if(!sitemap.includes(old)&&!sitemap.includes(updated)){console.log('Skip missing sitemap entry '+item.name);continue;}
+  await writeFile(path,h.replace('</main>',item.section+'</main>'));
+  sitemap=sitemap.replace(old,updated);
+  console.log('January 1 brand repair evidence: '+item.name);
+ }
+ await writeFile(sitemapPath,sitemap);
+}
