@@ -2723,3 +2723,35 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   }
  }
 }
+
+
+// 1 January 2027: link documented repairs to the relevant local and brand pages.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const entries=[
+  ['opravy-spotrebicu-praha-8.html','aeg-e10-praha8-20270101','<section class="soft" id="aeg-e10-praha8-20270101"><div class="wrap"><h2>Praha 8: pračka AEG nedokončila máchání</h2><p>U více než 18 let používané pračky se chyba E10 objevila kvůli nedostatečnému napouštění při máchání. Technik zjistil závadu jednoho ze tří napouštěcích ventilů, vadný ventil vyměnil a ověřil funkci. Zásah trval 90 minut. Zákazník zaplatil 1 697 Kč za tuto konkrétní opravu, nikoli za paušální servis.</p><p>Při podobné závadě v Praze 8 nám sdělte, zda se voda napouští na začátku praní a ve které fázi se objeví kód. Připravte PNC ze štítku. <a href="/pracka-nenapousti-vodu.html">Co znamená nedostatečné napouštění</a> · <a href="https://elektrospecialist.info/pripady/oprava-pracky-aeg-e10-praha-8.html">Fotodokumentace a průběh opravy AEG</a> · <a href="#request">Poptat servis v Praze 8</a>.</p></div></section>',['pracka-nenapousti-vodu.html']],
+  ['servis-susicek-aeg-electrolux.html','aeg-pohon-20270101','<section class="soft" id="aeg-pohon-20270101"><div class="wrap"><h2>Oprava pohonu sušičky AEG T8DFE68SC</h2><p>V Praze 8 se u tohoto modelu s tepelným čerpadlem zastavil buben. Technik identifikoval prasklý řemen, vyměnil jej na místě a sušička opět fungovala. Oprava trvala nejvýše 90 minut. Doba platí pouze pro popsaný zásah.</p><h3>Proč potřebujeme celé PNC?</h3><p>U této zakázky bylo PNC 916098736/01. Při výběru náhradního dílu nestačí samotné označení značky ani stejný příznak: je potřeba ověřit konkrétní variantu a skutečnou příčinu závady. Pokud se buben neotáčí, sušičku vypněte a nesnažte se jej rozhýbat za chodu. <a href="/susicka-netoci-bubnem.html">Další příčiny poruchy pohonu</a> · <a href="https://elektrospecialist.info/pripady/oprava-susicky-aeg-remen-praha-8.html">Fotografie a podrobnosti skutečné opravy</a> · <a href="/servis-susicek-praha.html#kontakt">Poptat opravu sušičky v Praze</a>.</p></div></section>',['susicka-netoci-bubnem.html','servis-susicek-praha.html']]
+ ];
+ const changed=[];
+ for(const [name,id,section,targets] of entries){
+  if(![name,...targets].every(n=>locs.includes(url.origin+'/'+n))){console.log('Skip noncanonical editorial target '+name);continue;}
+  const path=resolve(dest,name),h=await readFile(path,'utf8');
+  if(h.includes('id="'+id+'"')){changed.push(name);continue;}
+  if(h.split('</main>').length!==2){console.log('Skip missing main '+name);continue;}
+  if(name.startsWith('opravy-')&&!/id=["']request["']/.test(h)){console.log('Skip missing local form '+name);continue;}
+  if(name.startsWith('servis-')&&!/id=["']kontakt["']/.test(await readFile(resolve(dest,'servis-susicek-praha.html'),'utf8'))){console.log('Skip missing service form '+name);continue;}
+  await writeFile(path,h.replace('</main>',section+'</main>'));
+  changed.push(name);
+ }
+ if(changed.length){
+  const sitemapPath=resolve(dest,'sitemap.xml');
+  let sitemap=await readFile(sitemapPath,'utf8');
+  for(const name of changed){
+   const start='<url><loc>'+xml(url.origin+'/'+name)+'</loc>';
+   const old=start+'<lastmod>2026-12-31</lastmod></url>';
+   if(sitemap.includes(old))sitemap=sitemap.replace(old,start+'<lastmod>2027-01-01</lastmod></url>');
+   else if(!sitemap.includes(start+'<lastmod>2027-01-01</lastmod></url>'))throw Error('Missing editorial sitemap entry '+name);
+  }
+  await writeFile(sitemapPath,sitemap);
+ }
+ console.log('January 1 editorial evidence pages: '+JSON.stringify(changed));
+}
