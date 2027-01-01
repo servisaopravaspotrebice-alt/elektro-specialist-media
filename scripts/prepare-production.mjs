@@ -2869,3 +2869,21 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
  await writeFile(sitemapPath,sitemap);
 }
+
+
+// 1 January 2027: differentiate inlet and door symptoms on Prague washer landing;
+// retain the existing full LG OE example only once.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const name='servis-pracek-praha.html',p=resolve(dest,name),h=await readFile(p,'utf8');
+ const old="<p>U pračky LG v Praze 12 s hlášením <a href=\"/pracka-lg-oe.html\">OE</a> blokovala čerpadlo mince. U pračky v <a href=\"/opravy-spotrebicu-praha-7.html#oprava-v-okoli\">Praze 7</a> naopak stačilo vyměnit háček dvířek a původní zámek zůstal na místě.</p>",replacement="<p>Ne každé přerušení programu však souvisí s odtokem nebo pohonem. U pračky AEG v Praze 8 fungovalo napouštění při praní, ale při máchání se objevila chyba E10: technik vyměnil jeden ze tří napouštěcích ventilů. <a href=\"https://elektrospecialist.info/pripady/oprava-pracky-aeg-e10-praha-8.html\">Fotografie a průběh opravy AEG</a> · <a href=\"/pracka-nenapousti-vodu.html\">Poradna k napouštění vody</a>. Pokud program vůbec nezačne, může jít i o zavírání dvířek: u pračky v <a href=\"/opravy-spotrebicu-praha-7.html#oprava-v-okoli\">Praze 7</a> stačilo vyměnit háček dvířek a původní zámek zůstal na místě. <a href=\"#kontakt\">Poptat diagnostiku pračky v Praze</a>.</p>";
+ if(h.split(old).length===2&&h.includes('Skutečný zásah: LG OE v Praze 12')&&h.includes('id="kontakt"')&&[name,'pracka-nenapousti-vodu.html','opravy-spotrebicu-praha-7.html'].every(n=>locs.includes(url.origin+'/'+n))){
+  const sp=resolve(dest,'sitemap.xml'),sm=await readFile(sp,'utf8');
+  const start='<url><loc>'+xml(url.origin+'/'+name)+'</loc>';
+  const entries=sm.split(start);
+  if(entries.length===2&&/^(?:<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>)?<\/url>/.test(entries[1])){
+   await writeFile(p,h.replace(old,replacement));
+   await writeFile(sp,entries[0]+start+entries[1].replace(/^(?:<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>)?<\/url>/,'<lastmod>2027-01-01</lastmod></url>'));
+   console.log('Prague washer landing: distinguish water intake from drain, remove duplicate LG case summary');
+  }
+ }
+}
