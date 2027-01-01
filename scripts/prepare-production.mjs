@@ -2808,3 +2808,45 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
  await writeFile(sitemapPath,sitemap);
 }
+
+
+// 1 January 2027: verified cases for Bosch/Siemens dishwasher and Prague oven service.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const entries=[
+  {
+    "name": "servis-mycek-bosch-siemens.html",
+    "id": "bosch-siemens-e15-e24-20270101",
+    "targets": [
+      "mycka-bosch-e15.html",
+      "opravy-spotrebicu-praha-6.html",
+      "servis-mycek-praha.html"
+    ],
+    "section": "<section class=\"soft\" id=\"bosch-siemens-e15-e24-20270101\"><div class=\"wrap\"><h2>Servis myček Bosch a Siemens: rozdíl mezi únikem vody a závadou odtoku</h2><p>Pokud se u myčky zobrazí E15 nebo F15, může být u příslušného modelu aktivní ochrana proti úniku vody. Neustálý chod čerpadla pak sám o sobě neznamená poruchu čerpadla. U myčky Bosch v Praze 6 technik našel netěsnost u vany v oblasti čerpadla a vyměnil těsnění. Oprava trvala 48 minut a konkrétní zakázka stála 2 640 Kč. <a href=\"https://elektrospecialist.info/pripady/oprava-mycky-bosch-e15-praha-6.html\">Fotografie a podrobnosti opravy Bosch E15</a>.</p><h3>Co uvést při objednání servisu Bosch nebo Siemens?</h3><p>Uveďte celé E-Nr včetně čísla za lomítkem a popište, zda čerpadlo běželo nepřetržitě, zda zůstala voda uvnitř a kdy se objevilo hlášení. Při podezření na únik myčku nepoužívejte, bezpečně odpojte napájení a uzavřete přívod vody; spotřebič nenaklánějte. <a href=\"/mycka-bosch-e15.html\">Poradna E15 a F15</a> · <a href=\"/opravy-spotrebicu-praha-6.html\">Servis Praha 6</a> · <a href=\"#kontakt\">Poptat servis myčky Bosch nebo Siemens</a>.</p></div></section>"
+  },
+  {
+    "name": "servis-trub-praha.html",
+    "id": "trouba-whirlpool-spodni-ohrev-20270101",
+    "targets": [
+      "trouba-nehreje.html",
+      "servis-trub-praha.html"
+    ],
+    "section": "<section class=\"soft\" id=\"trouba-whirlpool-spodni-ohrev-20270101\"><div class=\"wrap\"><h2>Oprava trouby v Praze: když funguje jen horní ohřev</h2><p>Pokud se jídlo nedopéká zespodu, sdělte při poptávce, zda jste při posledním použití zaznamenali potíže také u horkovzdušného režimu nebo grilu. V doložené zakázce u trouby Whirlpool po vybavení jističe nefungoval spodní ohřev. Technik diagnostikoval vadné spodní topné těleso, vyměnil je na místě a trouba byla opět funkční za 40 minut. Cena této zakázky včetně dílu a montáže byla 2 138 Kč. <a href=\"https://elektrospecialist.info/pripady/oprava-trouby-whirlpool-spodni-ohrev.html\">Průběh opravy a fotografie</a>.</p><h3>Jak připravit údaje pro servis elektrické trouby?</h3><p>Uveďte značku, model, typ instalace a režim, ve kterém jste závadu zaznamenali. Pokud vybavuje jistič, troubu znovu nezapínejte a neodstraňujte kryty. Stejný příznak může mít i jinou příčinu než vadné topné těleso. <a href=\"/trouba-nehreje.html\">Další příčiny poruchy ohřevu</a> · <a href=\"#kontakt\">Poptat opravu elektrické trouby</a>.</p></div></section>"
+  }
+];
+ const sitemapPath=resolve(dest,'sitemap.xml');
+ let sitemap=await readFile(sitemapPath,'utf8');
+ for(const item of entries){
+  if(![item.name,...item.targets].every(n=>locs.includes(url.origin+'/'+n))){console.log('Skip noncanonical editorial target '+item.name);continue;}
+  const path=resolve(dest,item.name),h=await readFile(path,'utf8');
+  if(h.includes('id="'+item.id+'"'))continue;
+  if(h.split('</main>').length!==2||!/id=["']kontakt["']/.test(h)){console.log('Skip missing main or booking anchor '+item.name);continue;}
+  const start='<url><loc>'+xml(url.origin+'/'+item.name)+'</loc>';
+  const old=start+'<lastmod>2026-12-31</lastmod></url>';
+  const updated=start+'<lastmod>2027-01-01</lastmod></url>';
+  if(!sitemap.includes(old)&&!sitemap.includes(updated)){console.log('Skip missing sitemap entry '+item.name);continue;}
+  await writeFile(path,h.replace('</main>',item.section+'</main>'));
+  sitemap=sitemap.replace(old,updated);
+  console.log('January 1 Bosch and oven case evidence: '+item.name);
+ }
+ await writeFile(sitemapPath,sitemap);
+}
