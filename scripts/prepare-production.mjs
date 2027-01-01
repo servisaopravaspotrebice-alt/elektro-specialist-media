@@ -2781,3 +2781,30 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
  await writeFile(sitemapPath,sitemap);
 }
+
+
+// 1 January 2027: verified portfolio evidence on existing LG and dishwasher heating guides.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const entries=[
+  {name:'servis-pracek-lg.html',id:'lg-oe-servis-praha-20270101',targets:['pracka-lg-oe.html','pracka-lg-ie.html','opravy-spotrebicu-praha-12.html','servis-pracek-praha.html'],booking:'servis-pracek-praha.html',section:'<section class="soft" id="lg-oe-servis-praha-20270101"><div class="wrap"><h2>Servis LG v Praze: odtok vody, nebo přívod?</h2><p>Pokud pračka LG hlásí <a href="/pracka-lg-oe.html">OE</a> a v bubnu zůstává voda, technik prověří odtok. Hlášení <a href="/pracka-lg-ie.html">IE</a> naopak u příslušných modelů upozorňuje na problém s napouštěním. Při objednání uveďte přesný kód a fázi programu, ve které se objevil.</p><h3>Skutečná oprava LG F4TURBO9 v Praze 12</h3><p>U zákazníka zůstala voda v bubnu a dvířka nešla otevřít. Technik zjistil minci v čerpadle, odstranil ji a čerpadlo vyčistil. Po funkční zkoušce pračka pracovala správně; nebylo nutné měnit čerpadlo. Zásah trval 80 minut. <a href="https://elektrospecialist.info/pripady/oprava-pracky-lg-oe-praha-12.html">Průběh opravy a fotografie zakázky</a>. Dvířka s vodou v bubnu neotvírejte násilím. <a href="/opravy-spotrebicu-praha-12.html">Servis Praha 12</a> · <a href="/servis-pracek-praha.html#kontakt">Poptat opravu pračky</a>.</p></div></section>'},
+  {name:'mycka-neohriva-vodu.html',id:'electrolux-ohrev-praha-20270101',targets:['opravy-spotrebicu-praha-10.html','servis-mycek-praha.html'],booking:'servis-mycek-praha.html',section:'<h2 id="electrolux-ohrev-praha-20270101">Příklad z Prahy 10: myčka Electrolux neohřívala vodu</h2><p>Při doložené opravě technik diagnostikoval vadné topné těleso, potřebný díl vyměnil přímo u zákazníka a funkční zkouškou ověřil ohřev. Zásah trval 100 minut. <a href="https://elektrospecialist.info/pripady/oprava-mycky-electrolux-neohriva-praha-10.html">Fotodokumentace a popis skutečné opravy</a>.</p><h3>Co uvést při poptávce?</h3><p>Napište, zda myčka dokončuje program, zda nádobí zůstává mastné a zda se závada projevuje i mimo krátký program. U Electrolux připravte celé označení PNC. Mokré plasty samy o sobě neprokazují závadu ohřevu. <a href="/opravy-spotrebicu-praha-10.html">Servis na adrese v Praze 10</a> · <a href="/servis-mycek-praha.html#kontakt">Poptat diagnostiku myčky</a>.</p>'}
+ ];
+ const sitemapPath=resolve(dest,'sitemap.xml');
+ let sitemap=await readFile(sitemapPath,'utf8');
+ for(const item of entries){
+  if(![item.name,...item.targets].every(n=>locs.includes(url.origin+'/'+n))){console.log('Skip noncanonical editorial target '+item.name);continue;}
+  const path=resolve(dest,item.name),h=await readFile(path,'utf8');
+  if(h.includes('id="'+item.id+'"'))continue;
+  if(!/id=["']kontakt["']/.test(await readFile(resolve(dest,item.booking),'utf8')))continue;
+  const anchor=item.name==='mycka-neohriva-vodu.html'?'<h2>Objednejte servis</h2>':'</main>';
+  if(h.split(anchor).length!==2){console.log('Skip missing editorial anchor '+item.name);continue;}
+  const start='<url><loc>'+xml(url.origin+'/'+item.name)+'</loc>';
+  const old=start+'<lastmod>2026-12-31</lastmod></url>';
+  const updated=start+'<lastmod>2027-01-01</lastmod></url>';
+  if(!sitemap.includes(old)&&!sitemap.includes(updated)){console.log('Skip missing sitemap entry '+item.name);continue;}
+  await writeFile(path,h.replace(anchor,item.section+anchor));
+  sitemap=sitemap.replace(old,updated);
+  console.log('January 1 LG and heating case evidence: '+item.name);
+ }
+ await writeFile(sitemapPath,sitemap);
+}
