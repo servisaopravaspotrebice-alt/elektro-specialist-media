@@ -2906,3 +2906,50 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   }
  }
 }
+
+// 2 January 2027: improve symptom navigation on dryer landing and the documented Gorenje oven case.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const entries=[
+  {
+    "name": "servis-susicek-praha.html",
+    "targets": [
+      "susicka-netoci-bubnem.html",
+      "servis-susicek-aeg-electrolux.html",
+      "opravy-spotrebicu-praha-8.html"
+    ],
+    "old": "<h2>Proč se liší cena dvou oprav sušiček?</h2>",
+    "replacement": "<h2>Proč se liší cena oprav sušiček?</h2>",
+    "anchor": "Z těchto příznaků nelze bez diagnostiky určit vadný díl.</p>",
+    "extra": "<h3 id=\"susicka-aeg-pohon-praha8\">Když sušička běží, ale buben se neotáčí</h3><p>V Praze 8 technik u sušičky AEG T8DFE68SC s tepelným čerpadlem zjistil prasklý hnací řemen a vyměnil jej na místě. Oprava trvala nejvýše 90 minut. <a href=\"https://elektrospecialist.info/pripady/oprava-susicky-aeg-remen-praha-8.html\">Fotografie a průběh opravy AEG</a>. Pokud se buben neotáčí, sušičku vypněte; příčinou může být i pohon nebo mechanická překážka. Při poptávce uveďte model, zda se cyklus spustil a případné hlášení displeje. <a href=\"/susicka-netoci-bubnem.html\">Poradna k zastavenému bubnu</a> · <a href=\"/servis-susicek-aeg-electrolux.html\">Servis AEG a Electrolux</a> · <a href=\"/opravy-spotrebicu-praha-8.html\">Oblast Praha 8</a> · <a href=\"#kontakt\">Poptat servis sušičky v Praze</a>.</p>"
+  },
+  {
+    "name": "servis-trub-gorenje-mora.html",
+    "targets": [
+      "trouba-nehreje.html",
+      "servis-trub-praha.html",
+      "opravy-spotrebicu-praha-4.html",
+      "cena-opravy-trub.html"
+    ],
+    "old": "<p>Horní topné těleso bylo v pořádku. Závadu způsobil přepínač funkcí; po jeho výměně horní ohřev znovu fungoval. Cena tohoto konkrétního zásahu byla 2 130 Kč, nikoli pevná cena za stejný příznak.</p>",
+    "replacement": "<p>U doložené opravy elektrické trouby Gorenje v Praze 4 technik ověřil, že horní topné těleso bylo funkční. Vadný byl přepínač funkcí; po jeho výměně horní ohřev znovu fungoval. Cena konkrétní zakázky byla 2 130 Kč. Nejde o paušální cenu ani potvrzení stejné závady u jiných modelů Gorenje nebo Mora.</p><h3 id=\"gorenje-mora-rezimy\">Jak popsat poruchu ohřevu při objednání?</h3><p>Uveďte, který režim při posledním pečení nefungoval: horní ohřev, spodní ohřev, horkovzduch nebo gril. Připravte označení modelu z bezpečně dostupného štítku. Pokud trouba vyhazuje jistič nebo jiskří, dále ji nepoužívejte. <a href=\"/trouba-nehreje.html\">Poradna k poruše ohřevu</a> · <a href=\"/cena-opravy-trub.html\">Orientační ceny oprav trub</a> · <a href=\"/opravy-spotrebicu-praha-4.html\">Servis v Praze 4</a> · <a href=\"#kontakt\">Poptat opravu Gorenje nebo Mora</a>.</p>"
+  }
+];
+ const sp=resolve(dest,'sitemap.xml');let sm=await readFile(sp,'utf8');
+ for(const item of entries){
+  if(![item.name,...item.targets].every(n=>locs.includes(url.origin+'/'+n)))continue;
+  const p=resolve(dest,item.name),h=await readFile(p,'utf8');
+  if(!h.includes('id="kontakt"')||h.split(item.old).length!==2)continue;
+  if(item.anchor&&h.split(item.anchor).length!==2)continue;
+  if(item.extra&&h.includes('id="susicka-aeg-pohon-praha8"'))continue;
+  const entry='<url><loc>'+xml(url.origin+'/'+item.name)+'</loc>';
+  const parts=sm.split(entry),datePattern=/^(?:<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>)?<\/url>/;
+  if(parts.length!==2||!datePattern.test(parts[1]))continue;
+  let next=h.replace(item.old,item.replacement);
+  if(item.anchor)next=next.replace(item.anchor,item.anchor+item.extra);
+  if(next===h)continue;
+  await writeFile(p,next);
+  sm=parts[0]+entry+parts[1].replace(datePattern,(_,d)=>'<lastmod>'+(d&&d>'2027-01-02'?d:'2027-01-02')+'</lastmod></url>');
+  console.log('January 2 documented symptom navigation: '+item.name);
+ }
+ await writeFile(sp,sm);
+}
