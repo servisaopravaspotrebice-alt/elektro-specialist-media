@@ -2887,3 +2887,22 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
   }
  }
 }
+
+// January 2 dishwasher triage: replace the old guidance, keep existing case cards and booking.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const name='servis-mycek-praha.html';
+ const targets=[name,'mycka-electrolux-i20.html','mycka-electrolux-i30.html'];
+ const p=resolve(dest,name),h=await readFile(p,'utf8');
+ const old="Ne vždy. Pro technika je důležité, zda po skončení programu zůstala voda nad filtrem, zda se ozývá čerpadlo a zda se dvířka správně dovírají. U myčky s hlášením E24 nebo E23 uveďte i případné další kódy a fázi, ve které se program zastavil. Dva doložené zásahy níže ukazují odlišné příčiny: závadu vypouštění a poruchu zámku. Samotný příznak ani kód proto nestačí k objednání konkrétního dílu.", replacement="Ne vždy. Rozlište, zda po skončení programu zůstala voda nad filtrem, nebo myčka nepřetržitě vypouští i s prázdnou vanou. U příslušných modelů AEG a Electrolux upozorňuje <a href=\"/mycka-electrolux-i20.html\">i20 na potíže s odtokem</a>, zatímco <a href=\"/mycka-electrolux-i30.html\">i30 na ochranu proti úniku vody</a>. V doložené zakázce Electrolux s i30 technik zjistil únik přes dvířka a vadný snímač hladiny; po jeho výměně ověřil správnou hladinu, napouštění a vypouštění. Zásah včetně výjezdu trval 130 minut. <a href=\"https://elektrospecialist.info/pripady/oprava-mycky-electrolux-i30.html\">Fotografie a průběh opravy</a>. Pokud je pod myčkou voda, nepoužívejte ji, uzavřete přívod vody a bezpečně odpojte napájení, pokud to lze bez kontaktu s vodou. Při <a href=\"#kontakt\">poptávce servisu myčky v Praze</a> uveďte model, kód a fázi programu; samotné hlášení neurčuje vadný díl.";
+ if(targets.every(n=>locs.includes(url.origin+'/'+n))&&h.split(old).length===2&&h.includes('id="kontakt"')){
+  const sp=resolve(dest,'sitemap.xml'),sm=await readFile(sp,'utf8');
+  const entry='<url><loc>'+xml(url.origin+'/'+name)+'</loc>';
+  const parts=sm.split(entry);
+  const datePattern=/^(?:<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>)?<\/url>/;
+  if(parts.length===2&&datePattern.test(parts[1])){
+   await writeFile(p,h.replace(old,replacement));
+   await writeFile(sp,parts[0]+entry+parts[1].replace(datePattern,'<lastmod>2027-01-02</lastmod></url>'));
+   console.log('January 2 dishwasher triage: i20 and i30, verified repair');
+  }
+ }
+}
