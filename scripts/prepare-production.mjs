@@ -2953,3 +2953,20 @@ if(production&&url.origin==='https://elektrospecialist.cz'){
  }
  await writeFile(sp,sm);
 }
+
+
+// January 2: connect the Prague induction landing to the existing manufacturer F guide.
+if(production&&url.origin==='https://elektrospecialist.cz'){
+ const name='servis-indukcnich-desek-praha.html',targets=[name,'indukce-nerozpozna-nadobi.html','indukce-electrolux-f.html'];
+ const old="Pokud displej funguje, ale deska nepozná nádobí, uveďte, zda se to stalo s jedním hrncem nebo s více kusy. Při výpadku celé levé či pravé strany popište přesně dotčené zóny. Samotný počet nefunkčních zón nestačí k rozhodnutí o výměně modulu.", replacement="Pokud displej funguje, ale <a href=\"/indukce-nerozpozna-nadobi.html\">deska nepozná nádobí</a>, uveďte, zda se to stalo s jedním hrncem nebo s více kusy. U příslušných modelů Electrolux rozlišujte <a href=\"/indukce-electrolux-f.html\">blikající F a trvale svítící F</a>: první může souviset s nádobou, druhé s elektrickým připojením. Pokud se potíže objevily po montáži, nechte připojení prověřit kvalifikovaným elektrikářem. Při výpadku celé levé či pravé strany popište přesně dotčené zóny. Samotný počet nefunkčních zón nestačí k rozhodnutí o výměně modulu.";
+ const p=resolve(dest,name),h=await readFile(p,'utf8');
+ const sp=resolve(dest,'sitemap.xml'),sm=await readFile(sp,'utf8');
+ const entry='<url><loc>'+xml(url.origin+'/'+name)+'</loc>';
+ const parts=sm.split(entry),datePattern=/^(?:<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>)?<\/url>/;
+ if(targets.every(n=>locs.includes(url.origin+'/'+n))&&h.split(old).length===2&&h.includes('id="kontakt"')&&parts.length===2&&datePattern.test(parts[1])){
+  const next=h.replace(old,()=>replacement);
+  await writeFile(p,next);
+  await writeFile(sp,parts[0]+entry+parts[1].replace(datePattern,(_,d)=>'<lastmod>'+(d&&d>'2027-01-02'?d:'2027-01-02')+'</lastmod></url>'));
+  console.log('January 2 induction triage: link Electrolux F and vessel recognition guides');
+ }
+}
